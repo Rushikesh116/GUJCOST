@@ -85,90 +85,6 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -142 -98 232.5
-   vertex 142 98 232.5
-   vertex 142 -98 232.5
-  endloop
- endfacet
- facet normal 0 0 -1
-  outer loop
-   vertex -142 -98 232.5
-   vertex -142 98 232.5
-   vertex 142 98 232.5
-  endloop
- endfacet
- facet normal 0 0 1
-  outer loop
-   vertex -142 -98 235
-   vertex 142 -98 235
-   vertex 142 98 235
-  endloop
- endfacet
- facet normal 0 0 1
-  outer loop
-   vertex -142 -98 235
-   vertex 142 98 235
-   vertex -142 98 235
-  endloop
- endfacet
- facet normal 0 -1 0
-  outer loop
-   vertex -142 -98 232.5
-   vertex 142 -98 232.5
-   vertex 142 -98 235
-  endloop
- endfacet
- facet normal 0 -1 0
-  outer loop
-   vertex -142 -98 232.5
-   vertex 142 -98 235
-   vertex -142 -98 235
-  endloop
- endfacet
- facet normal 1 0 0
-  outer loop
-   vertex 142 -98 232.5
-   vertex 142 98 232.5
-   vertex 142 98 235
-  endloop
- endfacet
- facet normal 1 0 0
-  outer loop
-   vertex 142 -98 232.5
-   vertex 142 98 235
-   vertex 142 -98 235
-  endloop
- endfacet
- facet normal 0 1 0
-  outer loop
-   vertex 142 98 232.5
-   vertex -142 98 232.5
-   vertex -142 98 235
-  endloop
- endfacet
- facet normal 0 1 -0
-  outer loop
-   vertex 142 98 232.5
-   vertex -142 98 235
-   vertex 142 98 235
-  endloop
- endfacet
- facet normal -1 0 0
-  outer loop
-   vertex -142 98 232.5
-   vertex -142 -98 232.5
-   vertex -142 -98 235
-  endloop
- endfacet
- facet normal -1 0 0
-  outer loop
-   vertex -142 98 232.5
-   vertex -142 -98 235
-   vertex -142 98 235
-  endloop
- endfacet
- facet normal 0 0 -1
-  outer loop
    vertex 139.5 -98 80
    vertex 142 98 80
    vertex 142 -98 80
@@ -249,6 +165,342 @@ solid shravan
    vertex 139.5 98 80
    vertex 139.5 -98 235
    vertex 139.5 98 235
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -142 -98 232.5
+   vertex -118 98 232.5
+   vertex -118 -98 232.5
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -142 -98 232.5
+   vertex -142 98 232.5
+   vertex -118 98 232.5
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -142 -98 235
+   vertex -118 -98 235
+   vertex -118 98 235
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -142 -98 235
+   vertex -118 98 235
+   vertex -142 98 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -142 -98 232.5
+   vertex -118 -98 232.5
+   vertex -118 -98 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -142 -98 232.5
+   vertex -118 -98 235
+   vertex -142 -98 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex -118 -98 232.5
+   vertex -118 98 232.5
+   vertex -118 98 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex -118 -98 232.5
+   vertex -118 98 235
+   vertex -118 -98 235
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex -118 98 232.5
+   vertex -142 98 232.5
+   vertex -142 98 235
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex -118 98 232.5
+   vertex -142 98 235
+   vertex -118 98 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -142 98 232.5
+   vertex -142 -98 232.5
+   vertex -142 -98 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -142 98 232.5
+   vertex -142 -98 235
+   vertex -142 98 235
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -58 -98 232.5
+   vertex 142 98 232.5
+   vertex 142 -98 232.5
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -58 -98 232.5
+   vertex -58 98 232.5
+   vertex 142 98 232.5
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -58 -98 235
+   vertex 142 -98 235
+   vertex 142 98 235
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -58 -98 235
+   vertex 142 98 235
+   vertex -58 98 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -58 -98 232.5
+   vertex 142 -98 232.5
+   vertex 142 -98 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -58 -98 232.5
+   vertex 142 -98 235
+   vertex -58 -98 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 142 -98 232.5
+   vertex 142 98 232.5
+   vertex 142 98 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 142 -98 232.5
+   vertex 142 98 235
+   vertex 142 -98 235
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex 142 98 232.5
+   vertex -58 98 232.5
+   vertex -58 98 235
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex 142 98 232.5
+   vertex -58 98 235
+   vertex 142 98 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -58 98 232.5
+   vertex -58 -98 232.5
+   vertex -58 -98 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -58 98 232.5
+   vertex -58 -98 235
+   vertex -58 98 235
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -118 -98 232.5
+   vertex -58 22 232.5
+   vertex -58 -98 232.5
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -118 -98 232.5
+   vertex -118 22 232.5
+   vertex -58 22 232.5
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -118 -98 235
+   vertex -58 -98 235
+   vertex -58 22 235
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -118 -98 235
+   vertex -58 22 235
+   vertex -118 22 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -118 -98 232.5
+   vertex -58 -98 232.5
+   vertex -58 -98 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -118 -98 232.5
+   vertex -58 -98 235
+   vertex -118 -98 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex -58 -98 232.5
+   vertex -58 22 232.5
+   vertex -58 22 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex -58 -98 232.5
+   vertex -58 22 235
+   vertex -58 -98 235
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex -58 22 232.5
+   vertex -118 22 232.5
+   vertex -118 22 235
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex -58 22 232.5
+   vertex -118 22 235
+   vertex -58 22 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -118 22 232.5
+   vertex -118 -98 232.5
+   vertex -118 -98 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -118 22 232.5
+   vertex -118 -98 235
+   vertex -118 22 235
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -118 72 232.5
+   vertex -58 98 232.5
+   vertex -58 72 232.5
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -118 72 232.5
+   vertex -118 98 232.5
+   vertex -58 98 232.5
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -118 72 235
+   vertex -58 72 235
+   vertex -58 98 235
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -118 72 235
+   vertex -58 98 235
+   vertex -118 98 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -118 72 232.5
+   vertex -58 72 232.5
+   vertex -58 72 235
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -118 72 232.5
+   vertex -58 72 235
+   vertex -118 72 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex -58 72 232.5
+   vertex -58 98 232.5
+   vertex -58 98 235
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex -58 72 232.5
+   vertex -58 98 235
+   vertex -58 72 235
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex -58 98 232.5
+   vertex -118 98 232.5
+   vertex -118 98 235
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex -58 98 232.5
+   vertex -118 98 235
+   vertex -58 98 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -118 98 232.5
+   vertex -118 72 232.5
+   vertex -118 72 235
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -118 98 232.5
+   vertex -118 72 235
+   vertex -118 98 235
   endloop
  endfacet
  facet normal 0 0 -1
@@ -4005,86 +4257,86 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -125 -3.5 117
-   vertex -115 8.5 117
-   vertex -115 -3.5 117
+   vertex -103 5.75 95
+   vertex -88 15.75 95
+   vertex -88 5.75 95
   endloop
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -125 -3.5 117
-   vertex -125 8.5 117
-   vertex -115 8.5 117
+   vertex -103 5.75 95
+   vertex -103 15.75 95
+   vertex -88 15.75 95
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -125 -3.5 132
-   vertex -115 -3.5 132
-   vertex -115 8.5 132
+   vertex -103 5.75 105
+   vertex -88 5.75 105
+   vertex -88 15.75 105
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -125 -3.5 132
-   vertex -115 8.5 132
-   vertex -125 8.5 132
+   vertex -103 5.75 105
+   vertex -88 15.75 105
+   vertex -103 15.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -125 -3.5 117
-   vertex -115 -3.5 117
-   vertex -115 -3.5 132
+   vertex -103 5.75 95
+   vertex -88 5.75 95
+   vertex -88 5.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -125 -3.5 117
-   vertex -115 -3.5 132
-   vertex -125 -3.5 132
+   vertex -103 5.75 95
+   vertex -88 5.75 105
+   vertex -103 5.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex -115 -3.5 117
-   vertex -115 8.5 117
-   vertex -115 8.5 132
+   vertex -88 5.75 95
+   vertex -88 15.75 95
+   vertex -88 15.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex -115 -3.5 117
-   vertex -115 8.5 132
-   vertex -115 -3.5 132
+   vertex -88 5.75 95
+   vertex -88 15.75 105
+   vertex -88 5.75 105
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex -115 8.5 117
-   vertex -125 8.5 117
-   vertex -125 8.5 132
+   vertex -88 15.75 95
+   vertex -103 15.75 95
+   vertex -103 15.75 105
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
-   vertex -115 8.5 117
-   vertex -125 8.5 132
-   vertex -115 8.5 132
+   vertex -88 15.75 95
+   vertex -103 15.75 105
+   vertex -88 15.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -125 8.5 117
-   vertex -125 -3.5 117
-   vertex -125 -3.5 132
+   vertex -103 15.75 95
+   vertex -103 5.75 95
+   vertex -103 5.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -125 8.5 117
-   vertex -125 -3.5 132
-   vertex -125 8.5 132
+   vertex -103 15.75 95
+   vertex -103 5.75 105
+   vertex -103 15.75 105
   endloop
  endfacet
  facet normal 0.9914449 0 -0.1305262
@@ -7337,86 +7589,86 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -125 -8.5 117
-   vertex -115 3.5 117
-   vertex -115 -8.5 117
+   vertex -103 -15.75 95
+   vertex -88 -5.75 95
+   vertex -88 -15.75 95
   endloop
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -125 -8.5 117
-   vertex -125 3.5 117
-   vertex -115 3.5 117
+   vertex -103 -15.75 95
+   vertex -103 -5.75 95
+   vertex -88 -5.75 95
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -125 -8.5 132
-   vertex -115 -8.5 132
-   vertex -115 3.5 132
+   vertex -103 -15.75 105
+   vertex -88 -15.75 105
+   vertex -88 -5.75 105
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -125 -8.5 132
-   vertex -115 3.5 132
-   vertex -125 3.5 132
+   vertex -103 -15.75 105
+   vertex -88 -5.75 105
+   vertex -103 -5.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -125 -8.5 117
-   vertex -115 -8.5 117
-   vertex -115 -8.5 132
+   vertex -103 -15.75 95
+   vertex -88 -15.75 95
+   vertex -88 -15.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -125 -8.5 117
-   vertex -115 -8.5 132
-   vertex -125 -8.5 132
+   vertex -103 -15.75 95
+   vertex -88 -15.75 105
+   vertex -103 -15.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex -115 -8.5 117
-   vertex -115 3.5 117
-   vertex -115 3.5 132
+   vertex -88 -15.75 95
+   vertex -88 -5.75 95
+   vertex -88 -5.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex -115 -8.5 117
-   vertex -115 3.5 132
-   vertex -115 -8.5 132
+   vertex -88 -15.75 95
+   vertex -88 -5.75 105
+   vertex -88 -15.75 105
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex -115 3.5 117
-   vertex -125 3.5 117
-   vertex -125 3.5 132
+   vertex -88 -5.75 95
+   vertex -103 -5.75 95
+   vertex -103 -5.75 105
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
-   vertex -115 3.5 117
-   vertex -125 3.5 132
-   vertex -115 3.5 132
+   vertex -88 -5.75 95
+   vertex -103 -5.75 105
+   vertex -88 -5.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -125 3.5 117
-   vertex -125 -8.5 117
-   vertex -125 -8.5 132
+   vertex -103 -5.75 95
+   vertex -103 -15.75 95
+   vertex -103 -15.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -125 3.5 117
-   vertex -125 -8.5 132
-   vertex -125 3.5 132
+   vertex -103 -5.75 95
+   vertex -103 -15.75 105
+   vertex -103 -5.75 105
   endloop
  endfacet
  facet normal -0.9914449 0 -0.1305262
@@ -10669,86 +10921,86 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -5 -3.5 117
-   vertex 5 8.5 117
-   vertex 5 -3.5 117
+   vertex 17 5.75 95
+   vertex 32 15.75 95
+   vertex 32 5.75 95
   endloop
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -5 -3.5 117
-   vertex -5 8.5 117
-   vertex 5 8.5 117
+   vertex 17 5.75 95
+   vertex 17 15.75 95
+   vertex 32 15.75 95
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -5 -3.5 132
-   vertex 5 -3.5 132
-   vertex 5 8.5 132
+   vertex 17 5.75 105
+   vertex 32 5.75 105
+   vertex 32 15.75 105
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -5 -3.5 132
-   vertex 5 8.5 132
-   vertex -5 8.5 132
+   vertex 17 5.75 105
+   vertex 32 15.75 105
+   vertex 17 15.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -5 -3.5 117
-   vertex 5 -3.5 117
-   vertex 5 -3.5 132
+   vertex 17 5.75 95
+   vertex 32 5.75 95
+   vertex 32 5.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -5 -3.5 117
-   vertex 5 -3.5 132
-   vertex -5 -3.5 132
+   vertex 17 5.75 95
+   vertex 32 5.75 105
+   vertex 17 5.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 5 -3.5 117
-   vertex 5 8.5 117
-   vertex 5 8.5 132
+   vertex 32 5.75 95
+   vertex 32 15.75 95
+   vertex 32 15.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 5 -3.5 117
-   vertex 5 8.5 132
-   vertex 5 -3.5 132
+   vertex 32 5.75 95
+   vertex 32 15.75 105
+   vertex 32 5.75 105
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex 5 8.5 117
-   vertex -5 8.5 117
-   vertex -5 8.5 132
+   vertex 32 15.75 95
+   vertex 17 15.75 95
+   vertex 17 15.75 105
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
-   vertex 5 8.5 117
-   vertex -5 8.5 132
-   vertex 5 8.5 132
+   vertex 32 15.75 95
+   vertex 17 15.75 105
+   vertex 32 15.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -5 8.5 117
-   vertex -5 -3.5 117
-   vertex -5 -3.5 132
+   vertex 17 15.75 95
+   vertex 17 5.75 95
+   vertex 17 5.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -5 8.5 117
-   vertex -5 -3.5 132
-   vertex -5 8.5 132
+   vertex 17 15.75 95
+   vertex 17 5.75 105
+   vertex 17 15.75 105
   endloop
  endfacet
  facet normal 0.9914449 0 -0.1305262
@@ -14001,86 +14253,86 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -5 -8.5 117
-   vertex 5 3.5 117
-   vertex 5 -8.5 117
+   vertex 17 -15.75 95
+   vertex 32 -5.75 95
+   vertex 32 -15.75 95
   endloop
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex -5 -8.5 117
-   vertex -5 3.5 117
-   vertex 5 3.5 117
+   vertex 17 -15.75 95
+   vertex 17 -5.75 95
+   vertex 32 -5.75 95
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -5 -8.5 132
-   vertex 5 -8.5 132
-   vertex 5 3.5 132
+   vertex 17 -15.75 105
+   vertex 32 -15.75 105
+   vertex 32 -5.75 105
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex -5 -8.5 132
-   vertex 5 3.5 132
-   vertex -5 3.5 132
+   vertex 17 -15.75 105
+   vertex 32 -5.75 105
+   vertex 17 -5.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -5 -8.5 117
-   vertex 5 -8.5 117
-   vertex 5 -8.5 132
+   vertex 17 -15.75 95
+   vertex 32 -15.75 95
+   vertex 32 -15.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex -5 -8.5 117
-   vertex 5 -8.5 132
-   vertex -5 -8.5 132
+   vertex 17 -15.75 95
+   vertex 32 -15.75 105
+   vertex 17 -15.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 5 -8.5 117
-   vertex 5 3.5 117
-   vertex 5 3.5 132
+   vertex 32 -15.75 95
+   vertex 32 -5.75 95
+   vertex 32 -5.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 5 -8.5 117
-   vertex 5 3.5 132
-   vertex 5 -8.5 132
+   vertex 32 -15.75 95
+   vertex 32 -5.75 105
+   vertex 32 -15.75 105
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex 5 3.5 117
-   vertex -5 3.5 117
-   vertex -5 3.5 132
+   vertex 32 -5.75 95
+   vertex 17 -5.75 95
+   vertex 17 -5.75 105
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
-   vertex 5 3.5 117
-   vertex -5 3.5 132
-   vertex 5 3.5 132
+   vertex 32 -5.75 95
+   vertex 17 -5.75 105
+   vertex 32 -5.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -5 3.5 117
-   vertex -5 -8.5 117
-   vertex -5 -8.5 132
+   vertex 17 -5.75 95
+   vertex 17 -15.75 95
+   vertex 17 -15.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -5 3.5 117
-   vertex -5 -8.5 132
-   vertex -5 3.5 132
+   vertex 17 -5.75 95
+   vertex 17 -15.75 105
+   vertex 17 -5.75 105
   endloop
  endfacet
  facet normal -0.9914449 0 -0.1305262
@@ -17333,86 +17585,86 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex 115 -3.5 117
-   vertex 125 8.5 117
-   vertex 125 -3.5 117
+   vertex 88 5.75 95
+   vertex 103 15.75 95
+   vertex 103 5.75 95
   endloop
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex 115 -3.5 117
-   vertex 115 8.5 117
-   vertex 125 8.5 117
+   vertex 88 5.75 95
+   vertex 88 15.75 95
+   vertex 103 15.75 95
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex 115 -3.5 132
-   vertex 125 -3.5 132
-   vertex 125 8.5 132
+   vertex 88 5.75 105
+   vertex 103 5.75 105
+   vertex 103 15.75 105
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex 115 -3.5 132
-   vertex 125 8.5 132
-   vertex 115 8.5 132
+   vertex 88 5.75 105
+   vertex 103 15.75 105
+   vertex 88 15.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex 115 -3.5 117
-   vertex 125 -3.5 117
-   vertex 125 -3.5 132
+   vertex 88 5.75 95
+   vertex 103 5.75 95
+   vertex 103 5.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex 115 -3.5 117
-   vertex 125 -3.5 132
-   vertex 115 -3.5 132
+   vertex 88 5.75 95
+   vertex 103 5.75 105
+   vertex 88 5.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 125 -3.5 117
-   vertex 125 8.5 117
-   vertex 125 8.5 132
+   vertex 103 5.75 95
+   vertex 103 15.75 95
+   vertex 103 15.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 125 -3.5 117
-   vertex 125 8.5 132
-   vertex 125 -3.5 132
+   vertex 103 5.75 95
+   vertex 103 15.75 105
+   vertex 103 5.75 105
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex 125 8.5 117
-   vertex 115 8.5 117
-   vertex 115 8.5 132
+   vertex 103 15.75 95
+   vertex 88 15.75 95
+   vertex 88 15.75 105
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
-   vertex 125 8.5 117
-   vertex 115 8.5 132
-   vertex 125 8.5 132
+   vertex 103 15.75 95
+   vertex 88 15.75 105
+   vertex 103 15.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex 115 8.5 117
-   vertex 115 -3.5 117
-   vertex 115 -3.5 132
+   vertex 88 15.75 95
+   vertex 88 5.75 95
+   vertex 88 5.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex 115 8.5 117
-   vertex 115 -3.5 132
-   vertex 115 8.5 132
+   vertex 88 15.75 95
+   vertex 88 5.75 105
+   vertex 88 15.75 105
   endloop
  endfacet
  facet normal 0.9914449 0 -0.1305262
@@ -20665,86 +20917,86 @@ solid shravan
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex 115 -8.5 117
-   vertex 125 3.5 117
-   vertex 125 -8.5 117
+   vertex 88 -15.75 95
+   vertex 103 -5.75 95
+   vertex 103 -15.75 95
   endloop
  endfacet
  facet normal 0 0 -1
   outer loop
-   vertex 115 -8.5 117
-   vertex 115 3.5 117
-   vertex 125 3.5 117
+   vertex 88 -15.75 95
+   vertex 88 -5.75 95
+   vertex 103 -5.75 95
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex 115 -8.5 132
-   vertex 125 -8.5 132
-   vertex 125 3.5 132
+   vertex 88 -15.75 105
+   vertex 103 -15.75 105
+   vertex 103 -5.75 105
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex 115 -8.5 132
-   vertex 125 3.5 132
-   vertex 115 3.5 132
+   vertex 88 -15.75 105
+   vertex 103 -5.75 105
+   vertex 88 -5.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex 115 -8.5 117
-   vertex 125 -8.5 117
-   vertex 125 -8.5 132
+   vertex 88 -15.75 95
+   vertex 103 -15.75 95
+   vertex 103 -15.75 105
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
-   vertex 115 -8.5 117
-   vertex 125 -8.5 132
-   vertex 115 -8.5 132
+   vertex 88 -15.75 95
+   vertex 103 -15.75 105
+   vertex 88 -15.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 125 -8.5 117
-   vertex 125 3.5 117
-   vertex 125 3.5 132
+   vertex 103 -15.75 95
+   vertex 103 -5.75 95
+   vertex 103 -5.75 105
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex 125 -8.5 117
-   vertex 125 3.5 132
-   vertex 125 -8.5 132
+   vertex 103 -15.75 95
+   vertex 103 -5.75 105
+   vertex 103 -15.75 105
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex 125 3.5 117
-   vertex 115 3.5 117
-   vertex 115 3.5 132
+   vertex 103 -5.75 95
+   vertex 88 -5.75 95
+   vertex 88 -5.75 105
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
-   vertex 125 3.5 117
-   vertex 115 3.5 132
-   vertex 125 3.5 132
+   vertex 103 -5.75 95
+   vertex 88 -5.75 105
+   vertex 103 -5.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex 115 3.5 117
-   vertex 115 -8.5 117
-   vertex 115 -8.5 132
+   vertex 88 -5.75 95
+   vertex 88 -15.75 95
+   vertex 88 -15.75 105
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex 115 3.5 117
-   vertex 115 -8.5 132
-   vertex 115 3.5 132
+   vertex 88 -5.75 95
+   vertex 88 -15.75 105
+   vertex 88 -5.75 105
   endloop
  endfacet
  facet normal -0.9914449 0 -0.1305262
@@ -55875,72 +56127,240 @@ solid shravan
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex 103 -52.5 142
-   vertex 137 -52.5 142
-   vertex 137 52.5 142
+   vertex 103 -52.5 121
+   vertex 137 -52.5 121
+   vertex 137 52.5 121
   endloop
  endfacet
  facet normal 0 0 1
   outer loop
-   vertex 103 -52.5 142
-   vertex 137 52.5 142
-   vertex 103 52.5 142
+   vertex 103 -52.5 121
+   vertex 137 52.5 121
+   vertex 103 52.5 121
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
    vertex 103 -52.5 118
    vertex 137 -52.5 118
-   vertex 137 -52.5 142
+   vertex 137 -52.5 121
   endloop
  endfacet
  facet normal 0 -1 0
   outer loop
    vertex 103 -52.5 118
-   vertex 137 -52.5 142
-   vertex 103 -52.5 142
+   vertex 137 -52.5 121
+   vertex 103 -52.5 121
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
    vertex 137 -52.5 118
    vertex 137 52.5 118
-   vertex 137 52.5 142
+   vertex 137 52.5 121
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
    vertex 137 -52.5 118
-   vertex 137 52.5 142
-   vertex 137 -52.5 142
+   vertex 137 52.5 121
+   vertex 137 -52.5 121
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
    vertex 137 52.5 118
    vertex 103 52.5 118
-   vertex 103 52.5 142
+   vertex 103 52.5 121
   endloop
  endfacet
  facet normal 0 1 -0
   outer loop
    vertex 137 52.5 118
-   vertex 103 52.5 142
-   vertex 137 52.5 142
+   vertex 103 52.5 121
+   vertex 137 52.5 121
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
    vertex 103 52.5 118
    vertex 103 -52.5 118
-   vertex 103 -52.5 142
+   vertex 103 -52.5 121
   endloop
  endfacet
  facet normal -1 0 0
   outer loop
    vertex 103 52.5 118
-   vertex 103 -52.5 142
-   vertex 103 52.5 142
+   vertex 103 -52.5 121
+   vertex 103 52.5 121
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex 103 -52.5 121
+   vertex 137 52.5 121
+   vertex 137 -52.5 121
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex 103 -52.5 121
+   vertex 103 52.5 121
+   vertex 137 52.5 121
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex 103 -52.5 145
+   vertex 137 -52.5 145
+   vertex 137 52.5 145
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex 103 -52.5 145
+   vertex 137 52.5 145
+   vertex 103 52.5 145
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex 103 -52.5 121
+   vertex 137 -52.5 121
+   vertex 137 -52.5 145
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex 103 -52.5 121
+   vertex 137 -52.5 145
+   vertex 103 -52.5 145
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 137 -52.5 121
+   vertex 137 52.5 121
+   vertex 137 52.5 145
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 137 -52.5 121
+   vertex 137 52.5 145
+   vertex 137 -52.5 145
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex 137 52.5 121
+   vertex 103 52.5 121
+   vertex 103 52.5 145
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex 137 52.5 121
+   vertex 103 52.5 145
+   vertex 137 52.5 145
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex 103 52.5 121
+   vertex 103 -52.5 121
+   vertex 103 -52.5 145
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex 103 52.5 121
+   vertex 103 -52.5 145
+   vertex 103 52.5 145
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex 103 -52.5 145
+   vertex 137 52.5 145
+   vertex 137 -52.5 145
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex 103 -52.5 145
+   vertex 103 52.5 145
+   vertex 137 52.5 145
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex 103 -52.5 169
+   vertex 137 -52.5 169
+   vertex 137 52.5 169
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex 103 -52.5 169
+   vertex 137 52.5 169
+   vertex 103 52.5 169
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex 103 -52.5 145
+   vertex 137 -52.5 145
+   vertex 137 -52.5 169
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex 103 -52.5 145
+   vertex 137 -52.5 169
+   vertex 103 -52.5 169
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 137 -52.5 145
+   vertex 137 52.5 145
+   vertex 137 52.5 169
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 137 -52.5 145
+   vertex 137 52.5 169
+   vertex 137 -52.5 169
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex 137 52.5 145
+   vertex 103 52.5 145
+   vertex 103 52.5 169
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex 137 52.5 145
+   vertex 103 52.5 169
+   vertex 137 52.5 169
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex 103 52.5 145
+   vertex 103 -52.5 145
+   vertex 103 -52.5 169
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex 103 52.5 145
+   vertex 103 -52.5 169
+   vertex 103 52.5 169
   endloop
  endfacet
  facet normal 0 0 -1

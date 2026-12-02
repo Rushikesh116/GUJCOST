@@ -169,10 +169,10 @@
         ]
       ],
       "cg_xy_mm": [
-        6.92,
+        8.03,
         0.0
       ],
-      "support_margin_mm": 43.08,
+      "support_margin_mm": 41.97,
       "pass": true
     },
     "3_width_options": {
@@ -245,11 +245,20 @@
         "floor_to_encoder_clearance_mm": 2.0,
         "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
+        "battery_to_front_wall_clearance_mm": 2.5,
+        "tray_to_front_motor_clearance_mm": 1.0,
+        "battery_stack_interface_gap_mm": 0.0,
         "adjacent_driver_board_gap_mm": 7.5,
         "body_inner_width_at_motor_seats_mm": 203.0,
         "encoder_cable_reserved_mm": 15.0,
-        "encoder_cable_direction": "upward/outward",
-        "minimum_clearance_mm": 2.0,
+        "encoder_cable_direction": "horizontal along x",
+        "pi_roof_vent_xy_mm": [
+          60.0,
+          50.0
+        ],
+        "pi_cooler_top_z_mm": 232.0,
+        "roof_underside_z_mm": 232.5,
+        "minimum_clearance_mm": 1.0,
         "pass": true
       },
       "A214": {
@@ -260,11 +269,20 @@
         "floor_to_encoder_clearance_mm": 2.0,
         "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
+        "battery_to_front_wall_clearance_mm": 2.5,
+        "tray_to_front_motor_clearance_mm": 1.0,
+        "battery_stack_interface_gap_mm": 0.0,
         "adjacent_driver_board_gap_mm": 7.5,
         "body_inner_width_at_motor_seats_mm": 208.0,
         "encoder_cable_reserved_mm": 15.0,
-        "encoder_cable_direction": "upward/outward",
-        "minimum_clearance_mm": 2.0,
+        "encoder_cable_direction": "horizontal along x",
+        "pi_roof_vent_xy_mm": [
+          60.0,
+          50.0
+        ],
+        "pi_cooler_top_z_mm": 232.0,
+        "roof_underside_z_mm": 232.5,
+        "minimum_clearance_mm": 1.0,
         "pass": true
       },
       "B": {
@@ -275,11 +293,20 @@
         "floor_to_encoder_clearance_mm": 2.0,
         "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
+        "battery_to_front_wall_clearance_mm": 2.5,
+        "tray_to_front_motor_clearance_mm": 1.0,
+        "battery_stack_interface_gap_mm": 0.0,
         "adjacent_driver_board_gap_mm": 7.5,
         "body_inner_width_at_motor_seats_mm": 190.0,
         "encoder_cable_reserved_mm": 15.0,
-        "encoder_cable_direction": "upward/outward",
-        "minimum_clearance_mm": 2.0,
+        "encoder_cable_direction": "horizontal along x",
+        "pi_roof_vent_xy_mm": [
+          60.0,
+          50.0
+        ],
+        "pi_cooler_top_z_mm": 232.0,
+        "roof_underside_z_mm": 232.5,
+        "minimum_clearance_mm": 1.0,
         "pass": true
       },
       "C": {
@@ -290,10 +317,19 @@
         "floor_to_encoder_clearance_mm": 2.0,
         "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
+        "battery_to_front_wall_clearance_mm": 2.5,
+        "tray_to_front_motor_clearance_mm": 1.0,
+        "battery_stack_interface_gap_mm": 0.0,
         "adjacent_driver_board_gap_mm": 7.5,
         "body_inner_width_at_motor_seats_mm": 176.0,
         "encoder_cable_reserved_mm": 15.0,
-        "encoder_cable_direction": "upward/outward",
+        "encoder_cable_direction": "horizontal along x",
+        "pi_roof_vent_xy_mm": [
+          60.0,
+          50.0
+        ],
+        "pi_cooler_top_z_mm": 232.0,
+        "roof_underside_z_mm": 232.5,
         "minimum_clearance_mm": -15.0,
         "pass": false
       },
@@ -305,13 +341,29 @@
         "floor_to_encoder_clearance_mm": 2.0,
         "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
+        "battery_to_front_wall_clearance_mm": 2.5,
+        "tray_to_front_motor_clearance_mm": 1.0,
+        "battery_stack_interface_gap_mm": 0.0,
         "adjacent_driver_board_gap_mm": 7.5,
         "body_inner_width_at_motor_seats_mm": 176.0,
         "encoder_cable_reserved_mm": 15.0,
-        "encoder_cable_direction": "upward/outward",
-        "minimum_clearance_mm": 2.0,
+        "encoder_cable_direction": "horizontal along x",
+        "pi_roof_vent_xy_mm": [
+          60.0,
+          50.0
+        ],
+        "pi_cooler_top_z_mm": 232.0,
+        "roof_underside_z_mm": 232.5,
+        "minimum_clearance_mm": 1.0,
         "pass": true
       }
+    },
+    "4_cable_keepouts": {
+      "method": "geometric AABB keep-out versus every non-source part",
+      "keepouts": 6,
+      "comparisons": 456,
+      "clashes": [],
+      "pass": true
     },
     "5_pod_path_baseline": {
       "opening_width_mm": 70.0,
@@ -334,15 +386,15 @@
       "pass": true
     },
     "6_mass_cg": {
-      "realistic_mass_model_g": 4922.7,
+      "realistic_mass_model_g": 4913.2,
       "original_mass_target_g": 4000,
-      "panel_mass_g": 779.7,
+      "panel_mass_g": 770.2,
       "rib_mass_g": 100.0,
-      "shell_mass_g": 879.7,
+      "shell_mass_g": 870.2,
       "cg_xyz_mm": [
-        6.92,
+        8.03,
         0.0,
-        131.13
+        131.08
       ],
       "tripod_A_vertices_xy_mm": [
         [
@@ -358,7 +410,7 @@
           115.5
         ]
       ],
-      "support_triangle_margin_mm": 52.2,
+      "support_triangle_margin_mm": 51.2,
       "original_4kg_target_pass": false,
       "support_margin_pass": true,
       "pass": true,
@@ -376,7 +428,7 @@
       "closed_2_manifold": true,
       "nonmanifold_edges": 0,
       "degenerate_triangles": 0,
-      "triangles": 108
+      "triangles": 144
     },
     "c_leg_R50.stl": {
       "closed_2_manifold": true,

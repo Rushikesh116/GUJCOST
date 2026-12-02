@@ -70,6 +70,9 @@ STEM_RADIUS = 9.0
 BUTTON_HEAD_PROTRUSION = 2.5
 ENCODER_POCKET_DEPTH = 1.5
 ENCODER_CABLE_RESERVE = 15.0
+PI_VENT_SIZE = (60.0, 50.0)
+PI_VENT_CENTER = (-88.0, 47.0)
+BATTERY_TRAY_THICK = 3.0
 
 GEAR_MODULE = 1.5
 GEAR_BASELINE_TEETH = 24
@@ -310,8 +313,21 @@ def rhino_motor(name="rhino_motor", side=1, axis_z=HIP_Z) -> list[Mesh]:
 def body_shell(option: WidthOption, exit_width=POD_EXIT_FIXED_W) -> list[Mesh]:
     w=option.body_w; zc=BODY_BOTTOM+BODY_H/2
     pieces=[box("floor","shell",(0,0,BODY_BOTTOM+WALL/2),(BODY_L,w,WALL)),
-            box("roof","shell",(0,0,BODY_BOTTOM+BODY_H-WALL/2),(BODY_L,w,WALL)),
             box("front_wall","shell",(BODY_L/2-WALL/2,0,zc),(WALL,w,BODY_H))]
+    # Roof is split around an open 60 x 50 mm Pi-cooler vent.
+    roof_z=BODY_BOTTOM+BODY_H-WALL/2
+    vx,vy=PI_VENT_CENTER; vw,vh=PI_VENT_SIZE
+    xmin,xmax=-BODY_L/2,BODY_L/2; ymin,ymax=-w/2,w/2
+    pieces += [
+        box("roof_rear","shell",((xmin+vx-vw/2)/2,0,roof_z),
+            (vx-vw/2-xmin,w,WALL)),
+        box("roof_front","shell",((vx+vw/2+xmax)/2,0,roof_z),
+            (xmax-(vx+vw/2),w,WALL)),
+        box("roof_vent_lower","shell",(vx,(ymin+vy-vh/2)/2,roof_z),
+            (vw,vy-vh/2-ymin,WALL)),
+        box("roof_vent_upper","shell",(vx,(vy+vh/2+ymax)/2,roof_z),
+            (vw,ymax-(vy+vh/2),WALL)),
+    ]
     # Side walls are kept as panels in the fallback mesh. Native build123d cuts
     # the boss holes; mass/check calculations subtract them analytically.
     for side in (-1,1):
@@ -335,11 +351,13 @@ def motor_at(x, side, body_w, direct=True, gear_centre=GEAR_FIXED_CENTRE) -> lis
     parts=rhino_motor(f"motor_{x}_{side}",direction,z)
     mount_y=side*(body_w/2-MOTOR_SEAT_WALL)
     placed=[p.translated(x,mount_y,0) for p in parts]
-    # Cable is clocked upward; reserve connector and bend space above encoder.
-    encoder_end_y=mount_y+direction*MOTOR_INSIDE_L
+    # Cable is clocked horizontally along x into the clear inter-hip bays.
+    cable_centres={-120.0:-95.5,0.0:24.5,120.0:95.5}
+    encoder_y=side*(body_w/2-MOTOR_SEAT_WALL-
+                    (MOTOR_GEAR_L+MOTOR_BODY_L+MOTOR_CAP_L/2))
     placed.append(box(f"encoder_cable_keepout_{x}_{side}","keepout",
-                      (x,encoder_end_y,HIP_Z+MOTOR_CAP_D/2+ENCODER_CABLE_RESERVE/2),
-                      (10,12,ENCODER_CABLE_RESERVE)))
+                      (cable_centres[float(x)],encoder_y,HIP_Z),
+                      (ENCODER_CABLE_RESERVE,10,10)))
     return placed
 
 
@@ -384,8 +402,10 @@ def build_assembly(option=SELECTED, parked=True) -> list[Mesh]:
     for x in (-67.0,0.0,67.0):
         z=155.0+(x+67.0)*math.tan(math.radians(POD_SLOPE_DEG))
         pieces.append(tumbler_pod(f"pod_{x}").translated(x,0,z))
-    # Battery ahead of magazine, servo gate at rear.
-    pieces += [box("battery","battery",(120,0,130),BATTERY_SIZE),
+    # Two batteries on a bridge tray above the front motor envelopes.
+    pieces += [box("battery_tray","deck",(120,0,119.5),(34,105,BATTERY_TRAY_THICK)),
+               box("battery_1","battery",(120,0,133),BATTERY_SIZE),
+               box("battery_2","battery",(120,0,157),BATTERY_SIZE),
                box("servo_gate","servo",(-128,0,160),MG90S_SIZE),
                box("electronics_deck","deck",(0,0,DECK_BOTTOM+DECK_THICK/2),
                    (276,option.body_w-8,DECK_THICK))]
@@ -418,6 +438,32 @@ def merged(meshes: list[Mesh], name="merged") -> Mesh:
     out=Mesh(name,"shell")
     for m in meshes: out.add(m)
     return out
+
+
+def bbox_overlap_depth(a: Mesh, b: Mesh) -> tuple[float,float,float]:
+    alo,ahi=a.bbox(); blo,bhi=b.bbox()
+    return tuple(min(ahi[i],bhi[i])-max(alo[i],blo[i]) for i in range(3))
+
+
+def cable_keepout_check(meshes: list[Mesh]) -> dict:
+    """AABB broad-phase check of every cable reserve against all other parts."""
+    clashes=[]; tested=0
+    keepouts=[m for m in meshes if m.name.startswith("encoder_cable_keepout_")]
+    for keepout in keepouts:
+        source=keepout.name.removeprefix("encoder_cable_keepout_")
+        for other in meshes:
+            if other is keepout or other.name.startswith("encoder_cable_keepout_"):
+                continue
+            if other.name.startswith(f"motor_{source}"):
+                continue  # the reserve originates at this encoder
+            tested+=1
+            depths=bbox_overlap_depth(keepout,other)
+            if all(d>1e-6 for d in depths):
+                clashes.append({"keepout":keepout.name,"part":other.name,
+                                "overlap_xyz_mm":[round(d,3) for d in depths]})
+    return {"method":"geometric AABB keep-out versus every non-source part",
+            "keepouts":len(keepouts),"comparisons":tested,"clashes":clashes,
+            "pass":not clashes}
 
 
 def mesh_check(mesh: Mesh) -> dict:
@@ -586,6 +632,9 @@ def internal_fit_check(option: WidthOption) -> dict:
     pod_top=155+(67+67)*math.tan(math.radians(POD_SLOPE_DEG))+POD_DIA/2
     pod_deck_gap=DECK_BOTTOM-pod_top
     battery_pod_gap=(120-BATTERY_SIZE[0]/2)-(67+POD_DIA/2)
+    battery_front_wall_gap=(BODY_L/2-WALL)-(120+BATTERY_SIZE[0]/2)
+    tray_motor_gap=118.0-(HIP_Z+MOTOR_CAP_D/2)
+    battery_stack_gap=(145.0-145.0)
     driver_gap=(92-MDD_SIZE[0]/2)-(0+MDD_SIZE[0]/2)
     if option.key=="C":
         motor_clear=min(GEAR_BASELINE_CENTRE-MOTOR_CAP_D,-(2*MOTOR_TOTAL-inner_w))
@@ -602,13 +651,22 @@ def internal_fit_check(option: WidthOption) -> dict:
             "floor_to_encoder_clearance_mm":round(floor_gap,3),
             "front_pod_to_deck_clearance_mm":round(pod_deck_gap,3),
             "battery_to_front_pod_clearance_mm":round(battery_pod_gap,3),
+            "battery_to_front_wall_clearance_mm":round(battery_front_wall_gap,3),
+            "tray_to_front_motor_clearance_mm":round(tray_motor_gap,3),
+            "battery_stack_interface_gap_mm":round(battery_stack_gap,3),
             "adjacent_driver_board_gap_mm":round(driver_gap,3),
             "body_inner_width_at_motor_seats_mm":inner_w,
             "encoder_cable_reserved_mm":ENCODER_CABLE_RESERVE,
-            "encoder_cable_direction":"upward/outward"}
-    passed=motor_clear>=3 and floor_gap>=0 and pod_deck_gap>=0 and battery_pod_gap>=0 and driver_gap>=0
+            "encoder_cable_direction":"horizontal along x",
+            "pi_roof_vent_xy_mm":list(PI_VENT_SIZE),
+            "pi_cooler_top_z_mm":232.0,
+            "roof_underside_z_mm":BODY_BOTTOM+BODY_H-WALL}
+    passed=(motor_clear>=3 and floor_gap>=0 and pod_deck_gap>=0 and
+            battery_pod_gap>=0 and battery_front_wall_gap>=0 and
+            tray_motor_gap>=0 and driver_gap>=0)
     return {**values,"minimum_clearance_mm":round(min(motor_clear,floor_gap,pod_deck_gap,
-                                                        battery_pod_gap,driver_gap),3),
+                                                        battery_pod_gap,battery_front_wall_gap,
+                                                        tray_motor_gap,driver_gap),3),
             "pass":passed}
 
 
@@ -638,8 +696,9 @@ def shell_volume_mm3(option: WidthOption, opening_w=POD_EXIT_FIXED_W) -> float:
     inner=(BODY_L-2*WALL)*(option.body_w-2*WALL)*(BODY_H-2*WALL)
     base=outer-inner
     rear_opening=opening_w*POD_EXIT_H*WALL
+    roof_vent=PI_VENT_SIZE[0]*PI_VENT_SIZE[1]*WALL
     boss_holes=6*math.pi*(MOTOR_BOSS_D/2+0.25)**2*MOTOR_SEAT_WALL
-    return base-rear_opening-boss_holes
+    return base-rear_opening-roof_vent-boss_holes
 
 
 def point_line_distance(p,a,b):
@@ -673,8 +732,8 @@ def mass_cg_check(option: WidthOption) -> dict:
     for x in (-67.0,0.0,67.0):
         z=155+(x+67)*math.tan(math.radians(POD_SLOPE_DEG))
         items.append((POD_MASS_G,(x,0,z),"pod"))
-    items += [(BATTERY_MASS_G,(105,0,130),"battery_1"),
-              (BATTERY_MASS_G,(105,0,160),"battery_2"),
+    items += [(BATTERY_MASS_G,(120,0,133),"battery_1"),
+              (BATTERY_MASS_G,(120,0,157),"battery_2"),
               (PI_MASS_G,(-88,47,219.5),"Pi")]
     for x in (-92,0,92): items.append((MDD_MASS_G,(x,-32,213.5),"driver"))
     # Operational toe-down CG: every C-curve bulges rearward, per updated spec.
@@ -738,10 +797,11 @@ def ground_clearance_check() -> dict:
             "leg_toe_height_mm":0.0,"pass":BODY_BOTTOM==80 and lowest_nonleg>=80}
 
 
-def run_checks() -> dict:
+def run_checks(assembly: list[Mesh] | None = None) -> dict:
     width=width_options_check()
     mcg=mass_cg_check(SELECTED)
     folded=folded_stability_check(SELECTED,mcg["cg_xyz_mm"][:2])
+    assembly=assembly or build_assembly(SELECTED,parked=True)
     return {"locked":{"motor":MOTOR_NAME,"leg_radius_mm":LEG_R,"hip_pitch_mm":120},
             "selected_assembly":"B",
             "1_leg_sweep_selected":leg_sweep_check(SELECTED),
@@ -749,6 +809,7 @@ def run_checks() -> dict:
             "2_folded_stability":folded,
             "3_width_options":width,
             "4_internal_fit":{k:internal_fit_check(OPTIONS[k]) for k in ("A209","A214","B","C","C_FIXED")},
+            "4_cable_keepouts":cable_keepout_check(assembly),
             "5_pod_path_baseline":pod_path_check(SELECTED,POD_EXIT_BASELINE),
             "5_pod_path_fixed":pod_path_check(SELECTED,POD_EXIT_FIXED_W),
             "6_mass_cg":mcg,
@@ -773,6 +834,9 @@ def export_native_build123d(path: Path, option: WidthOption) -> tuple[bool,str]:
         shell=outer-inner
         rear=Box(2*WALL,POD_EXIT_FIXED_W,POD_EXIT_H,align=A).located(Location((-BODY_L/2,0,160)))
         shell= shell-rear
+        roof_vent=Box(PI_VENT_SIZE[0],PI_VENT_SIZE[1],2*WALL,align=A).located(
+            Location((PI_VENT_CENTER[0],PI_VENT_CENTER[1],BODY_BOTTOM+BODY_H)))
+        shell=shell-roof_vent
         for x in HIP_X:
             for side in (-1,1):
                 hole=Cylinder(MOTOR_BOSS_D/2+0.25,2*MOTOR_SEAT_WALL,align=A).rotate(Axis.X,90).located(
@@ -935,6 +999,7 @@ def write_report_option_b(checks: dict, backend_note: str, step_info: dict,
     folded=checks["2_folded_stability"]
     width=checks["3_width_options"]["B"]
     fit=checks["4_internal_fit"]["B"]
+    cable=checks["4_cable_keepouts"]
     pod0=checks["5_pod_path_baseline"]
     pod=checks["5_pod_path_fixed"]
     mass=checks["6_mass_cg"]
@@ -960,7 +1025,7 @@ def write_report_option_b(checks: dict, backend_note: str, step_info: dict,
         f"| 1 | Formula: exact swept-envelope bounds | minimum clearance {sweep['minimum_clearance_mm']:.2f} mm | **{status(sweep['pass'])}** |",
         f"| 2 | Geometry: folded box and four-arc support | {static['folded_xyz_mm'][0]:.0f} × {static['folded_xyz_mm'][1]:.0f} × {static['folded_xyz_mm'][2]:.0f} mm; support margin {folded['support_margin_mm']:.1f} mm | **{status(static['pass'] and folded['pass'])}** |",
         f"| 3 | Formula + assembly geometry | motor gap {width['opposing_motor_gap_mm']:.1f} mm; no gears | **{status(width['pass'])}** |",
-        f"| 4 | Formula: internal clearances | encoder pocket {fit['floor_to_encoder_clearance_mm']:.1f} mm; pod/deck {fit['front_pod_to_deck_clearance_mm']:.2f} mm | **{status(fit['pass'])}** |",
+        f"| 4 | Formula + geometry: internal clearances | encoder pocket {fit['floor_to_encoder_clearance_mm']:.1f} mm; cable clashes {len(cable['clashes'])} | **{status(fit['pass'] and cable['pass'])}** |",
         f"| 5 | Geometry/formula: pod path | 84 mm opening gives {pod['opening_side_clearance_each_mm']:.1f} mm/side; rear-leg clearance {pod['rear_leg_clearance_mm']:.1f} mm | **{status(pod['pass'])}** |",
         f"| 6 | Formula: realistic mass and CG | {mass_kg:.3f} kg; tripod margin {mass['support_triangle_margin_mm']:.1f} mm | **{status(mass['pass'])}** |",
         f"| 7 | Geometry/formula: ground clearance | lowest non-leg point {ground['lowest_nonleg_point_mm']:.1f} mm | **{status(ground['pass'])}** |", "",
@@ -979,7 +1044,9 @@ def write_report_option_b(checks: dict, backend_note: str, step_info: dict,
         f"The leg stack is the 10 mm flange coupling/inner clamp, 15 mm leg, and 3 mm countersunk outer clamp. Overall width is **{width['overall_width_mm']:.0f} mm** countersunk and **{width['overall_with_button_heads_mm']:.0f} mm** with 2.5 mm button heads. Gears, added shafts, and bearings are removed.", "",
         "## 4. Internal fit and cable routing", "",
         f"The deck bottom was raised to **{DECK_BOTTOM:.0f} mm**, creating **{fit['front_pod_to_deck_clearance_mm']:.2f} mm** above the highest pod while keeping the mast at {MAST_TOP:.0f} mm. A {ENCODER_POCKET_DEPTH:.1f} mm local floor pocket gives **{fit['floor_to_encoder_clearance_mm']:.1f} mm** encoder clearance.", "",
-        f"Every motor is clocked so its cable exits upward/outward. A **{ENCODER_CABLE_RESERVE:.0f} mm** connector/bend keep-out is included and does not enter the 5 mm opposing-motor gap.", "",
+        f"Every motor is clocked so its cable exits horizontally along x into an inter-hip bay. All six **{ENCODER_CABLE_RESERVE:.0f} mm** connector/bend keep-outs were tested against every non-source part: **{cable['comparisons']} comparisons, {len(cable['clashes'])} clashes**.", "",
+        f"Both batteries are now assembly geometry on a 3 mm bridge tray: battery 1 spans z=121–145 mm and battery 2 spans z=145–169 mm. Clearance is **{fit['battery_to_front_pod_clearance_mm']:.1f} mm** to the front pod, **{fit['battery_to_front_wall_clearance_mm']:.1f} mm** to the front wall, and **{fit['tray_to_front_motor_clearance_mm']:.1f} mm** below the tray to the front motors.", "",
+        f"The Pi cooler top remains at z={fit['pi_cooler_top_z_mm']:.1f} mm, but the roof now has an open **{PI_VENT_SIZE[0]:.0f} × {PI_VENT_SIZE[1]:.0f} mm** section above it, removing the former 0.5 mm intake restriction.", "",
         "## 5. Pod path", "",
         f"The original 70 mm opening still fails by {abs(pod0['opening_side_clearance_each_mm']):.1f} mm per side. The retained **84 × 70 mm** opening passes with {pod['opening_side_clearance_each_mm']:.1f} mm lateral and {pod['opening_vertical_clearance_each_mm']:.1f} mm vertical clearance per side.", "",
         "## 6. Realistic mass and CG", "",
@@ -1032,7 +1099,7 @@ def main() -> int:
     fallback_info={}
     if not ok:
         fallback_info=write_faceted_step(ROOT/"shravan_assembly.step",assembly)
-    checks=run_checks()
+    checks=run_checks(assembly)
     (ROOT/"cad_checks.json").write_text(json.dumps({"backend":backend_note,"checks":checks,
                                                      "part_mesh_checks":part_checks},indent=2)+"\n")
     render_views(assembly)
@@ -1042,6 +1109,7 @@ def main() -> int:
                       "selected_leg_sweep_pass":checks["1_leg_sweep_selected"]["pass"],
                       "selected_static_pass":checks["2_static_box"]["B"]["pass"],
                       "folded_stability_pass":checks["2_folded_stability"]["pass"],
+                      "cable_keepout_pass":checks["4_cable_keepouts"]["pass"],
                       "baseline_pod_path_pass":checks["5_pod_path_baseline"]["pass"],
                       "fixed_pod_path_pass":checks["5_pod_path_fixed"]["pass"],
                       "mass_cg_pass":checks["6_mass_cg"]["pass"],
