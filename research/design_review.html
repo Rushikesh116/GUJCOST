@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SHRAVAN: faults and drawbacks in the design</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  html{color-scheme:light only;background:#ffffff;color:#1d1d1f}
+  body{max-width:1060px;margin:2rem auto;padding:0 1.2rem;font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f}
+  h1{border-bottom:2px solid #3b6fd8;padding-bottom:.2rem;margin-top:2.4rem}h1.title{border:0;font-size:2rem}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:1rem 0;display:block;overflow-x:auto}
+  th,td{border:1px solid #d0d7de;padding:5px 7px;vertical-align:top}th{background:#f2f5fa}tr:nth-child(even) td{background:#fafbfc}
+  code{background:#f2f2f2;padding:1px 4px;border-radius:3px}a{color:#2456c7}
+  #TOC{background:#f7f9fc;border:1px solid #dde3ee;border-radius:8px;padding:.6rem 1.2rem;margin:1rem 0}
+  figure.svgfig{margin:1.2rem 0;text-align:center}figure.svgfig svg{max-width:100%;height:auto}figcaption{font-size:13px;color:#555}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SHRAVAN: faults and drawbacks in the design</h1>
+<p class="subtitle">Independent review of the proposal and the v2 design
+study (29 November 2026)</p>
+</header>
+<p><strong>How to read this.</strong> Faults are ranked by how much
+score or schedule they can cost. Tags: <strong>[V]</strong> verified
+against a source, <strong>[C]</strong> computed here (script
+<code>design_review_checks.py</code>, output in
+<code>design_review_checks_out.md</code>), <strong>[J]</strong>
+engineering judgement that needs a test, <strong>[E]</strong> estimate
+from typical values. “In the proposal” means the 30-page PDF; “in v2”
+means the design study in <code>report.md</code>, which already fixed 14
+of the proposal’s problems. The faults below are the ones
+<strong>not</strong> yet fixed, plus faults the v2 study itself
+introduced.</p>
+<h1 id="the-five-that-can-sink-the-entry">The five that can sink the
+entry</h1>
+<h2
+id="the-victim-declaration-rule-can-never-fire-for-a-single-cue-arena-score-gate-j-from-the-text">1.
+The victim-declaration rule can never fire for a single-cue arena (score
+gate) [J, from the text]</h2>
+<p>Proposal §12.5 says motion and sound are only corroborating and “no
+scoring line depends on them”. It then sets two presets that do depend
+on them:</p>
+<ul>
+<li>Colour-coded dummies only: declare on <strong>form plus one
+corroborating sign</strong>.</li>
+<li>Thermal dummies only: declare on <strong>heat plus one corroborating
+sign</strong>.</li>
+</ul>
+<p>The only corroborating signs are motion, and sound in Config B. The
+proposal itself says the arena’s dummies are plastic and “respire
+nothing” (§12.3). A static dummy produces neither. So in an arena that
+uses one cue, the robot sees the dummy, logs it as a candidate, and
+never approaches or deploys, because “single-sign detections… do not
+trigger an approach or a deployment” (§12.5). Pods are only released
+after a declaration, so <strong>that one rule gates all 20-point victim
+lines and all 30-point aid lines</strong>. v2 (§4) keeps the same
+presets and its time manager still says “best remaining
+<em>confirmed</em> candidate”.</p>
+<p><strong>Fix.</strong> Make the second sign something a static dummy
+does provide: a second independent view (after a 20 to 30 cm sideways
+move the blob keeps its range, size and temperature), plus persistence
+over time. Treat motion and sound as bonus confidence, never as a
+requirement. Add a time-decaying threshold: after about 150 s, deliver
+to the best single-sign candidate. A pod spent on a false positive costs
+30 points, but an unspent pod costs 30 points as well.</p>
+<h2
+id="the-gait-speed-model-in-v2-is-geometrically-impossible-so-the-time-bonus-is-at-risk-c">2.
+The gait-speed model in v2 is geometrically impossible, so the time
+bonus is at risk [C]</h2>
+<p><code>checks.py</code> computes leg rpm from
+<code>v = rpm × π·R × 0.7</code>, i.e. 143 mm of advance per revolution
+for the R65 leg. The geometry in <code>notes/B-locomotion.md</code>
+gives the stride as <code>2R·sin(φ/2)</code> per stance sweep φ, which
+can never exceed 2R = 130 mm even for a 180° sweep. v2 then builds on
+that, saying “rolling tripod at about 45 to 50 rpm” is enough. Using the
+stride geometry, speed at 50 rpm is:</p>
+<table>
+<thead>
+<tr>
+<th>stance sweep</th>
+<th>stride</th>
+<th>no slip</th>
+<th>30% slip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60°</td>
+<td>65 mm</td>
+<td>0.054 m/s</td>
+<td>0.038 m/s</td>
+</tr>
+<tr>
+<td>90°</td>
+<td>92 mm</td>
+<td>0.077 m/s</td>
+<td>0.054 m/s</td>
+</tr>
+<tr>
+<td>120°</td>
+<td>113 mm</td>
+<td>0.094 m/s</td>
+<td>0.066 m/s</td>
+</tr>
+</tbody>
+</table>
+<p>To make 0.10 m/s with 30% slip the legs need 76 to 132 rpm, not 42 to
+50. Workstream B’s own note already said the average must be about 92
+rpm (§ “Required speed”); the v2 text replaced it with the wheel
+formula.</p>
+<p>The mission model in <code>checks.py</code> finishes in 300 s only if
+the robot averages at least <strong>0.072 m/s</strong> (0.078 m/s for
+the 285 s time-manager cut-off). The chosen motor turns 58 rpm at its 8
+kg·cm rated load, which gives about 0.044 to 0.076 m/s once slip is
+included. So the <strong>20-point bonus is more likely lost than
+won</strong> with the recommended motor. A second concern [J]: at
+constant speed, with the two tripods half a cycle apart, each tripod
+touches the ground only during its stance sweep (60° to 120° of every
+180°), so there are moments with no leg support. That is a bouncing
+gait, which is why RHex uses a slow stance and fast swing, and why the
+report itself calls body bounce “the real enemy”.</p>
+<p><strong>Fix.</strong> Gate 0a must record speed against rpm on a
+single leg or two-leg rig, not only stall torque. Choose the gearbox
+ratio after that (a 1:60 / about 100 rpm 545 is the obvious candidate),
+and re-run the time budget with the measured stride. If speed lands
+below 0.072 m/s, shorten the path rather than hoping: two lanes plus the
+start scan, or fewer turns.</p>
+<h2
+id="one-classic-esp32-does-not-have-enough-pins-for-the-six-hip-design-c">3.
+One classic ESP32 does not have enough pins for the six-hip design
+[C]</h2>
+<p>v2 moved the gait board from the S3 to a classic ESP32 to get 8 pulse
+counters. Counting what that board must connect gives <strong>45
+pins</strong> (12 PWM for six BTS7960 boards, 12 encoder lines, 6 Hall
+index, 6 current-sense, I2C, UART to the Pi, servo, occupancy,
+break-beam, LEDs). A classic ESP32 offers roughly 25 to 28 usable GPIOs,
+and some are input-only or strapping pins (that count is from memory;
+the Espressif datasheet is the authority). Two more catches: ESP-NOW
+needs the Wi-Fi radio, and ADC2 readings fail while Wi-Fi is running,
+leaving only the ADC1 pins (GPIO 32 to 39) for the six current-sense
+lines [V, <a
+href="https://docs.espressif.com/projects/esp-faq/en/latest/software-framework/peripherals/adc.html">Espressif
+ADC docs</a>].</p>
+<p><strong>Fix (any one).</strong> Add a PCA9685 PWM expander (about Rs
+200) and an ADS1115 for current sense; or split the work across two
+cheap MCUs, one per tripod, each driving three hips; or use an
+RP2040/RP2350, whose PIO blocks decode quadrature and give plenty of
+pins. Decide before ordering boards.</p>
+<h2
+id="the-leg-is-the-least-proven-part-and-v2-does-not-test-it-early-enough-j-c">4.
+The leg is the least proven part and v2 does not test it early enough
+[J, C]</h2>
+<ul>
+<li>The proposal’s stiffness uses E = 20 GPa. Room-temperature wet layup
+without a vacuum bag usually gives noticeably lower stiffness.
+Deflection scales with 1/E: at 15 GPa the tip deflects 17 mm instead of
+12.8 mm, at 12 GPa it is 21 mm, so loaded clearance falls from about 97
+mm to about 89 mm [C].</li>
+<li>Mid-arc bending stress is only 36 MPa for level walking [C], but
+climbing doubles it and landings may triple it (about 71 and 107 MPa).
+Glass/epoxy fatigue and the <strong>ply drops</strong> where 4 plies
+step to 2 (a classic delamination site) are the likely failures, and
+nobody has found published failure data for this leg type (workstream
+B).</li>
+<li>“Four plies at 2.5 mm” means about 0.6 mm per ply, i.e. heavy woven
+roving. The BOM cloth reference is a light cloth at Rs 125 to 200 per
+m². With 200 to 300 gsm cloth, 2.5 mm is closer to 8 to 12 plies.</li>
+<li>The proposal’s hip torque margin (2.6×) was computed against the 20
+kg·cm figure, and v2 now carries a mass estimate (3.3 kg) that is
+probably low (fault 6).</li>
+</ul>
+<p><strong>Fix.</strong> Make and break three coupons in the first week
+(three-point bend, cycle to failure), then build the full legs. This
+costs under Rs 500 and de-risks the ABR-II evidence wall, which depends
+on these force-deflection plots.</p>
+<h2
+id="the-rules-you-designed-against-are-still-unconfirmed-and-the-schedule-has-moved-v-absence">5.
+The rules you designed against are still unconfirmed, and the schedule
+has moved [V-absence]</h2>
+<p>Arena size, rubble type, number of victims and dummy specification,
+who supplies the packs, the radio rules and the PoC date were never
+found (notes A, §10). Each one can invalidate a major design choice:
+pack supply decides whether the pod is allowed at all; more than three
+victims caps aid points at 90; a radio ban kills the live map and the
+ESP-NOW demo. The v2 timeline put Gate 0a in 25 Nov to 8 Dec and Gate 0
+in 9 to 22 Dec, which means it is <strong>happening now</strong> and the
+date it depends on is unknown. If the helpdesk email has not gone out,
+it is the cheapest risk reduction available.</p>
+<h1 id="serious-design-faults">Serious design faults</h1>
+<h2 id="there-is-no-mass-budget-and-v2s-3.3-kg-target-looks-low-e">6.
+There is no mass budget, and v2’s 3.3 kg target looks low [E]</h2>
+<p>Typical part weights (6 × 545-class motors at about 225 g, 3 pods at
+about 245 g, battery, six BTS7960 boards at about 35 g, legs, chassis)
+sum to roughly <strong>3.6 kg</strong>. Pods alone are about 20% of the
+robot. A 10% heavier robot needs about 10% more hip torque, and the
+motor choice is already “margin only for short climbs”. The BTS7960 is
+also a physically large board; six of them plus a Pi 5, a three-pod
+magazine and an escapement in a 240 × 150 × 130 mm body is a packaging
+problem the study treated only as “check with the gauge frame”.
+<strong>Fix:</strong> weigh each part from its listing or on a scale and
+keep a running mass table in the repo.</p>
+<h2
+id="thermal-detection-is-described-for-a-static-camera-but-the-camera-is-bouncing-j-v-secondary">7.
+Thermal detection is described for a static camera but the camera is
+bouncing [J, V-secondary]</h2>
+<p>The v2 plan uses “thermal background subtraction → blobs gated by
+size, temperature and persistence (≥ 5 of 8 frames)”. Temporal
+background subtraction needs a still camera, and a RHex-class body
+pitches and rolls at the gait frequency. The MLX90640 also builds each
+frame from two interleaved subpages; vendor and forum reports describe
+blur on pixels when the subject moves even slightly [<a
+href="https://www.waveshare.com/wiki/MLX90640-D55_Thermal_Camera">Waveshare
+wiki</a>, <a
+href="https://media.melexis.com/-/media/files/documents/datasheets/MLX90640-datasheet-melexis.pdf">Melexis
+datasheet</a>]. Noise also rises with refresh rate, so 8 Hz is noisier
+than the 0.1 K figure quoted at 1 Hz. <strong>Fix:</strong> use a
+per-frame <strong>spatial</strong> background (local median), gate on
+sample-and-hold during stance, and measure real detection range at Gate
+2 with a heated dummy at the robot’s actual camera height (about 15 to
+20 cm), not at 1.5 m on paper.</p>
+<h2 id="coverage-assumes-clear-lines-of-sight-j">8. Coverage assumes
+clear lines of sight [J]</h2>
+<p>Lane spacing (1.0 to 1.33 m) comes from the thermal field of view at
+an assumed 1.5 m range. With the camera at the same height as a 110 mm
+rubble step, bricks and rebar block the view, so real coverage is a
+visibility problem, not a distance problem. A victim behind a wall of
+debris is never seen from the lane. The planner should keep a
+<strong>seen/unseen grid</strong> (ray-cast on the occupancy map) and
+send the robot to unseen cells, not just fixed lanes.</p>
+<h2 id="pose-estimate-is-weaker-than-the-plan-assumes-j">9. Pose
+estimate is weaker than the plan assumes [J]</h2>
+<p>v2 swapped the BNO055 for an MPU-6050 to save about Rs 1,600. The
+MPU-6050 has no magnetometer or onboard fusion, so yaw is gyro
+integration, which drifts, and six motors plus gait bounce pollute the
+accelerometer used for tilt. Leg odometry slips (expected 10 to 30%
+distance error). The study’s answer is “wall-snapping because a boxed
+arena gives free loop closure”, but the arena may be an open marked
+field. If it has no walls, both the pose and the “return to candidate”
+logic degrade. <strong>Fix:</strong> keep the BNO055 (or a
+BMI270/ICM-42688 class part with proper calibration) and treat
+wall-snapping as a bonus, with a fallback of visual re-acquisition of
+the candidate by its thermal blob.</p>
+<h2 id="watchdog-and-logging-are-fragile-on-a-linux-pi-j">10. Watchdog
+and logging are fragile on a Linux Pi [J]</h2>
+<ul>
+<li>The 200 ms Pi heartbeat is shorter than typical Python stall times
+when OpenCV, a Flask map server, py_trees and the logger share one
+interpreter. A single garbage-collection or SD-write pause halts the
+legs mid-run. Use ≥ 500 ms, run the heartbeat in its own process, and
+log every trip.</li>
+<li>The design has a hard kill switch and an append-only log on the SD
+card. A power cut during a write can corrupt the card on the competition
+day. Use a read-only root with a separate log partition (or a
+soft-shutdown button) and <code>fsync</code> the log.</li>
+</ul>
+<h2 id="sensor-specs-in-the-study-are-looser-than-the-datasheets-v">11.
+Sensor specs in the study are looser than the datasheets [V]</h2>
+<ul>
+<li>The VL53L5CX runs at <strong>15 Hz in 8×8 mode</strong> (60 Hz
+applies to 4×4) [V, <a
+href="https://st.com/resource/en/user_manual/um2884-a-guide-to-using-the-vl53l5cx-multizone-timeofflight-ranging-sensor-with-a-wide-field-of-view-ultra-lite-driver-uld-stmicroelectronics.pdf">ST
+UM2884</a>]. The architecture calls the ToF layer a “1 kHz reflex”; the
+sensors give new data tens of milliseconds apart, so the reflex loop is
+fast but the data are not. “Sample in stance only” at 15 Hz leaves few
+clean samples per second at about 1 Hz leg rotation.</li>
+<li>The two VL53L1X boards share the default I2C address and need XSHUT
+pins to be re-addressed; the VL53L5CX uploads firmware at power-up. Put
+the I2C wiring, pull-ups and noise from six PWM drivers on the design
+list now.</li>
+<li>The OV5647 camera in v2 (Rs 800) has a manual-focus lens normally
+set far away, and a rolling shutter. Drop verification happens at 150 to
+400 mm, so it needs refocusing by hand (or the autofocus Camera Module
+3), and body vibration will smear fast frames [J].</li>
+</ul>
+<h2 id="the-pod-the-fix-is-right-but-new-problems-appear-j-e">12. The
+pod: the fix is right but new problems appear [J, E]</h2>
+<ul>
+<li>v2’s three pods are 70 mm capsules. Lying side by side they take 210
+of the 240 mm body, before the escapement and frame.</li>
+<li>A roly-poly shape with a hemispherical base <strong>rolls on slopes
+and rubble</strong>, which is the opposite of what a pod beside a victim
+should do. The 500 mm acceptance radius and one re-attempt cover it but
+were not tested.</li>
+<li>The righting calculation assumes fixed ballast and a fixed water
+centre of gravity. A partly filled pouch sloshes and moves the CG when
+tilted; test with real water. Steel ballast in a thin shell around the
+base also shrinks the water space, raising the water’s CG slightly.</li>
+<li>The chute only exits on one side, and a boustrophedon sweep reverses
+direction every lane, so the victim is on the chute side only on
+alternate passes. The approach controller must be able to circle the
+victim, which costs time that is not in the budget.</li>
+</ul>
+<h1 id="smaller-or-situational-problems">Smaller or situational
+problems</h1>
+<ol start="13" type="1">
+<li><strong>The tiny-AI answer needs one correction.</strong> I earlier
+told you TinyNav ran on an ESP32 at 30 ms. The research found it ran on
+an <strong>ESP32-P4</strong>, a far stronger chip, so that number does
+not transfer to an S3 or a classic ESP32. v2 also swapped the S3 for a
+classic ESP32, which removes the only part that could run vision AI on
+the microcontroller; the “shadow-mode CNN” on the classic ESP32 has no
+benchmark. On-MCU vision AI is therefore only possible on a separate S3
+or P4 node. For scoring this does not matter (the Pi does the vision);
+for your goal of “AI inside the microcontroller” it does.</li>
+<li><strong>Budget gaps.</strong> 57% of the v2 rupees are estimates and
+the biggest, six motors at Rs 9,000, has no Indian price. Not in the
+BOM: the mandatory patent filing, a 3D printer or printing service (1 kg
+of PETG is cheap but the printing is not if you do not own a printer),
+vacuum-bagging and casting tools, travel and the PoC video. These could
+eat the 14% contingency.</li>
+<li><strong>The “novelty” claim is thin.</strong> Workstream E ran three
+patent-oriented searches and could not query the Indian patent office,
+so “not found” is not “novel”. It also found close pieces of prior art:
+US10254114 (self-righting sensor node), SubT breadcrumb relays, and
+robot-mounted breathing radar. The combination may still be new, but a
+professional search should come before the mandatory filing makes
+claims.</li>
+<li><strong>The acoustic innovation does not score and may not work in
+the arena.</strong> With inert dummies the pods hear nothing, and
+ESP-NOW at 2.4 GHz in a crowded exhibition hall and through debris is
+unreliable. v2 keeps pods as optional, which is correct, but then the
+headline idea is something you demonstrate, not something that earns
+points. Plan the demo with a team-supplied tapper.</li>
+<li><strong>ABR-II classification remains an argument.</strong> Only the
+silicone pods, chute and toe pads are soft; the legs are a stiff
+composite. The proposal says it will accept reclassification to ABR-I;
+get the written answer.</li>
+</ol>
+<h1 id="what-i-would-do-first-in-order">What I would do first (in
+order)</h1>
+<ol type="1">
+<li>Fix the declaration rule (fault 1). No hardware needed; it protects
+the most points.</li>
+<li>Run the single-leg speed-versus-rpm test on one candidate motor, and
+re-do the time budget (fault 2).</li>
+<li>Decide the controller split before ordering boards: a PCA9685 and
+ADS1115 on the classic ESP32, or two MCUs, or an RP2040 (fault 3).</li>
+<li>Make three leg coupons and break them (fault 4).</li>
+<li>Send the helpdesk email, and re-plan the schedule once you have the
+PoC date (fault 5).</li>
+<li>Start a mass table and weigh everything (fault 6).</li>
+</ol>
+<p><strong>Not independently checked:</strong> real arena rules, real
+part weights and Indian prices, the true usable-GPIO count of your exact
+ESP32 board, and any behaviour that needs the robot built. Faults 7 to
+12 are reasoned from how these parts usually behave; they are the
+likeliest problems, not proven ones.</p>
+</body>
+</html>

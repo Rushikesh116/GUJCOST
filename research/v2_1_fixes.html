@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SHRAVAN v2.1: fixes and a plan for the 18 December proof of concept</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  html{color-scheme:light only;background:#ffffff;color:#1d1d1f}
+  body{max-width:1060px;margin:2rem auto;padding:0 1.2rem;font:16px/1.55 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f}
+  h1{border-bottom:2px solid #3b6fd8;padding-bottom:.2rem;margin-top:2.4rem}h1.title{border:0;font-size:2rem}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:1rem 0;display:block;overflow-x:auto}
+  th,td{border:1px solid #d0d7de;padding:5px 7px;vertical-align:top}th{background:#f2f5fa}tr:nth-child(even) td{background:#fafbfc}
+  code{background:#f2f2f2;padding:1px 4px;border-radius:3px}a{color:#2456c7}
+  #TOC{background:#f7f9fc;border:1px solid #dde3ee;border-radius:8px;padding:.6rem 1.2rem;margin:1rem 0}
+  figure.svgfig{margin:1.2rem 0;text-align:center}figure.svgfig svg{max-width:100%;height:auto}figcaption{font-size:13px;color:#555}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SHRAVAN v2.1: fixes and a plan for the 18 December
+proof of concept</h1>
+<p class="subtitle">Written 29 November 2026. 19 days to the PoC.</p>
+</header>
+<p><strong>Tags.</strong> <strong>[V]</strong> verified against a
+source, <strong>[C]</strong> computed by a script in this folder,
+<strong>[E]</strong> estimate, <strong>[J]</strong> judgement. Where
+this note disagrees with <code>report.md</code>, this note wins.</p>
+<h1 id="what-the-official-pdf-changes">1. What the official PDF
+changes</h1>
+<p>I read <code>robofest-app-cat.pdf</code> (3 pages, GUJCOST
+guidelines) and the Stages and Prizes pages. The portal’s Index page
+shows no dates in its static HTML, so I could not confirm 18 December
+myself; I’m using your date.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Source</th>
+<th>What it means for SHRAVAN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Track (b) scoring is 20 per victim, 30 per aid pack, 20 for
+finishing under 5 minutes</td>
+<td>PDF p.1 [V]</td>
+<td>The scoring in your proposal is right. Earlier “unconfirmed”
+warnings can be dropped.</td>
+</tr>
+<tr>
+<td>Minimum arena 4 m × 4 m; zones include rubble; navigation aids may
+include line tracks, colour zones, QR codes, dummy markers</td>
+<td>PDF p.2 [V]</td>
+<td>Design for at least 4 × 4 m; do not assume walls.</td>
+</tr>
+<tr>
+<td>General scoring matrix: mission completion up to 60, technical
+accuracy 20, <strong>innovation 10</strong>, time efficiency 10;
+penalties −5 to −20 for rule violations or <strong>manual
+intervention</strong>; qualifying score 60</td>
+<td>PDF p.2 [V]</td>
+<td>Innovation is worth at most 10 of 100. The listening pods are worth
+at most a slice of that. Reliability earns the other 90. Never touch the
+robot during a run.</td>
+</tr>
+<tr>
+<td>Robot must be fully autonomous, use vision/sensors/AI, and fit a 30
+cm cube <strong>in the static condition</strong>; the workspace may
+exceed it</td>
+<td>PDF p.2 [V]</td>
+<td>The 300 mm rule only applies at rest. See §6 for what that
+allows.</td>
+</tr>
+<tr>
+<td>Teams must be present and ready to perform their challenge; the
+committee may pick any team at random; students perform the task and
+answer questions; mentors are not involved</td>
+<td>PDF p.1 [V]</td>
+<td>Plan for a <strong>live demo plus questions</strong>, with a video
+as backup. Everyone on the team must be able to explain the design.</td>
+</tr>
+<tr>
+<td>PoC stage is “functional prototypes within 1–2 months”; the
+committee examines the PoC; Rs 2.0 lakh on approval and recommendation.
+Finale guidelines will be issued “based on the hardware shown at PoC”
+and may be revised after the PoC</td>
+<td>Stages page, PDF p.2 [V]</td>
+<td>The PoC needs a <strong>working</strong> robot. The finale rules
+will come later, so do not over-fit to unknowns now.</td>
+</tr>
+<tr>
+<td>Still not published: PoC format (live or video), venue, how many
+victims, rubble spec, who supplies packs, radio rules</td>
+<td>[V-absence]</td>
+<td>Phone the helpdesk tomorrow (079-23259362). Questions are listed in
+§7.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="fixes-made">2. Fixes made</h1>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Fault (from <code>design_review.md</code>)</th>
+<th>Status</th>
+<th>What was done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Declaration rule can never fire in a single-cue arena</td>
+<td><strong>Fixed in code</strong></td>
+<td><code>code/shravan_decision.py</code>: evidence from heat, colour
+and a <strong>second independent view</strong> (parallax) replaces
+“motion or sound”. Threshold relaxes after 120 s so an unspent pod is
+never worth more than a delivered one. 9 tests pass, including one
+showing the old rule never fires for a static dummy
+(<code>python3 -m unittest -v</code> in <code>code/</code>). <strong>You
+still have to wire it into the behaviour tree.</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gait speed model wrong, 1:90 motor too slow</td>
+<td><strong>Fixed in the model; your purchase decision
+needed</strong></td>
+<td><code>checks.py</code> corrected; new <code>gait_motor.py</code>.
+With a slow-stance/fast-swing clock and 30% slip, the 1:90 reaches only
+0.04–0.05 m/s, the 1:50 about 0.07–0.09 m/s [C, E]. Details in §3.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>45 pins needed on a classic ESP32</td>
+<td><strong>Fixed in design</strong></td>
+<td>PCA9685 for the 12 PWM lines, drop per-hip current sensing and Hall
+index for the PoC. About 24 pins. Pin map in §4.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Leg laminate unproven</td>
+<td><strong>Plan</strong></td>
+<td>Make coupons on day 1 and print TPU/PETG fallback legs in parallel,
+so the robot can walk even if the glass-fibre legs fail.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rules unknown</td>
+<td><strong>Partly resolved</strong></td>
+<td>Scoring confirmed; format, arena and pack questions remain
+(§7).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>No mass budget</td>
+<td><strong>Started</strong></td>
+<td>Estimate 3.6 kg (§5). Weigh each part as it arrives.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MPU-6050 yaw drift</td>
+<td><strong>Fixed</strong></td>
+<td>BNO055 back in the BOM (+Rs 1,600). It saves software time too,
+which matters more now.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>200 ms watchdog, SD corruption</td>
+<td><strong>Spec changed</strong></td>
+<td>Heartbeat ≥ 500 ms from its own process; log to RAM and flush every
+2 s; read-only root; use the soft shutdown before the kill switch.
+Firmware to do.</td>
+</tr>
+<tr>
+<td>2/BOM</td>
+<td>v2 BOM had pods’ electronics, Hall sensors, MPU-6050</td>
+<td><strong>New BOM <code>poc21</code></strong></td>
+<td>Rs 44,895 (§5).</td>
+</tr>
+<tr>
+<td>13–17</td>
+<td>Tiny-AI, budget gaps, IP claim, acoustic demo, ABR-II</td>
+<td><strong>Deferred</strong></td>
+<td>Not on the 19-day path; revisit after the PoC.</td>
+</tr>
+</tbody>
+</table>
+<p>Not touched: faults 7, 8, 11 and 12 (thermal on a moving camera,
+line-of-sight coverage, sensor limits, pod packaging). They are software
+and test work that belongs in the schedule below.</p>
+<h1 id="the-motor-decision-needs-you-by-tomorrow">3. The motor decision
+(needs you by tomorrow)</h1>
+<p>The vendor’s 12 V table for the JGB37-545-equivalent motor
+[V-secondary, <a
+href="https://rcdrone.top/products/chihai-gm37-545abhl-dc-gear-motor-ab-hall-encoder">listing</a>]:
+<strong>1:50 = 112 rpm no-load, 95 rpm and 4.8 kgf·cm rated; 1:90 = 62
+rpm no-load, 52 rpm and 8.5 kgf·cm rated</strong>. Rated power is about
+4.6 W per motor either way, so a lower ratio trades torque for
+speed.</p>
+<p>Modelled speed, 3.6 kg, R65 legs, 30% slip (full table in
+<code>gait_motor_out.md</code>) [C, E]:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>motor</th>
+<th>60° sweep</th>
+<th>90° sweep</th>
+<th>120° sweep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:90</td>
+<td>0.024 m/s</td>
+<td>0.038 m/s</td>
+<td>0.052 m/s</td>
+</tr>
+<tr>
+<td><strong>1:50</strong></td>
+<td>0.043 m/s</td>
+<td>0.068 m/s</td>
+<td><strong>0.094 m/s</strong></td>
+</tr>
+<tr>
+<td>1:40 (extrapolated, not vendor data)</td>
+<td>0.054 m/s</td>
+<td>0.085 m/s</td>
+<td>0.117 m/s</td>
+</tr>
+<tr>
+<td>1:30 (extrapolated, not vendor data)</td>
+<td>0.072 m/s</td>
+<td>0.114 m/s</td>
+<td>0.115 m/s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>You need <strong>0.072 m/s or more</strong> to finish the mission
+model in 300 s (0.078 m/s for the 285 s cut-off).</li>
+<li>A bigger stance sweep gives more stride but a bigger body bob (9, 19
+and 32 mm for 60°, 90° and 120°) and higher peak torque. Climbing torque
+with the 1:50 at 120° is slightly above what the motor gives (1.33
+against 1.10 N·m), so steps rely on momentum.</li>
+<li>Lower ratios are faster but have less torque for climbing. The ratio
+between 1:30 and 1:50 is the real trade.</li>
+</ul>
+<p><strong>Recommendation.</strong> Order <strong>1:50</strong> unless
+the seller shows you a 12 V 1:30 or 1:40 with a torque–speed curve. Do
+not wait more than a day, because delivery time is now the schedule. Buy
+one spare. The speeds above come from a model; the single-leg test on
+day 4 decides the sweep angle, not this table.</p>
+<h1
+id="pin-map-for-the-gait-board-classic-esp32-e-check-against-your-devkits-pinout">4.
+Pin map for the gait board (classic ESP32) [E, check against your
+devkit’s pinout]</h1>
+<ul>
+<li><strong>Encoders (12, hardware pulse counters on 6 of 8
+units):</strong> GPIO 34, 35, 36, 39 (input-only), 32, 33, 25, 26, 27,
+14, 13, 4.</li>
+<li><strong>I2C (BNO055, PCA9685, two VL53L1X):</strong> GPIO 21,
+22.</li>
+<li><strong>UART2 to the Pi:</strong> GPIO 16, 17.</li>
+<li><strong>Servo:</strong> 18. <strong>Occupancy sensor:</strong> 19.
+<strong>Break-beam:</strong> 23.</li>
+<li><strong>PCA9685 OE (hardware motor cut), VL53L1X XSHUT ×2, status
+LED:</strong> from GPIO 2, 5, 12, 15, which are boot-strapping pins.
+Check their boot state with the real board, or move the LED/XSHUT onto
+spare I2C GPIO expander lines.</li>
+<li><strong>Dropped for the PoC:</strong> per-hip current sense (stall
+detection comes from encoder speed against command, plus the INA219 on
+the pack) and Hall index (every run starts with the legs in the parked
+pose from a jig, which sets zero).</li>
+<li>The BTS7960 boards take R_EN/L_EN tied high; the PCA9685 supplies
+RPWM/LPWM.</li>
+</ul>
+<h1 id="the-poc-build-bom-and-mass">5. The PoC build: BOM and mass</h1>
+<p><strong>BOM <code>poc21</code>: Rs 44,895</strong> (computed by
+<code>bom.py</code>; contingency Rs 5,105 = <strong>10.2%</strong> of
+the Rs 50,000 seed, <strong>before</strong> anything you already own).
+Changes against v2: 1:50 motors, + PCA9685 (Rs 250), + BNO055 instead of
+MPU-6050 (Rs 1,600 more), + spare motor (Rs 1,500), + TPU filament for
+fallback legs (Rs 900), − Hall sensors, − pod electronics (Rs 2,200).
+Full table in <code>bom_tables.md</code> and <code>bom.csv</code>
+(variant <code>poc21</code>). 24,750 of it is still estimates (no live
+price for motors, drivers, battery).</p>
+<p><strong>Mass [E, typical part weights].</strong> About <strong>3.6
+kg</strong>: motors about 1.35 kg, three pods 0.74 kg, chassis 0.35 kg,
+legs and hubs 0.34 kg, battery 0.23 kg, drivers 0.21 kg, Pi and sensors
+0.20 kg, wiring and the rest 0.20 kg
+(<code>design_review_checks_out.md</code>). Keep ≤ 3.8 kg. Pods without
+electronics weigh the same, so dropping pucks saves money, not mass.</p>
+<h1 id="the-19-day-plan-29-nov-to-18-dec">6. The 19-day plan (29 Nov to
+18 Dec)</h1>
+<p><strong>Minimum viable PoC (must have).</strong> The robot (1) walks
+over a brick/rubble strip by itself, 3 runs out of 5; (2) finds and
+declares a heat dummy and a colour dummy with the new rule; (3) drops a
+pod beside one that rights itself; (4) does that in one continuous,
+hands-off run you have on video. Everything else is a bonus.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dates</th>
+<th>Work</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>29–30 Nov</strong></td>
+<td>Decide the motor. Place <strong>all</strong> orders (§5) by noon on
+the 30th, choosing sellers with 2–3 day delivery. Phone the helpdesk
+(§7). Print chassis parts and the first set of TPU/PETG legs
+<em>now</em>. Cut glass-cloth coupons and mandrel for the real legs.
+List what you already own and subtract it from the BOM.</td>
+<td>Orders placed, helpdesk answered</td>
+</tr>
+<tr>
+<td><strong>1–5 Dec</strong></td>
+<td>Firmware on the ESP32 as parts arrive: encoder counting, PCA9685
+PWM, gait clock, 500 ms watchdog. Assemble the mule (six motors, printed
+legs, no sensors). Break the coupons. Print and cast the pod; run the
+side-drop test with real water, 20 drops. Set up the Pi (thermal,
+camera, read-only log).</td>
+<td>Mule walks on the floor</td>
+</tr>
+<tr>
+<td><strong>6–9 Dec</strong></td>
+<td><strong>Gate 0 on rubble</strong>: speed, step height, tips per 20
+passes, stall events. Choose the sweep angle. Swap in glass-fibre legs
+only if they are ready and tested; otherwise keep printed legs and
+document why.</td>
+<td>Numbers recorded</td>
+</tr>
+<tr>
+<td><strong>8–12 Dec</strong> (in parallel)</td>
+<td>Perception on the Pi: spatial-background heat detection, colour
+detection, <code>shravan_decision.py</code> wired in, bang-bang
+approach. Magazine and chute for <strong>one pod first</strong>, then
+three. Camera focus fixed at 30–50 cm and tested at the drop
+distance.</td>
+<td>Declares both dummy types on the bench</td>
+</tr>
+<tr>
+<td><strong>12–15 Dec</strong></td>
+<td>Integration: sweep → detect → approach → drop → resume, with the
+time manager. Run 10 full attempts and log every failure. Fix the top
+three.</td>
+<td>One clean full run</td>
+</tr>
+<tr>
+<td><strong>16–17 Dec</strong></td>
+<td>Rehearse 10 runs. Record the video. Print the evidence sheet:
+force–deflection plot if legs were tested, pod righting clip, run log.
+Questions practice: every team member explains one subsystem. Pack
+spares: legs, motor, driver, battery, tools.</td>
+<td>Video done, bag packed</td>
+</tr>
+<tr>
+<td><strong>18 Dec</strong></td>
+<td>PoC.</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cut list, in this order, if you fall behind:</strong> live
+map display → Bayesian gait tuning → VL53L5CX → second and third pod
+(demonstrate one) → glass-fibre legs (use printed) → time-bonus attempt
+→ approach refinement. <strong>Never cut:</strong> walking, detection,
+one pod drop, the hands-off run.</p>
+<p><strong>Honest risk.</strong> Nineteen days from orders to a working
+autonomous robot is very tight for six motors, composite or printed
+legs, a Pi, thermal imaging and a pod mechanism. How feasible it is
+depends mostly on what you already own and how fast parts arrive, which
+I cannot see. If a core part is more than 5 days away on 30 November,
+tell me and we will cut the scope sooner.</p>
+<h1
+id="questions-for-the-helpdesk-079-23259362-helpdesk.robofestgmail.com">7.
+Questions for the helpdesk (079-23259362,
+helpdesk.robofest@gmail.com)</h1>
+<ol type="1">
+<li>Is the PoC a live demonstration at a venue, or a video/report
+submission? Where and what time on 18 December?</li>
+<li>For track (b) at PoC, how many victims, what do the dummies look
+like (heat pack, colour), and what rubble?</li>
+<li>Who supplies the “food/water packs”, and what size and weight? May
+we use our own?</li>
+<li>Are wireless links (a laptop display during the run) allowed?</li>
+<li>What will the judges score at PoC, and does the 300 mm box apply
+only at start?</li>
+<li>Is the patent filing proof needed at the PoC?</li>
+</ol>
+<h1 id="ideas-for-the-next-discussion">8. Ideas for the next
+discussion</h1>
+<ul>
+<li><strong>Bigger legs after the start.</strong> The static box is 300
+mm, but the workspace may exceed it. Longer or larger-radius legs raise
+stride and step height. Worth modelling once the first numbers
+exist.</li>
+<li><strong>Visit-first strategy.</strong> Scan, then go straight to the
+candidates instead of sweeping the whole 4 m arena. It cuts the path
+from 14.7 m to a few metres and protects the time bonus at low
+speed.</li>
+<li><strong>Printed legs as the main path.</strong> Faster to iterate
+than glass-fibre; the ABR-II case would then rest on TPU toes, silicone
+pods and the chute. Decide after the coupon test.</li>
+<li><strong>Fewer motors?</strong> A four-legged or four-motor variant
+would cut cost and mass but is a different robot; not for 19 days.</li>
+<li><strong>Tiny AI</strong> and the <strong>pods’ electronics</strong>
+wait until after the PoC. With innovation at 10 points, they are not
+where the points are.</li>
+</ul>
+</body>
+</html>

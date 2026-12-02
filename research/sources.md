@@ -1,0 +1,221 @@
+# Sources (checked 2026-11-18)
+
+Deduplicated per workstream. Labels and context for each source are in the matching notes file.
+
+
+## A-competition (21)
+
+- <https://deshgujarat.com/2025/01/24/grand-finale-of-robofest-gujarat-4-0-concludes-at-gujarat-science-city-in-ahmedabad/>
+- <https://deshgujarat.com/2026/01/13/robofest-gujarat-5-0-137-teams-advance-to-grand-finale-students-register-over-229-patents>
+- <https://hiretoday.in/competitiondetails/40000121>
+- <https://ndia.dtic.mil/wp-content/uploads/2008/hls/Breakouts/501AMonday/TS21RoboCupRescueRobotLeagueOverview_2007.pdf>
+- <https://newsable.asianetnews.com/india/robofest-gujarat-6-0-52-teams-to-compete-in-ai-robotics-hackathon-articleshow-iqzaucd>
+- <https://robofest.gujarat.gov.in>
+- <https://robofest.gujarat.gov.in/Robofest/Eligibility>
+- <https://robofest.gujarat.gov.in/Robofest/Index>
+- <https://robofest.gujarat.gov.in/Robofest/PrizeDetails>
+- <https://robofest.gujarat.gov.in/Robofest/Stages>
+- <https://rrl.robocup.org/wp-content/uploads/2026/06/RoboCupRescue-Rules-2026D.pdf>
+- <https://technotimes.info/?p=16162>
+- <https://warwick.ac.uk/fac/sci/eng/meng/wmr/projects/rescue/competition>
+- <https://www.astm.org/jurisdiction-e5409>
+- <https://www.freepressjournal.in/tech/gujarat-launches-robofest-60-with-5-crore-prize-pool-to-accelerate-ai-robotics-stem-innovation-video>
+- <https://www.lokmattimes.com/national/over-200-student-patents-filed-as-robofest-gujarat-50-concludes-in-ahmedabad/amp>
+- <https://www.nist.gov/document/astm-e5409-aerial-test-methods-sensing-and-radio-comms-2021a-0>
+- <https://www.nist.gov/node/1118471>
+- <https://www.nist.gov/system/files/documents/el/isd/Robocup_Rules_2011.pdf>
+- <https://www.scribd.com/document/1070894207/Robofest-Gujarat-6-0-TEC-Showcase-Schedule>
+- <https://www2.fundsforngos.org/innovation/robot-making-competition-robofest-6-0-india/>
+
+## B-locomotion (35)
+
+- <https://docs.espressif.com/projects/esp-idf/en/v5.0.4/esp32s3/api-reference/peripherals/pcnt.html>
+- <https://dtsheet.com/doc/2667335/ti1-drv8833-dual-h-bridge-motor-driver-datasheet>
+- <https://en.wikipedia.org/wiki/G%C3%B6mb%C3%B6c>
+- <https://engineering.case.edu/research/labs/biologically-inspired-robotics/mini-whegs>
+- <https://forum.pololu.com/t/tb6612fng-15v-or-13-5v/15781>
+- <https://hubtronics.in/peripheral-modules?page=6>
+- <https://m.indiamart.com/impcat/woven-roving.html>
+- <https://makerbazar.in/products/jgb37-520-12v-300rpm-metal-gear-dc-motor>
+- <https://pmc.ncbi.nlm.nih.gov/articles/PMC4808748>
+- <https://probots.co.in/current-sensor-ac-dc-module-with-analog-output-acs712-5a.html>
+- <https://probots.co.in/ina219-power-monitoring-sensor-dc-power-supply-sensor-breakthrough-module.html>
+- <https://probots.co.in/jgb37-520-dc12v-107-rpm-miniature-speed-reduction-gear-dc-motor.html>
+- <https://probots.co.in/jgb37-520-high-torque-dc-gear-motor-12v-10rpm.html>
+- <https://probots.co.in/jgb37-520-high-torque-dc-gear-motor-12v-30rpm.html>
+- <https://probots.co.in/tb6612fng-dual-channel-dc-motor-driver-module.html>
+- <https://rcdrone.top/products/chihai-chr-gm37-520-abhl-11ppr-hall-encoder-dc-gear-motor>
+- <https://robocraze.com/products/smartelex-bts7960-high-power-dual-channel-43a-dc-motor-driver-module>
+- <https://robu.in/?p=1963112>
+- <https://spectrum.ieee.org/minirhex-makes-wigglylegged-unstoppability-tiny-and-affordable>
+- <https://users.dimi.uniud.it/~antonio.dangelo/Robotica/2012/helper/iros03-964.pdf>
+- <https://users.dimi.uniud.it/~antonio.dangelo/contrib/iros03-1010.pdf>
+- <https://van.physics.illinois.edu/ask/listing/26904>
+- <https://www.aajjo.com/product/fiber-glass-cloth-in-bengaluru-aarvi-industrial-materials>
+- <https://www.cmu.edu/me/robomechanicslab/ws/papers/Ackerman12.pdf>
+- <https://www.dnatechindia.com/>
+- <https://www.pololu.com/product/4757/faqs>
+- <https://www.ri.cmu.edu/?p=8980>
+- <https://www.ri.cmu.edu/publications/model-based-dynamic-self-righting-maneuvers-for-a-hexapedal-robot>
+- <https://www.ri.cmu.edu/publications/rhex-a-simple-and-highly-mobile-hexapod-robot>
+- <https://www.seas.upenn.edu/~posa/DynamicWalking2020/659-974-1-RV.pdf>
+- <https://www.seeedstudio.com/Geared-Motor-ASLONG-JGB37-520-107RP-p-2167.html>
+- <https://www.ti.com/document-viewer/DRV8833/datasheet/detailed_description>
+- <https://zbotic.in/product/25ga-370-12v-26rpm-dc-reducer-gear-motor-with-encoder/>
+- <https://zbotic.in/product/acs712-5a-range-current-sensor-module/>
+- <https://zbotic.in/product/jgb37-520-dc12v-200rpm-min-miniature-forward-and-reverse-brushed-dc-speed-reducer-motor/>
+
+## C-perception (27)
+
+- <https://arxiv.org/pdf/2107.07243>
+- <https://cdn.sparkfun.com/assets/6/e/3/0/6/vl53l5cx-datasheet.pdf>
+- <https://docs.ultralytics.com/guides/raspberry-pi/>
+- <https://hackaday.io/project/190427/log/217809>
+- <https://pmc.ncbi.nlm.nih.gov/articles/PMC9506160/table/sensors-22-06903-t013>
+- <https://probots.co.in/benewake-tf-luna-lidar-distance-sensor-8m-uart.html>
+- <https://probots.co.in/hlk-ld2410c-24ghz-mmwave-human-presence-sensor-bluetooth.html>
+- <https://probots.co.in/hlk-ld2450-24ghz-mmwave-tracking-radar-sensor.html>
+- <https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor>
+- <https://robotools.in/shop/sensor/lidar-sensor/ldrobot-dtof-ld19-laser-ranging-sensor-360-omni-directional-lidar-uart-bus-with-12m-range>
+- <https://robu.in/>
+- <https://thepihut.com/products/time-of-flight-camera-for-raspberry-pi>
+- <https://thinkrobotics.com/collections/lidars-online>
+- <https://thinkrobotics.com/collections/thermal-cameras-online>
+- <https://thinkrobotics.com/es/products/mlx90641-ir-array-thermal-imaging-camera-55-fov-i2c-online>
+- <https://vishaworld.com/products/7semi-mlx90640-ir-thermal-camera-breakout-110-fov-i2c>
+- <https://www.cheapestinindia.com/price/co2-sensor-for>
+- <https://www.electropi.in/official-raspberry-pi-ai-hat-13-tops>
+- <https://www.mdpi.com/2079-9292/14/24/4822>
+- <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10820142/>
+- <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6650952/>
+- <https://zbotic.in/?p=597841>
+- <https://zbotic.in/product/amg8833-ir-88-thermal-imager-array-temperature-sensor-module/>
+- <https://zbotic.in/product/mh-z19c-ndir-infrared-carbon-dioxide-sensor-module/>
+- <https://zbotic.in/product/slamtec-rplidar-c1m1-r2-portable-tof-laser-scanner-kit-12m-range/>
+- <https://zbotic.in/product/waveshare-mlx90640-ir-array-thermal-imaging-camera-32x24-pixels-110-fov/>
+- <https://zbotic.in/thermal-camera-module-fever-detection-and-electronics-debugging/>
+
+## D-tinyai (30)
+
+- <https://arxiv.org/abs/1909.11236v6>
+- <https://arxiv.org/abs/2603.11071>
+- <https://arxiv.org/html/2603.11071v1>
+- <https://arxiv.org/pdf/1805.02732>
+- <https://arxiv.org/pdf/1806.03581>
+- <https://arxiv.org/pdf/1907.04796>
+- <https://arxiv.org/pdf/2010.06256>
+- <https://arxiv.org/pdf/2208.04211>
+- <https://arxiv.org/pdf/2212.03332>
+- <https://arxiv.org/pdf/2212.08415>
+- <https://arxiv.org/pdf/2405.05096v1.pdf>
+- <https://arxiv.org/pdf/2407.02405v1.pdf>
+- <https://arxiv.org/pdf/2407.12675.pdf>
+- <https://arxiv.org/pdf/2503.01255>
+- <https://arxiv.org/pdf/2511.03167>
+- <https://arxiv.org/pdf/2603.09147>
+- <https://components.espressif.com/components/espressif/esp-tflite-micro>
+- <https://core.ac.uk/download/76389351.pdf>
+- <https://developer.espressif.com/workshops/edge-ai-with-esp32-s3/assignment-6/>
+- <https://docs.espressif.com/projects/esp-dl/en/latest/esp32/performance.html>
+- <https://github.blesdmm.dns-dynamic.net/JamesBond6873/Airborne_Rescue_Line_2025>
+- <https://learn.arm.com/learning-paths/cross-platform/llm-decode-roofline/threads-and-size/>
+- <https://raw.githubusercontent.com/espressif/esp-sr/HEAD/README.md>
+- <https://rescue-community-website.pages.dev/events/2020/virtual/video/junior48>
+- <https://stratospherelinuxips.readthedocs.io/en/develop/immune/research_rpi_llm_performance.html>
+- <https://www.colorado.edu/center/spacegrant/media/1254>
+- <https://www.kunalganglani.com/blog/gemma-3-raspberry-pi-5-benchmark.md>
+- <https://www.mdpi.com/2076-0825/15/1/33>
+- <https://www.robocupjunior.org.au/rescue-maze/>
+- <https://www2.eecs.berkeley.edu/Pubs/TechRpts/2022/EECS-2022-146.html>
+
+## E-novelty (40)
+
+- <https://2027.ieee-icra.org/announcements/call-for-technical-papers/>
+- <https://algorithm.data61.csiro.au/how-team-csiros-data61-won-silver-at-the-robot-olympics>
+- <https://arxiv.org/pdf/2207.04914>
+- <https://arxiv.org/pdf/2301.00771v2>
+- <https://arxiv.org/pdf/2302.13230>
+- <https://arxiv.org/pdf/2305.15795>
+- <https://arxiv.org/pdf/2504.13461v1.pdf>
+- <https://bhtc-2027.ieeebangalore.org/?p=36>
+- <https://db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00041155/ilm1-2017000737.pdf>
+- <https://ecasp.ece.iit.edu/publications/2012-present/EIT2026_96.pdf>
+- <https://ieeexplore.ieee.org/document/9649987>
+- <https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11172289>
+- <https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7400357>
+- <https://infoscience.epfl.ch/record/181795/files/Basiri.2012_IROS_Acoustic_localisation.pdf>
+- <https://iprsearch.ipindia.gov.in/PublicSearch/>
+- <https://lists.robocup.org/archives/list/robocup-rescue-r@lists.robocup.org/thread/VUO4MYREDDO72BY7H3J63IZH6JGHKFVX/>
+- <https://next.sciencegate.app/document/10.1109/ccdc.2011.5968253>
+- <https://openaccess.wgtn.ac.nz/articles/thesis/Modelling_Wireless_Robots_for_Urban_Search_and_Rescue_in_Artificial_Rubble/16973620>
+- <https://patents.google.com/patent/US10254114B2/en>
+- <https://patents.google.com/patent/US10680662B2/en>
+- <https://patents.google.com/patent/US7429936>
+- <https://petapixel.com/2015/07/02/the-explorer-is-a-tactical-360-ball-camera-that-can-be-thrown-into-danger>
+- <https://phys.org/news/2010-07-japanese-rescue-bot-disaster-survivors-video.html>
+- <https://pmc.ncbi.nlm.nih.gov/articles/PMC6650952>
+- <https://repository.tudelft.nl/file/File_d18d2a91-3091-4fd2-9c16-8c56ca431293>
+- <https://seedfund.nsf.gov/news/SquishyRobotics>
+- <https://spectrum.ieee.org/how-teams-are-solving-the-biggest-challenge-at-darpa-subt>
+- <https://unpaywall.org/10.1109%2FTGRS.2014.2309141>
+- <https://www.aa.washington.edu/sites/aa/files/news/research-showcase/marc-alwan-undergrad-showcase-2024.pdf>
+- <https://www.allsafeindustries.com/Delsar-Mini-2-Sensor-Seismic-Acoustic-Listening-System.aspx>
+- <https://www.emerald.com/insight/content/doi/10.1108/02602281211257551/full/html>
+- <https://www.fastcompany.com/1678731/six-rescue-robots-that-could-save-your-life>
+- <https://www.firehouse.com/rescue/technical-rescue/structural-collapse/product/10181928/con-space-communications-delsar-life-detector>
+- <https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1158764/epub>
+- <https://www.ghostrobotics.io/case-studies/autonomous-robots-for-earthquake-disaster-relief>
+- <https://www.ibr.cs.tu-bs.de/papers/rottman-extremecom2013-demo.pdf>
+- <https://www.ieee-ras.org/events/category/important-dates/>
+- <https://www.jstage.jst.go.jp/article/jsmermd/2012/0/2012__2A1-O10_1/_article/-char/en>
+- <https://www.labmanager.com/cockroach-cyborgs-use-microphones-to-detect-trace-sounds-12730>
+- <https://www.titech.ac.jp/english/news/2017/040159>
+
+## report (inline citations) (46)
+
+- <http://www.w3.org/2000/svg>
+- <https://2027.ieee-icra.org/announcements/call-for-technical-papers/>
+- <https://arxiv.org/abs/1909.11236v6>
+- <https://arxiv.org/abs/2603.11071>
+- <https://arxiv.org/pdf/1805.02732>
+- <https://arxiv.org/pdf/2207.04914>
+- <https://arxiv.org/pdf/2212.08415>
+- <https://cdn.sparkfun.com/assets/6/e/3/0/6/vl53l5cx-datasheet.pdf>
+- <https://components.espressif.com/components/espressif/esp-tflite-micro>
+- <https://docs.ultralytics.com/guides/raspberry-pi/>
+- <https://leeselectronic.com/en/product/41519-gear-motor-jgb37-545b-66rpm-w-encoder.html>
+- <https://patents.google.com/patent/US10254114B2/en>
+- <https://patents.google.com/patent/US10680662B2/en>
+- <https://pmc.ncbi.nlm.nih.gov/articles/PMC4808748>
+- <https://pmc.ncbi.nlm.nih.gov/articles/PMC9506160/table/sensors-22-06903-t013>
+- <https://probots.co.in/hlk-ld2410c-24ghz-mmwave-human-presence-sensor-bluetooth.html>
+- <https://probots.co.in/ina219-power-monitoring-sensor-dc-power-supply-sensor-breakthrough-module.html>
+- <https://probots.co.in/jgb37-520-dc12v-107-rpm-miniature-speed-reduction-gear-dc-motor.html>
+- <https://probots.co.in/mlx90640bab-thermal-image-camera-module-temperature-sensor-32x24-ir-infrared-array-fov-55-degrees.html>
+- <https://raw.githubusercontent.com/espressif/esp-idf/v5.0/components/soc/esp32/include/soc/soc_caps.h>
+- <https://raw.githubusercontent.com/espressif/esp-idf/v5.0/components/soc/esp32s3/include/soc/soc_caps.h>
+- <https://raw.githubusercontent.com/espressif/esp-sr/HEAD/README.md>
+- <https://rcdrone.top/products/chihai-gm37-545abhl-dc-gear-motor-ab-hall-encoder>
+- <https://robocraze.com/products/smartelex-bts7960-high-power-dual-channel-43a-dc-motor-driver-module>
+- <https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor>
+- <https://robofest.gujarat.gov.in/Robofest/Eligibility>
+- <https://robofest.gujarat.gov.in/Robofest/Index>
+- <https://robofest.gujarat.gov.in/Robofest/PrizeDetails>
+- <https://robofest.gujarat.gov.in/Robofest/Stages>
+- <https://robotools.in/shop/sensor/lidar-sensor/ldrobot-dtof-ld19-laser-ranging-sensor-360-omni-directional-lidar-uart-bus-with-12m-range>
+- <https://spectrum.ieee.org/minirhex-makes-wigglylegged-unstoppability-tiny-and-affordable>
+- <https://stratospherelinuxips.readthedocs.io/en/develop/immune/research_rpi_llm_performance.html>
+- <https://thepihut.com/products/time-of-flight-camera-for-raspberry-pi>
+- <https://thinkrobotics.com/blogs/product-reviews-buying-guides/raspberry-pi-5-price-india-complete-cost-analysis-and-buying-guide>
+- <https://thinkrobotics.com/collections/lidars-online>
+- <https://vishaworld.com/products/7semi-mlx90640-55-fov-thermal-camera-ir-array-breakout-qwiic-compatible>
+- <https://www.aajjo.com/product/fiber-glass-cloth-in-bengaluru-aarvi-industrial-materials>
+- <https://www.astm.org/jurisdiction-e5409>
+- <https://www.electropi.in/official-raspberry-pi-ai-hat-13-tops>
+- <https://www.freepressjournal.in/tech/gujarat-launches-robofest-60-with-5-crore-prize-pool-to-accelerate-ai-robotics-stem-innovation-video>
+- <https://www.kunalganglani.com/blog/gemma-3-raspberry-pi-5-benchmark.md>
+- <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10820142/>
+- <https://www.nist.gov/system/files/documents/el/isd/Robocup_Rules_2011.pdf>
+- <https://www.pololu.com/product/4757/faqs>
+- <https://www.ti.com/document-viewer/DRV8833/datasheet/detailed_description>
+- <https://zbotic.in/product/amg8833-ir-88-thermal-imager-array-temperature-sensor-module/>

@@ -1,0 +1,14 @@
+- v1 pod: cap rim at 41.8 deg tilt, cap depth 11.5 mm; tips over past 55.6 deg; CG height upright 32 mm, at barrier 36.4 mm, lying on side 30 mm -> side is the LOWER-energy rest: bistable, does NOT self-right from a side landing.
+- v2 pod Config B (70 mm capsule, 100 ml, 90 g steel shot, 20 g puck): base hemisphere R35, mass 250 g, CG 22.1 mm, CG/R = 0.63, righting margin R-CG = 12.9 mm -> self-rights (target CG/R <= 0.65)
+- v2 pod Config A (70 mm capsule, 100 ml, 100 g steel shot): base hemisphere R35, mass 240 g, CG 19.4 mm, CG/R = 0.55, righting margin R-CG = 15.6 mm -> self-rights (target CG/R <= 0.65)
+- v2 pod with only 30 g ballast (shows why ballast is needed): base hemisphere R35, mass 190 g, CG 27.8 mm, CG/R = 0.79, righting margin R-CG = 7.2 mm -> marginal: lower the CG
+- Proposal budget: 244 s. Adding the 3 x 1.0 m lane changes and 6 x 90 deg turns it omits: 292 s (margin to 300 s: 8 s, not 56 s).
+- v2 plan (15 s start scan, 3 lanes at 1.33 m, 3 approaches x 8 s, 3 deliveries x 15 s) at 0.12 m/s: 218 s
+- v2 plan (15 s start scan, 3 lanes at 1.33 m, 3 approaches x 8 s, 3 deliveries x 15 s) at 0.10 m/s: 243 s
+- v2 plan (15 s start scan, 3 lanes at 1.33 m, 3 approaches x 8 s, 3 deliveries x 15 s) at 0.08 m/s: 279 s
+- mass 3.5 kg, leg R65: level-walk peak hip torque 0.74 N.m (7.6 kg.cm); climbing ~2x = 1.49 N.m (15.2 kg.cm)
+- mass 3.5 kg, leg R60: level-walk peak hip torque 0.69 N.m (7.0 kg.cm); climbing ~2x = 1.37 N.m (14.0 kg.cm)
+- mass 3.0 kg, leg R55: level-walk peak hip torque 0.54 N.m (5.5 kg.cm); climbing ~2x = 1.08 N.m (11.0 kg.cm)
+- C-leg R65: advance per revolution is the stride 2R sin(phi/2) = 65 / 92 / 113 mm for a 60 / 90 / 120 deg stance sweep (geometric maximum 2R = 130 mm). The earlier wheel formula pi*R*0.7 = 143 mm exceeded that maximum and under-stated the leg rpm needed (corrected 2026-11-29).
+- Leg rpm needed for 0.10 m/s with 30% slip: 132 rpm (60 deg sweep), 93 rpm (90 deg), 76 rpm (120 deg) as an average over the whole cycle; swing is the limit, see gait_motor.py.
+- JGB37-545 12 V table (vendor): 1:90 = 62 rpm no-load, 1:50 = 112 rpm no-load; with a 30% slip model the 1:90 reaches only about 0.04-0.05 m/s and the 1:50 about 0.07-0.09 m/s (gait_motor.py). The 1:90 is too slow.

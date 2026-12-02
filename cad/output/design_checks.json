@@ -1,0 +1,62 @@
+{
+  "units": "mm",
+  "revision": "SHRAVAN v3 concept CAD",
+  "static_bbox_xyz": [
+    [
+      -120.0,
+      -99.0,
+      -0.8
+    ],
+    [
+      127.0,
+      99.0,
+      237.0
+    ]
+  ],
+  "static_dimensions_xyz": [
+    247.0,
+    198.0,
+    237.8
+  ],
+  "deployed_dimensions_xyz": [
+    247.0,
+    271.0,
+    237.8
+  ],
+  "static_300mm_cube_pass": true,
+  "body_xyz": [
+    240,
+    150,
+    130
+  ],
+  "leg_radius": 65,
+  "hip_pitch": 100,
+  "leg_plane_offset": 87,
+  "pod_nominal_diameter": 70,
+  "pod_count": 3,
+  "chute_exit_centerline_offset": 160,
+  "model_triangles_stowed": 5732,
+  "master_mesh_checks": {
+    "leg_R65_master.stl": {
+      "closed_2_manifold": true,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "daruma_pod_master.stl": {
+      "closed_2_manifold": true,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "chute_deployed_master.stl": {
+      "closed_2_manifold": true,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "chute_stowed_master.stl": {
+      "closed_2_manifold": true,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    }
+  },
+  "engineering_status": "concept/detail layout; physical gates required before manufacture"
+}

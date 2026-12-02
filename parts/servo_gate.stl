@@ -1,0 +1,86 @@
+solid shravan
+ facet normal 0 0 -1
+  outer loop
+   vertex -11.5 -6 -14.5
+   vertex 11.5 6 -14.5
+   vertex 11.5 -6 -14.5
+  endloop
+ endfacet
+ facet normal 0 0 -1
+  outer loop
+   vertex -11.5 -6 -14.5
+   vertex -11.5 6 -14.5
+   vertex 11.5 6 -14.5
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -11.5 -6 14.5
+   vertex 11.5 -6 14.5
+   vertex 11.5 6 14.5
+  endloop
+ endfacet
+ facet normal 0 0 1
+  outer loop
+   vertex -11.5 -6 14.5
+   vertex 11.5 6 14.5
+   vertex -11.5 6 14.5
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -11.5 -6 -14.5
+   vertex 11.5 -6 -14.5
+   vertex 11.5 -6 14.5
+  endloop
+ endfacet
+ facet normal 0 -1 0
+  outer loop
+   vertex -11.5 -6 -14.5
+   vertex 11.5 -6 14.5
+   vertex -11.5 -6 14.5
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 11.5 -6 -14.5
+   vertex 11.5 6 -14.5
+   vertex 11.5 6 14.5
+  endloop
+ endfacet
+ facet normal 1 0 0
+  outer loop
+   vertex 11.5 -6 -14.5
+   vertex 11.5 6 14.5
+   vertex 11.5 -6 14.5
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex 11.5 6 -14.5
+   vertex -11.5 6 -14.5
+   vertex -11.5 6 14.5
+  endloop
+ endfacet
+ facet normal 0 1 -0
+  outer loop
+   vertex 11.5 6 -14.5
+   vertex -11.5 6 14.5
+   vertex 11.5 6 14.5
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -11.5 6 -14.5
+   vertex -11.5 -6 -14.5
+   vertex -11.5 -6 14.5
+  endloop
+ endfacet
+ facet normal -1 0 0
+  outer loop
+   vertex -11.5 6 -14.5
+   vertex -11.5 -6 14.5
+   vertex -11.5 6 14.5
+  endloop
+ endfacet
+endsolid shravan

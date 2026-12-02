@@ -1,0 +1,1123 @@
+
+
+=== PAGE 1 ===
+ROBOFEST GUJARAT 6.0
+Ideation Proposal — Senior Level
+Category: Application Based Categories — Robots for Humanitarian and Assistive Purpose
+Application form item 4(b) | ABR guidelines Thematic Track (b) | Sub-category ABR-II
+SHRAVAN — compliant hexapod with deployable sentinel pods
+Sanskrit śravana: listening
+1. Type of Robot
+Application Based Categories — Robots for Humanitarian and Assistive Purpose.
+Sub-category ABR-II: novel robot constructed with flexible, compliant, functionally graded and soft
+materials.
+Robot designation: SHRAVAN, from the Sanskrit śravana, meaning listening.
+SHRAVAN is a fully autonomous compliant-legged hexapod that traverses a rubble field, confirms
+victims on multiple independent signs of life, and deposits compliant sentinel pods that are
+simultaneously the aid payload and a persistent life-detection network.
+1.1 Note on category and sub-category
+The thematic track is item (b) in both governing documents. The ABR guidelines list Robots for
+Humanitarian and Assistive Purpose at (b), and the application form lists Robots for humanitarian
+purpose at (b). The letters agree, because the divergence between the two lists occurs at item (e) and
+affects only the tracks after it. No ambiguity arises for this entry.
+The application form provides no tick box distinguishing ABR-I from ABR-II. The sub-category is
+therefore declared here in writing: this entry is ABR-II. Section 9 sets out the places where compliance
+performs functional work, and Section 9.5 gives a conformance check against the sub-category
+definition.
+Section 22 classifies every substantive claim in this document as a competition requirement, a design
+decision, a computed result or a hypothesis awaiting test. Readers who want to know how much of
+this machine is established and how much is still to be proved should read that section first.
+2. Problem Addressed and Rationale
+2.1 What the field literature reports
+Four findings from the search-and-rescue literature shaped this design, and each of them closed off
+an approach that would otherwise have looked attractive.
+● Single-shot chemical detection is weak. A field-evaluated carbon dioxide sensor system for
+buried victims achieved 75 percent sensitivity but only 53.1 percent specificity. Its practical
+contribution was narrowing the candidate area to roughly 44 percent of the site. Thermal
+imaging, not the gas sensor, confirmed position.
+
+=== PAGE 2 ===
+● Victims are in voids, and voids are the blind spot. Aerial and ground robots observe the
+surface of a rubble pile and cannot sense the occluded spaces beneath it, which is where
+survivors are entrapped.
+● Growing and serpentine robots are not yet field-ready at student scale. Everting vine robots
+suffer internal friction that limits length along tortuous paths, body buckling that prevents
+retraction, and constant-curvature steering that restricts tip poses; a reported field
+prototype struggled to steer while carrying a 145 gram tip load. Snake robots can enter voids
+but their search efficiency is limited by how slowly they move through debris.
+● Confirmation is multi-modal. The RoboCup Rescue Robot League scores victims on five
+independent signs of life — form, motion, heat, sound and carbon dioxide — rather than on
+any single detection.
+2.2 The gap
+A rescue robot passes a location once. It dwells there for a second or two, samples whatever its
+sensors can perceive in that instant, and moves on. If the victim happens to be silent at that moment,
+because they are unconscious, exhausted, or drowned out by the robot's own motors, the location is
+recorded as empty and the robot does not return.
+Human rescuers do not work this way. They run repeated hail-and-listen cycles, calling out and then
+holding silence, over hours.
+Detection is therefore a sampling problem, and a single pass is a single sample. That is the gap. The
+response is not a better sensor mounted on the robot; it is to stop treating the robot as the sensor.
+SHRAVAN deposits sentinel pods as it traverses. Each pod self-rights, couples acoustically to the debris,
+runs its own hail-and-listen cycle and reports over a mesh link. A pod deployed sixty seconds into a
+five-minute run observes its location for 240 seconds against the two seconds the robot itself spent
+there, a 120-fold increase in observation time at that point, from a payload the robot was already
+carrying.
+The pods are also the aid. Each carries 100 millilitres of drinking water. The artefact that scores the
+aid-delivery line of the rubric is the same artefact that performs the listening.
+2.3 Why the robot must be compliant (ABR-II)
+Compliance performs functional work in three principal places, and in each case it replaces a
+mechanism or a control loop rather than decorating one. Those three are set out in Sections 9.1 to
+9.3, with two further secondary applications recorded in the conformance table at Section 9.5.
+3. Robot Assembly Design (Proposed Diagram)
+Figure 1 is the isometric general assembly. Figures 2 and 3 give the orthographic arrangement, Figure
+4 is the compliant leg with its governing bending-moment distribution, Figure 5 is a section through a
+sentinel pod, and Figure 6 demonstrates envelope compliance. All dimensions are in millimetres.
+
+=== PAGE 3 ===
+Fig. 1 Isometric general assembly, standing. Body shown translucent so all six legs and the pod magazine are visible.
+Fig. 2 Side elevation, internal arrangement shown
+
+=== PAGE 4 ===
+Fig. 3 Front elevation and top plan
+Fig. 5 Sentinel pod, section
+
+=== PAGE 5 ===
+4. Components
+Sl. Component 1 Raspberry Pi 5, 4 GB 2 ESP32-S3 development board 3 DC gearmotor with
+quadrature encoder
+4 Motor driver, dual channel 5 MLX90640 thermal array 6 RGB camera module 7 VL53L1X time-of-flight sensor 8 BNO055 IMU 9 Magazine servo escapement 10 Chute break-beam pair 11 Magazine occupancy sensor 12 Glass-fibre cloth and epoxy 13 Cast polyurethane toe pads 14 Silicone, platinum cure 15 PETG filament 16 Sentinel pod: 100 ml water
+pouch
+17 Sentinel pod: shell with
+fluorescent band
+18 Sentinel pod: electronics
+puck
+19 Sentinel pod: inert ballast
+slug
+20 LiPo battery, 3S 5000 mAh 21 Buck converters and
+distribution board
+22 MH-Z19C NDIR carbon
+dioxide sensor
+Qty Specification
+1 Quad-core Cortex-A76 at 2.4 GHz; perception, victim scoring,
+mission logic, logging, pod mesh sink
+1 Dual-core 240 MHz; gait clock, motor commutation, watchdog,
+safe-state enforcement
+6 12 V, 20 kg.cm, metal gearbox; one per hip, continuous full
+rotation. Encoders provide leg phase, not merely speed
+3 12 V, 3 A continuous per channel, current sense output
+1 32 x 24 far-infrared, 55 x 35 degree field. Primary victim sign; also
+sets sweep lane spacing, Section 14.1
+1 5 MP. Form and motion signs, and drop verification after
+deployment. No second camera is fitted
+3 4 m range. Allocated one forward (approach ranging, blocked-
+approach detection), one chute-side (abeam detection and
+standoff), one off-side (clearance). Each has a distinct function;
+none is redundant
+1 9-DOF with on-chip fusion; heading correction, tip and high-
+centre detection, recovery triggering
+1 Positive mechanical gate releasing exactly one pod per actuation
+1 Confirms that a pod physically departed the chute
+1 Reflective optical sensor at the staging station. Distinguishes
+released from jammed and from magazine empty, Section 13.3
+1 set Compliant C-legs, wet lay-up on printed mandrel, graded ply
+schedule per Section 11.2
+6 Bonded at leg toe; raises friction where slip originates
+1 kg Compliant chute, pod shells, conformal acoustic feet
+1 kg Chassis, sensor head, mandrels, magazine frame
+3 Aid payload, ballast and impact damper in one element. Fitted in
+both pod configurations
+3 Silicone shell, spherical base cap R45, conformal foot. Pigmented
+band gives passive drop verification when no beacon is fitted
+0 or
+3
+Removable drop-in insert: ESP32-C3, I2S microphone, speaker,
+thermopile, LED beacon, 500 mAh cell. Configuration B only
+3 Configuration A substitute for the puck. Matched at 60 g with
+centroid at 54 mm so pod mass properties are unchanged
+1 11.1 V, 55 Wh; approximately 1.1 h endurance against a 5 min
+mission
+1 5 V and 12 V rails, reverse polarity protection, master kill switch
+0 or
+1
+OPTIONAL MODULE, not fitted in the baseline build. No scoring
+line and no victim declaration depends on it. Rationale in Section
+12.3
+
+=== PAGE 6 ===
+5. Methodology
+5.1 Design and planning
+The chassis, legs, magazine and pods are modelled in CAD to fix mounting geometry and the static
+bounding envelope before fabrication. Every actuated axis is a single continuous rotation or a single
+servo release; no kinematic chain exists, so there is no inverse kinematic solution that can become
+singular during a run.
+5.2 Material selection
+● Legs: glass-fibre composite, wet lay-up. The published RHex leg work is explicit that
+deformable polymers do not meet the combined stiffness, robustness and creep
+requirements, and the mature generations of that robot use fibreglass. A printed nylon or
+carbon-filled leg is a fallback and a genuine downgrade, not an equivalent.
+● Chassis and sensor head: PETG. Impact resistance, dimensional stability, and printability
+without an enclosure.
+● Toes: cast polyurethane. C-legs rolling on rough terrain experience continuously changing
+contact conditions that can cause slip or a fall; the toe pad raises friction at the one point
+where slip originates.
+● Pod shell, chute and acoustic feet: platinum-cure silicone, Shore 10A to 30A. Low modulus
+for impact absorption and for conformal contact against irregular debris.
+5.3 Composite lay-up of the legs
+A male mandrel is printed in PETG to the 65 mm leg radius and finished smooth. Glass cloth is laid up
+wet with epoxy against the mandrel, with the ply count varied along the arc according to the schedule
+derived in Section 11.2, then vacuum-bagged where facilities allow and cured at room temperature.
+The hip end receives a local ply build-up for torque transmission. Three legs are budgeted per mould
+revision.
+5.4 Additive manufacturing
+PETG structural parts at 0.2 mm layer height, 40 percent infill, 240 to 250 degrees Celsius nozzle, 80
+degrees Celsius bed. Pod shells are cast in silicone using printed two-part moulds; the spherical base
+cap is formed against a printed former to hold the 45 mm radius of curvature on which self-righting
+depends.
+6. Dimensions
+Feature Dimension
+Static bounding envelope, legs parked (L x W x H) 265 x 194 x 240 mm
+Body 240 x 150 x 130 mm
+Leg Semicircular, R65, hip-to-toe chord 130 mm
+Laminate width 20 mm
+Laminate thickness 2.5 mm at mid-arc, 1.25 mm at hip and toe
+Hip axle height 130 mm
+Hip pitch, fore-aft 100 mm
+
+=== PAGE 7 ===
+Feature Dimension
+Leg plane offset from centreline 87 mm
+Body clearance, unloaded / under static load 110 mm / approx. 97 mm
+Sentinel pod 60 mm diameter x 70 mm
+Pod base radius of curvature 45 mm
+Pod water payload 100 ml
+Target mass, complete with three pods 3.50 kg
+Target traverse speed over rubble 0.10 m/s
+The guidelines specify a 300 mm cube in the static condition and state that the workspace may exceed
+it. SHRAVAN measures 265 x 194 x 240 mm at scrutineering with the legs parked vertically and bulges
+facing inward. There is no folding mechanism of any kind, so there is nothing that can fail to latch in
+front of a judge. A physical 300 mm gauge frame is used to verify the envelope after every mechanical
+revision.
+Fig. 6 Static envelope compliance, legs parked
+7. Working of Structural Parts
+7.1 Hexapod chassis
+Six legs, one actuator per hip, legs rotating through full circles under an open-loop clock-driven
+alternating tripod gait. Full rotation matters because it eliminates toe stubbing during the swing phase:
+a leg that never reverses direction cannot catch on debris. The locomotion principle is established in
+the published literature on compliant-legged hexapods, where platforms of this configuration have
+been reported to traverse height variations exceeding their own body clearance under an open-loop
+gait with no terrain sensing. Whether SHRAVAN achieves comparable performance is not assumed
+here: it is the central hypothesis tested at Gate 0, and Section 22 records it as such.
+7.2 Compliant C-legs
+
+=== PAGE 8 ===
+Each leg is a semicircular glass-fibre beam of 65 mm radius, 20 mm laminate width, with the hip at
+one end and the toe at the other. The compliance stores and returns energy through the stride,
+absorbs impact against unknown debris, and conforms passively to irregular contact. Section 11
+derives the stiffness and the ply schedule.
+7.3 Hip actuators
+Twelve-volt metal gearmotors with quadrature encoders, one per hip. Encoders are required rather
+than optional because the tripod gait is defined by leg phase; a speed-only drive cannot hold the tripod
+relationship. Each hip is independently current-monitored, which gives early warning of a fouled or
+stalling leg.
+7.4 Sensor head
+A fixed forward assembly carrying the thermal array and the RGB camera. It has no actuated degree
+of freedom. Pointing is achieved by turning the robot, which the tripod gait does well and which costs
+nothing in mechanism.
+The head is wired and has volume reserved for an NDIR carbon dioxide module, which may be fitted
+as an optional experiment without any change to the mechanical assembly. It is not fitted in the
+baseline build; see Section 12.3.
+7.5 Magazine and compliant chute
+Three pods lie with their axes lateral in the rear of the body, above the hip line and below the
+electronics deck. A servo escapement forms a positive mechanical gate releasing exactly one pod per
+actuation onto a compliant silicone chute, which guides it to the ground beside the robot
+approximately 120 mm off the body centreline.
+Two sensors instrument the release. A reflective occupancy sensor at the staging station reports
+whether a pod is present before the gate opens, and a break-beam pair at the chute mouth reports
+whether one departed after it closes. Together they separate three outcomes that a single sensor
+cannot distinguish: a successful release, an escapement jam, and an empty magazine. Section 13.3
+gives the logic and the failure branches.
+The chute is compliant for two reasons. It damps the pod's exit so that the pod does not bounce away
+from the intended placement, and it collapses flat when stowed, which is what permits the mechanism
+to exist inside a 300 mm envelope at all.
+7.6 Sentinel pod
+A 60 by 70 millimetre compliant capsule containing, from the bottom upward, a 100 millilitre water
+pouch, a sealed bulkhead, and an electronics puck carrying an ESP32-C3, a MEMS microphone, a
+speaker, a thermopile, an LED beacon and a 500 mAh cell. The base is a spherical cap carrying a
+conformal elastomer foot.
+The water is the single most important element of the pod because it performs three functions at
+once. It is the aid payload that scores the rubric. It is the ballast that makes self-righting passive. And
+as a fluid-filled soft pouch it is a substantially better impact absorber than any rigid mass of the same
+weight.
+7.7 Two pod configurations
+
+=== PAGE 9 ===
+The electronics puck is a removable drop-in insert, retained above the bulkhead by a quarter-turn
+bayonet. Two configurations are therefore available from the same shell and the same mould:
+● Configuration A, minimal: water pouch, inert ballast slug in place of the puck, shell with
+fluorescent band. No electronics.
+● Configuration B, full: water pouch, electronics puck with microphone, speaker, thermopile,
+LED beacon and radio.
+The Configuration A slug is matched to the puck at 60 grams with its centroid at 54 millimetres, so pod
+mass, centre of gravity and self-righting margin are identical in both. This is not cosmetic: a lighter slug
+would raise the centre of gravity and erode the 13 millimetre righting margin derived in Section 11.4.
+Everything the competition scores works in Configuration A. The pod is the aid pack, the water is the
+payload, the pod self-rights, and the fluorescent band supports drop verification without a beacon.
+The acoustic and persistent-sensing capability is innovation content, and it is fitted when the arena
+can demonstrate it.
+This is the direct engineering response to the risk that the arena's dummies are inert. Rather than
+making the highest-value scoring line depend on what the arena happens to contain, the design makes
+the uncertain part removable.
+8. Degrees of Freedom
+Subsystem DOF Type and function
+Hips 6 Rotary, continuous full circle, one per leg, open-
+loop tripod gait
+Magazine escapement 1 Rotary servo, releases a single pod
+Compliant chute 0 Passive, guides and damps the pod
+Sensor head 0 Fixed; pointing achieved by turning the robot
+Sentinel pod 0 Passive self-righting by geometry
+Seven actuated degrees of freedom in total. There is no manipulator, no articulated leg, no kinematic
+chain and no inverse kinematics. This is a deliberate reliability choice: the mission is won by traversing
+reliably and depositing accurately within five minutes, and every additional joint would consume both
+budget and time bonus without earning a scoring line.
+9. Functionally Graded Compliance
+The ABR-II sub-category calls for robots constructed from flexible, compliant, functionally graded or
+soft materials. In SHRAVAN, compliance performs functional work in three principal places, treated in
+the subsections below, and in two further secondary applications listed in the conformance table at
+9.5. In every case it removes a mechanism or a control loop that a rigid design would otherwise
+require.
+9.1 Legs: compliance replaces the terrain controller
+Passively compliant legs allow the robot to traverse obstacles exceeding its own body clearance under
+an open-loop gait, with no terrain sensing and no reactive foot placement. A rigid-legged machine
+
+=== PAGE 10 ===
+attempting the same terrain requires foot-placement perception, contact estimation and a reactive
+controller. Compliance deletes all three subsystems and the failure modes that come with them. In
+this design the compliance is the control system.
+9.2 Pod shell and ballast: compliance replaces the righting mechanism
+The pod is ejected onto irregular debris and must survive the impact and finish upright. The compliant
+shell and the fluid ballast absorb the impact, and the mass distribution rights the capsule. There is no
+righting actuator, no orientation sensor and no recovery logic. The geometry does the work, and
+Section 11.4 gives the margin.
+9.3 Conformal foot: compliance solves a coupling problem stiffness cannot
+A rigid foot resting on a concrete fragment makes contact at a few asperities and transmits structure-
+borne vibration poorly. A low-modulus conformal pad increases real contact area by orders of
+magnitude. Acoustic coupling to irregular rubble is a problem that only compliance solves; no increase
+in stiffness improves it.
+9.4 Grading within the leg
+The grading is applied along the leg arc, and its direction is derived rather than asserted. Section 11.2
+shows that the bending moment is zero at both ends of the leg and maximum at the mid-arc, so the
+laminate is built up at the mid-arc and tapered towards hip and toe. Four plies at 2.5 mm at the bulge
+against two plies at 1.25 mm at the ends gives a local bending-stiffness ratio of 8 to 1. This is a
+constant-stress design and it is the opposite of the intuitive thick-at-the-root layup.
+9.5 ABR-II conformance check
+The sub-category is defined as novel robots made with flexible, compliant, functionally graded or soft
+materials. The test applied here is substitution: for each compliant element, what rigid alternative
+would be required, and what does the compliant version remove?
+Element Material Quantified property What it replaces Evidence
+C-legs, six Glass-fibre laminate,
+graded 2.5 to 1.25
+mm
+k = 0.89 N/mm
+graded; 8:1 grading
+ratio
+Foot-placement
+perception, contact
+estimation and a
+reactive controller
+Computed,
+11.1. Gate
+0
+Toe pads, six Cast polyurethane Friction at the point
+where slip originates
+Tread or spike
+geometry
+Designed.
+Gate 0
+Pod shells, three Silicone Shore 10A to
+30A
+Impact absorption on
+ejection onto debris
+Rigid crush structure Designed.
+Gate 4
+Pod base and fluid
+ballast, three
+Spherical cap R45
+with fluid pouch
+CG 32 mm against
+R_c 45 mm, margin
+13 mm
+Righting actuator,
+orientation sensor
+and recovery logic
+Computed,
+11.4. Gate
+4
+Conformal feet, three Silicone Shore 10A Real contact area
+against irregular
+rubble
+Nothing. Stiffness
+cannot solve acoustic
+coupling
+Hypothesis.
+Bench test
+Chute Silicone Damps pod exit;
+collapses flat when
+stowed
+Rigid chute, which
+does not fit the
+envelope
+Designed.
+Gate 4
+
+=== PAGE 11 ===
+Every mechanical element of SHRAVAN that touches the environment is compliant. The rigid parts,
+being the chassis, the magazine frame and the sensor head, are structural housings carrying
+electronics; none of them interacts with the terrain or with the victim.
+Two independent arguments support the classification. The first is substitution: in every row above,
+the rigid alternative is a mechanism or a control loop that the compliant element removes, so
+compliance has not been applied where a rigid part would have served equally well. The second is
+grading: the leg carries a deliberate stiffness gradient along its arc whose direction is derived from the
+bending-moment distribution rather than assumed, which is functional grading in the sense the sub-
+category names.
+The classification is nevertheless an argument rather than a fact, and GUJCOST is asked to confirm it.
+If the committee reads ABR-II as requiring a predominantly soft-bodied machine, SHRAVAN would be
+reclassified to ABR-I, where it remains a valid entry against the identical thematic track and the
+identical scoring table. No part of the design, the mission or the scoring depends on which sub-
+category it is judged in.
+10. Gait and Kinematics
+Locomotion is an open-loop, clock-driven alternating tripod. Legs are divided into two sets of three;
+each set rotates through its stance and swing phases half a cycle out of phase with the other. The
+controller commands leg phase, not foot position.
+φ_i(t) = 2π f t + π s_i , s_i   {0, 1}
+There is no forward or inverse kinematic solution to compute, because no foot is ever commanded to
+a Cartesian position. This is the central simplification of the compliant-legged architecture and the
+reason the machine can be made reliable within one build season: terrain adaptation happens in the
+leg material, not in software.
+Steering is differential. Advancing the phase of one tripod set relative to the other, or running the two
+sides at different clock rates, produces a turn. The turn radius is not commanded precisely and does
+not need to be, because navigation is a coverage sweep rather than a path-following task.
+Odometry is estimated from hip encoder counts and corrected by the IMU heading. Slip is expected
+and is detected as disagreement between the commanded phase advance and the measured heading
+change; when detected, the sweep spacing is widened rather than the position being trusted.
+
+=== PAGE 12 ===
+11. Static Load and Actuator Sizing
+11.1 Leg stiffness by Castigliano's theorem
+The leg is a semicircular beam, fixed at the hip, loaded vertically at the toe by the ground reaction.
+Applying Castigliano's theorem over the arc, with ds = R dθ and the bending moment M = P R sin θ:
+δ = ∫ (M ∂M/∂P) / EI ds = (P R³ / EI) ∫₀^π sin²θ dθ = π P R³ / (2 E I)
+With R = 65 mm, laminate 20 mm wide and 2.5 mm thick, and E taken as 20 GPa for glass-fibre
+composite:
+Quantity Value
+Second moment of area at mid-arc, I = b t³ / 12 26.0 mm⁴
+Load per stance leg, 3.5 kg on three legs 11.4 N
+Reference stiffness, uniform 2.5 mm section 1.21 N/mm, deflection 9.4 mm
+Design stiffness, graded 1.25 to 2.5 mm section 0.89 N/mm, deflection 12.8 mm
+Two values are given deliberately. The closed-form expression above assumes a uniform section, and
+evaluating it at the 2.5 mm mid-arc thickness yields 1.21 N/mm. The actual leg is not uniform: it is
+graded to 1.25 mm at both ends, so the correct figure is obtained by carrying the varying second
+moment inside the integral:
+δ = ∫₀^π P R³ sin²θ / (E I(θ)) dθ , I(θ) = b t(θ)³ / 12 , t(θ) = 1.25 + 1.25 sin θ
+Evaluated numerically this gives 0.89 N/mm and a tip deflection of 12.8 mm, about 10 percent of the
+leg chord. The graded beam is therefore 36 percent more compliant than the uniform reference, and
+the uniform figure overstates stiffness rather than being conservative. The graded value is the design
+figure; the uniform value is quoted only as a reference for the thick section, and both are superseded
+by the force-deflection measurement at the leg rig.
+One consequence follows for the geometry. The 110 mm body clearance in Section 6 is the unloaded
+standing value; under static load the legs deflect approximately 13 mm, so the loaded clearance is
+nearer 97 mm. The number that actually governs performance is the step height measured at Gate 0,
+which supersedes both. If deflection proves excessive, the end plies increase from two to three, which
+raises stiffness without altering the mould.
+11.2 Where the plies go, and why
+The bending moment along the leg is M(θ) = P R sin θ. It is zero at the hip, where θ = 0, zero at the
+toe, where θ = π, and maximum at the mid-arc, where it reaches:
+M_max = P R = 11.4 × 0.065 = 0.74 N·m
+The laminate is therefore built up at the mid-arc and tapered towards both ends, which is a constant-
+stress design. This result is worth stating plainly because it contradicts the intuition that a cantilever
+should be thickest at its root. In a semicircular leg loaded at the tip, the root carries no bending
+moment at all.
+
+=== PAGE 13 ===
+Fig. 4 Compliant leg geometry and the bending-moment distribution that sets the ply schedule
+11.3 Hip torque
+The static peak hip torque equals the maximum bending moment carried through the leg:
+T = P R = 0.74 N·m = 7.6 kg·cm
+Applying a factor of two for dynamic loading and obstacle climbing gives a requirement of 15 kg·cm.
+Motors are specified at 20 kg·cm, a factor of 2.6 on the static case. The margin is deliberate: it allows
+the motors to run at reduced current for thermal reasons and to stall without damage when a leg fouls
+debris.
+11.4 Pod self-righting
+Mass properties of the pod, measured from the contact point at the base:
+Element Mass Height of centroid
+Water pouch, 100 ml 100 g 21 mm
+Electronics puck 60 g 54 mm
+Shell and conformal foot 50 g 30 mm
+Combined 210 g 32 mm
+The base is a spherical cap of 45 mm radius of curvature, so its centre of curvature lies 45 mm above
+the contact point. A body resting on a spherical base is stable in the orientation that places its centre
+of gravity lowest, and rights itself from any other orientation provided the centre of gravity lies below
+the centre of curvature.
+z_CG = 32 mm < R_c = 45 mm margin 13 mm
+The pod therefore self-rights passively from any orientation. The shallow cap is a deliberate
+compromise: a full hemisphere would give a larger righting moment but would place the centre of
+
+=== PAGE 14 ===
+curvature at only 30 mm, below the centre of gravity, and the pod would be stable on its side.
+Flattening the cap raises the centre of curvature and buys the margin, at the cost of a gentler restoring
+torque.
+
+=== PAGE 15 ===
+12. Persistent Sensing: Theory and Rationale
+This section sets out the central technical claim of the proposal: that depositing sensing pods converts
+victim detection from a single sample into a time series, and that this is worth more than any
+improvement to the sensors carried on the robot itself.
+12.1 Detection as a sampling problem
+A robot sweeping a four-metre arena at 0.1 metres per second, with a sensor field of view of roughly
+200 mm at useful range, observes any given point for approximately two seconds. Whether a victim
+is detected at that point depends entirely on whether a detectable sign of life happens to be present
+during those two seconds.
+For heat and for form this is a reasonable assumption, because both are continuously present. For
+sound and for movement, which are the signs that distinguish a living victim from a warm object, it is
+not. A conscious but exhausted victim may tap once every several minutes. An unconscious victim may
+produce nothing but breathing. A two-second sample will very often miss both.
+12.2 The observation-time argument
+A pod deposited at time t continues to observe its location for the remainder of the mission. Against
+the robot's two-second pass:
+Deployment time Pod observation window Multiplier over robot pass
+60 s 240 s 120x
+120 s 180 s 90x
+180 s 120 s 60x
+Even the last pod deployed observes its location sixty times longer than the robot could. In a real
+deployment, where the pods remain in place after the robot withdraws and their batteries last far
+beyond the mission, the multiplier is larger by orders of magnitude.
+12.3 Why carbon dioxide is an optional module, not a dependency
+Carbon dioxide sensing is validated in the literature as a coarse area filter for real buried victims, and
+an earlier revision of this design carried an NDIR unit on the robot for that purpose. It has been
+demoted to an optional module for a reason that is specific to the competition rather than to the
+physics: the arena presents plastic dummies, which respire nothing. The channel would contribute
+exactly zero information during the timed run.
+There is a second practical objection. NDIR sensors require several minutes of warm-up before their
+baseline is stable, which sits awkwardly inside a five-minute mission and adds a pre-run procedure
+with no scoring return.
+The module is therefore retained in the design, wired for and documented, but not fitted in the
+baseline build. It can be installed to demonstrate the real-world sensing chain outside the timed run.
+No victim declaration, no scoring line and no failure branch depends on it.
+The underlying physics argument is worth recording because it governs where the sensor would
+belong if it were fitted. Carbon dioxide diffusing through packed debris is heavily low-pass filtered, so
+
+=== PAGE 16 ===
+the periodic modulation produced by breathing is not recoverable at a deposited pod unless that pod
+sits in a void directly connected to the victim's air space. Sound propagates through both the air path
+and the structure, and impulsive transients such as tapping survive with their timing intact. Sound is
+the modality that carries information through rubble; carbon dioxide is not. If an NDIR unit is fitted it
+belongs on the moving robot as an area filter, never on the pods.
+12.4 The hail-and-listen cycle
+Each pod repeats a sixty-second cycle: fifty seconds of passive listening, using short-time energy and
+spectral flux to detect impulsive transients; two seconds of hail, comprising a tone burst and a short
+recorded voice prompt; and eight seconds of response listening, cross-correlated against the hail
+window.
+This is the standard human rescue protocol of call, hold silence, and listen, automated and executed
+at several points simultaneously, which no human team can do. The thermopile provides a slow
+persistent heat channel and the LED beacon marks the pod's position for the robot and for human
+responders.
+12.5 Multi-modal victim confirmation and the declaration policy
+The rubric states that victims are identified by heat or by colour coding, and does not say which the
+arena will use. Those two are the competition-facing signals and both are treated as primary. Motion,
+and optionally sound, are added purely as corroborating evidence to reduce false positives; they are
+not additional requirements the design has invented for itself, and no scoring line depends on them.
+Each candidate therefore accumulates independent evidence:
+Sign Source Class
+Form RGB colour signature with shape and size
+gate
+Primary
+Heat Thermal blob above ambient, size gated Primary
+Motion Frame differencing across the halt Corroborating
+Sound Pod report after deployment,
+Configuration B only
+Corroborating
+Carbon dioxide Optional module only Not used in the baseline
+The declaration policy is set before the run, once the arena's cue set has been observed at
+scrutineering. Three presets are provided:
+● Both cues present: declaration requires two primary signs, form and heat.
+● Colour-coded dummies only: declaration requires form plus one corroborating sign.
+● Thermal dummies only: declaration requires heat plus one corroborating sign.
+Note the interaction with pod configuration. In Configuration A the sound channel is unavailable, so
+the only corroborating sign is motion. The single-cue presets therefore reduce to form plus motion, or
+heat plus motion, and the both-cues preset is unaffected. This is stated explicitly because it is the one
+place where the pod configuration choice reaches back into victim scoring.
+
+=== PAGE 17 ===
+Single-sign detections are logged as candidates but do not trigger an approach or a deployment. Pods
+are a scarce resource: there are three, each is worth thirty points, and a false positive consumes one
+permanently.
+13. Detection and Control Architecture
+13.1 Mission sequence
+Mission logic is implemented as a behaviour tree. Every action node carries an explicit failure branch
+and a recovery subtree, and it is a design invariant that no state exists whose only exit is human
+intervention.
+Fig. 8 Mission sequence. Shaded blocks continue after the robot has moved on.
+
+=== PAGE 18 ===
+13.2 Victim approach control
+Confirmation establishes that a candidate exists and roughly where it lies. Reaching it is a separate
+problem, and it must be solved without introducing a second leg controller alongside the open-loop
+gait.
+Control is applied at the gait clock, never at the leg. The two tripod sets run from a common clock and
+steering is a differential in clock rate between the left and right sets, so the approach controller has
+exactly one output:
+Δf = K_p · e , e = bearing to the candidate centroid in the head camera frame
+Because legged heading over rubble is noisy and commanded curvature cannot be followed
+accurately, the controller runs bang-bang with a deadband rather than as a continuous curve follower:
+● Bearing error below 8 degrees: no differential, advance straight for 2.0 s.
+● Bearing error at or above 8 degrees: advance suppressed, turn in place for up to 1.5 s.
+● Re-evaluate bearing after every interval.
+The turn-then-advance duty cycle is a deliberate concession. A compliant hexapod on debris cannot
+follow a commanded arc accurately, so arc-following is replaced by a sequence of short corrections,
+each of which only has to be correct in sign. Nothing about this requires foot placement, inverse
+kinematics or any change to the gait.
+Approach geometry follows from the chute being lateral. The robot does not stop in front of the victim;
+it stops alongside. The controller aims at a waypoint offset 150 mm to the chute side of the candidate,
+drives past, and halts when the chute-side time-of-flight sensor reports the candidate abeam at 150
+plus or minus 100 mm. The pod is then deposited about 120 mm off the body centreline, which places
+it within roughly 30 to 250 mm of the victim with no additional positioning move.
+Halt is triggered by any of three conditions: the chute-side sensor reporting the candidate abeam
+within the standoff band, the forward sensor reporting an obstruction closer than 250 mm, or twenty
+seconds elapsed since the approach began.
+Blocked approach is handled explicitly. If the forward sensor reads an obstruction below 250 mm
+whose thermal and colour signature does not match the candidate, the robot turns 45 degrees away,
+advances 400 mm, turns back and re-acquires. Two failed re-acquisitions mark the candidate
+unreachable, log it with its last bearing and range, and return the robot to the sweep. Not every
+candidate in a rubble field is reachable, and a robot unwilling to concede that will spend its entire five
+minutes on one victim.
+13.3 Aid deployment and drop verification
+Deployment is gated at both ends. The robot verifies that a pod is staged before it opens the gate, and
+verifies where the pod landed after it closes.
+Staging. The occupancy sensor at the escapement station must read present before the servo is
+actuated, which prevents a null actuation from being counted as a delivery. After actuation, two
+independent signals classify the outcome:
+Break-beam Occupancy after Interpretation Action
+Pulse Present Released, next pod indexed Continue
+
+=== PAGE 19 ===
+Break-beam Occupancy after Interpretation Action
+Pulse Absent Released, magazine now empty Continue, suppress further
+deployments
+No pulse Present Escapement jam Retry once, then mark
+magazine failed and log
+No pulse Absent Pod lost without passing the chute Log, suppress further
+deployments
+Without the occupancy sensor the last two cases are indistinguishable from each other and from
+success. It costs two hundred rupees and removes an ambiguity from the highest-value scoring line in
+the rubric.
+Drop verification closes a loop that was previously left open. The chute is lateral and the sensor head
+faces forward, so from the deployment pose the robot cannot see where the pod landed. It therefore
+turns approximately 90 degrees toward the drop zone using the same differential clock steering as the
+approach, and locates the pod with the head RGB camera. No second camera is fitted: the existing
+camera has the coverage once the robot turns, and turning is something a hexapod does cheaply.
+Two detection paths are provided so that verification survives the minimal pod configuration. In
+Configuration B the LED beacon blinks at a known rate and is detected by its temporal signature across
+frames, which rejects both ambient light and the colour-coded dummy itself. In Configuration A the
+fluorescent band moulded into the shell is detected by colour segmentation with a size gate.
+Placement is accepted when the estimated ground separation between pod and victim centroid is 500
+mm or less. Separation is estimated from the angular offset between the two in the image and the
+time-of-flight range to the victim:
+s ≈ d · tan θ
+At the 400 mm standoff the design uses, separations of 150, 300 and 500 mm correspond to angular
+offsets of 21, 37 and 51 degrees respectively, all of which the 5 MP camera resolves with very large
+margin.
+If placement is rejected and a pod remains, the robot re-attempts once from a standoff 100 mm closer.
+If no pod remains, the outcome is logged as delivered with marginal placement and the sweep
+resumes; the robot does not spend time it cannot recover on a delivery it cannot improve. Verification
+costs approximately five seconds per deployment, budgeted in Section 14.1.
+13.4 Verified actuation
+No safety-critical actuator action is left without sensed verification. The distinction matters and is
+worth stating precisely, because the gait itself is deliberately open-loop: leg phase is commanded from
+a clock and is not corrected against terrain. What the encoders do is monitor that the commanded
+phase was actually achieved. Every discrete action that can waste a scoring opportunity or damage
+the machine, by contrast, carries a sensed confirmation and a timeout.
+Command Verification Action on failure
+Leg phase advance Hip encoder count against gait clock Reduce clock rate, retry; if repeated,
+mark leg failed and adopt five-leg crawl
+
+=== PAGE 20 ===
+Command Verification Action on failure
+Halt All six encoders static for 200 ms Block deployment until satisfied
+Pod release Break-beam at chute mouth clears Retry escapement once, then skip
+candidate and log
+Pod alive Mesh join within 20 s of release Log pod as delivered but silent; aid
+points stand
+Traverse IMU heading change against
+commanded turn
+Slip detected: widen sweep spacing, do
+not trust odometry
+Approach Bearing error decreasing across
+intervals
+No convergence in 20 s: mark candidate
+unreachable, log, resume sweep
+Pod staged Occupancy sensor reads present Gate not actuated; deployment aborted
+rather than counted
+Placement Beacon or fluorescent band within 500
+mm of victim
+Re-attempt once if a pod remains;
+otherwise log as marginal
+13.5 Safe state and recovery
+The ESP32-S3 holds a deadman timer. If the Raspberry Pi stops publishing a heartbeat for more than
+200 milliseconds, the microcontroller independently halts all six legs in a stable stance, freezes the
+magazine escapement and raises a fault indicator. This path requires no participation from the single-
+board computer and is verified as a standing regression test by removing power from the Pi mid-run.
+Two recovery behaviours handle the dominant mobility failures, and neither requires perception. A
+phase-desynchronised wiggle frees a leg snagged on debris. A full-rotation righting manoeuvre
+recovers from a tipped state, exploiting the fact that full-circle legs can push the body over. If both fail
+twice, the robot reverses along its recorded odometry and re-enters from a different heading.
+13.6 Observability
+Every run writes an append-only log to the SD card: timestamped sensor frames, every evidence score
+together with the inputs that produced it, every actuation command with its verification result, and
+every pod report keyed by pod identifier and timestamp. The log makes a failed run reproducible
+offline, and it allows the robot to account for its decisions frame by frame during evaluation.
+13.7 Offline-first operation
+All computation is performed on board. The pod mesh is a local ESP-NOW network with the robot as
+sink. There is no cloud dependency, no external control link and no off-board computation of any kind.
+14. Conformance with the Requirements of Robots for Humanitarian
+Purpose
+The published requirements for this thematic track are to navigate a rubble-filled zone, identify victims
+presented as heat or colour-coded dummies, and deliver food and water packs, with scoring at twenty
+points per victim identified, thirty points per pack delivered, and a twenty point bonus for completing
+the mission within five minutes.
+
+=== PAGE 21 ===
+Requirement Points Implementation
+Navigate rubble-filled zone prerequisite Compliant-legged hexapod under an open-loop tripod gait,
+traversing obstacles exceeding body clearance without terrain
+sensing. Full-circle legs cannot stub during swing.
+Identify victims 20 each Multi-modal confirmation with a two-of-N declaration rule,
+robust to whichever cue the arena presents. Thermal and colour
+are the competition-facing primary signals and neither is a single
+point of failure; motion and optional sound corroborate.
+Deliver food and water packs 30 each Three sentinel pods, each carrying 100 ml of drinking water,
+deposited within a metre of a confirmed victim through a
+compliant chute and verified by break-beam.
+Complete within five minutes 20 See budget below. The deposit-and-move strategy is inherently
+fast because the robot does not dwell at a candidate.
+14.1 Mission time budget
+Sweep lane spacing follows from the thermal array, but it rests on an assumed useful detection range
+that should be stated rather than buried. The assumption is 1.5 m, and its basis is angular resolution:
+Range 300 mm target subtends Thermal pixels Assessment
+1.0 m 17.1 degrees 9.9 x 11.7 Comfortable
+1.5 m (assumed) 11.4 degrees 6.6 x 7.8 Usable
+2.0 m 8.6 degrees 5.0 x 5.9 Marginal
+2.5 m 6.9 degrees 4.0 x 4.7 Marginal
+The MLX90640 gives 0.58 pixels per degree horizontally, so a 300 mm dummy falls below a five-pixel
+blob beyond roughly 2 m. At the assumed 1.5 m range the array covers 1.56 m laterally, so one-metre
+lanes retain 36 percent overlap and a four-metre arena is covered in four passes rather than five,
+saving 40 seconds. That saving is what pays for the approach and verification steps added in this
+revision.
+This is a computed assumption, not a measured capability, and the whole four-pass optimisation
+depends on it. Gate 2 measures the true detection range against real dummies; if it proves shorter
+than 1.5 m the lane spacing narrows, a fifth pass is added and 40 seconds returns to the budget, which
+Section 14.2 shows the design can absorb down to 0.074 m/s.
+Phase Time
+Boustrophedon sweep, 4 passes at 1.0 m spacing, 16 m at 0.10 m/s 160 s
+Three victim approaches, average deviation from the sweep line 24 s
+Three deployments including staging, release and drop verification 60 s
+Total 244 s = 4.07 min
+
+=== PAGE 22 ===
+Margin to the five-minute bonus is 56 seconds, or 19 percent. That margin is the reason the design
+carries no manipulator: every second spent positioning an arm would come directly out of a twenty-
+point line.
+14.2 Sensitivity of the time bonus to traverse speed
+The traverse speed of 0.10 m/s is a design target, not a measured capability. It is the single most load-
+bearing assumption in this proposal, because the whole time budget rests on it and no comparable
+machine has yet been built by this team. Its sensitivity is therefore stated explicitly rather than buried:
+Traverse speed Sweep time Mission total Twenty-point bonus
+0.12 m/s 133 s 217 s (3.62 min) Earned
+0.10 m/s (target) 160 s 244 s (4.07 min) Earned
+0.08 m/s 200 s 284 s (4.73 min) Earned
+0.074 m/s 216 s 300 s (5.00 min) Break-even
+0.06 m/s 267 s 351 s (5.85 min) Lost
+The minimum traverse speed at which the time bonus remains attainable is 0.074 m/s. Gate 0 of the
+validation plan exists to establish which side of that line the machine actually falls on, and it is
+scheduled before any other subsystem is built precisely so that the answer arrives while there is still
+time to act on it. Section 21 sets out what Gate 0 measures and what each outcome triggers.
+The persistent monitoring capability is presented as innovation and technical-execution content under
+the general scoring matrix. It is deliberately not relied upon for mission points, and in Configuration A
+the pods score their full aid value with no electronics fitted at all. Section 7.7 gives the mechanism;
+Section 17 gives the risk it addresses.
+15. Electrical Architecture
+
+=== PAGE 23 ===
+Fig. 7 System block diagram
+Compute is split deliberately. The microcontroller owns the gait clock and everything that can damage
+the machine; the single-board computer owns everything requiring judgement. The microcontroller
+does not trust the single-board computer and enforces the safe state independently of it.
+The sentinel pods form a separate ESP-NOW mesh with the robot as sink. Pod reports are
+asynchronous and are treated as corroborating evidence that arrives after the robot has moved on;
+the mission logic does not block waiting for them.
+15.1 Power budget
+Load Draw Duty
+Hip gearmotors, six 40 W average, 90 W peak Continuous while walking
+Raspberry Pi 5 6 W Continuous
+Sensors, thermal array, cameras 3 W Continuous
+Magazine servo 4 W Three brief actuations per
+run
+System average approximately 50 W —
+A 3S 5000 mAh pack stores 55 Wh, giving approximately 1.1 hours of continuous walking against a
+five-minute mission requirement. The margin supports a full afternoon of field testing between
+
+=== PAGE 24 ===
+charges, which matters more for this design than for most, because the mobility subsystem can only
+be characterised by driving it repeatedly over real debris.
+15.2 Peak current, and what limits it
+The 90 W peak figure is a design assumption and is checked here against the components rather than
+left for a reviewer to question. It assumes a stall current of 2.0 A per gearmotor at 12 V, which is typical
+for a metal-gearbox unit of this torque class and must be confirmed against the datasheet of the motor
+finally procured.
+Condition Total draw Per motor Fraction of stall
+Stated average, walking 40 W, 3.3 A 0.56 A 28 percent
+Stated peak, transient 90 W, 7.5 A 1.25 A 62 percent
+All six motors stalled 144 W, 12.0 A 2.00 A 100 percent
+Three conclusions follow. The drivers are rated 3 A continuous per channel with one channel per
+motor, which is 1.5 times the assumed stall current, so a driver cannot be the limiting element even if
+every leg stalls simultaneously. The battery, at 5000 mAh and a conservative 25C rating, supplies 125
+A against a worst case of 13 A, so it is not limiting either. The limiting element is therefore motor
+thermal capacity, which is precisely why motor current and case temperature are two of the six
+measurements taken at Gate 0.
+Note also that the stated peak is transient, not sustained. In an alternating tripod only three legs bear
+load at any instant, and the peak corresponds to a loaded stance phase against an obstacle rather than
+to steady walking.
+16. Bill of Materials
+Costed against the Level-I ideation seed, since Level-II funding is disbursed only after the proof of
+concept is evaluated. The proof of concept is therefore designed to be buildable within the seed
+amount.
+Sl. Item Qty Cost (INR)
+1 Raspberry Pi 5 4 GB and microSD 1 7,200
+2 ESP32-S3 development board 1 800
+3 Gearmotors with encoders, 20 kg.cm 6 7,800
+4 Motor drivers, dual channel 3 1,500
+5 MLX90640 thermal array 1 3,200
+6 RGB camera module 1 1,000
+7 BNO055 IMU 1 1,800
+8 VL53L1X ToF sensors 3 1,200
+9 Magazine servo, chute hardware, break-beam 1 set 800
+10 Magazine occupancy sensor and wiring 1 200
+11 Fluorescent pigment and puck retainers 1 set 100
+
+=== PAGE 25 ===
+Sl. Item Qty Cost (INR)
+12 LiPo 3S 5000 mAh and charger 1 3,500
+13 Buck converters, distribution board, wiring 1 set 1,800
+14 Glass cloth, epoxy, mandrel materials 1 set 1,500
+15 Silicone and polyurethane 1 set 2,000
+16 PETG filament 1 kg 1,200
+17 Aluminium and hardware 1 set 1,500
+18 Sentinel pods, three, including electronics pucks 3 4,650
+19 Consumables and spares — 4,000
+Core total 43,950
+Optional: MH-Z19C NDIR CO2 module, if fitted 0 or 1 1,800
+Total with optional module 45,750
+Contingency against the seed amount is twelve percent on the core build, falling to eight percent if
+the optional carbon dioxide module is fitted. Demoting that module released 1,800 rupees, of which
+300 was spent on the magazine occupancy sensor and the fluorescent pigment; the remaining 1,500
+went to contingency. Every component added in this revision addresses a specific failure mode
+identified in Section 17, and nothing was added for capability alone.
+The largest single line remains the six hip actuators at eighteen percent of the core budget, which is
+the price of the mobility this thematic track requires. If costs tighten further, the thermal array can be
+substituted with an eight by eight device, saving 1,600 rupees at a real cost in detection range and
+therefore in sweep lane spacing.
+17. Risk Assessment and Mitigation
+Risk Mitigation Fallback
+Traverse speed falls below
+0.074 m/s and the twenty-
+point time bonus becomes
+unattainable
+Gate 0 measures the speed on a
+mobility mule before any other
+subsystem is built, so the number
+arrives while there is still time to act on
+it. Lane spacing and deployment count
+are both tunable during a run
+Accept loss of the time bonus; mission
+points are unaffected. If speed is far
+below target, the architecture decision
+point in Section 21 reconsiders the
+platform
+Arena dummies are inert, so
+the pods have nothing to
+hear
+Configuration A removes the
+electronics puck entirely and
+substitutes a mass-matched slug. All
+scored functions, aid delivery, self-
+righting and drop verification, are
+unaffected
+Fit Configuration B only if the arena
+can demonstrate the acoustic channel,
+or demonstrate it on a team-supplied
+victim simulator outside the timed run
+Leg slip or tip-over on
+irregular debris
+Polyurethane toe pads at the point
+where slip originates; low sprawled
+posture; IMU-triggered wiggle and full-
+rotation righting behaviours requiring
+no perception
+Reverse out along recorded odometry
+and re-enter from a different heading
+
+=== PAGE 26 ===
+Risk Mitigation Fallback
+Composite lay-up fails or
+exceeds the team's
+fabrication skill
+Three legs budgeted per mould
+revision; wet lay-up on a printed
+mandrel is the documented method for
+this leg type
+Printed nylon or carbon-filled legs,
+accepting creep and reduced energy
+return
+Pod rolls away from the
+victim after deployment
+Drop verification detects it: beacon or
+fluorescent band located by the head
+camera, placement accepted only
+within 500 mm
+Re-attempt once from a closer
+standoff if a pod remains; otherwise
+log as marginal placement and
+continue
+Escapement jams, or a null
+actuation is scored as a
+delivery
+Occupancy sensor confirms a pod is
+staged before the gate opens; break-
+beam confirms departure. The two
+together separate jam, empty and
+success
+Retry the escapement once, then
+mark the magazine failed and
+complete the mission on victim
+identification alone
+Approach controller fails to
+converge on a candidate over
+rubble
+Bang-bang bearing control at the gait
+clock with a deadband, tolerant of
+imprecise heading; blocked-approach
+manoeuvre with two re-acquisition
+attempts
+Mark the candidate unreachable, log
+bearing and range, resume the sweep
+rather than exhausting the clock on
+one victim
+Six actuators are six failure
+points and consume eighteen
+percent of budget
+Identical motors so any spare fits any
+hip; per-hip current monitoring gives
+early warning of a fouled leg
+Degraded five-leg gait; the tripod
+becomes an asymmetric crawl but the
+robot continues to move and deposit
+Hip clamp slips under peak
+torque, losing leg phase
+Keyed clamp with local ply build-up
+rather than a friction set screw;
+encoder disagreement detects the slip
+immediately
+Re-home leg phase against a hall index
+and resume
+Water pouch leaks into the
+electronics puck
+Sealed bulkhead with the pouch below
+and electronics above; each pod
+pressure-checked before a run
+Configuration A carries no electronics
+to damage; spare pods carried
+Robot exceeds the 300 mm
+envelope at scrutineering
+Physical gauge frame checked after
+every mechanical revision; no folding
+mechanism exists to mis-latch
+None. This is why the gauge exists
+The first entry is now the dominant risk in the project, and it is an engineering risk rather than a
+strategic one: it is a number that can be measured in September on a plywood mule for a fraction of
+the build cost. Placing it first in the risk table and first in the schedule is the whole point of Gate 0.
+The second entry was previously the dominant risk and has been substantially defused by the modular
+pod. It cannot be engineered away, because it depends on what the arena contains, but the design no
+longer places any scored function on the wrong side of that uncertainty.
+18. Applications
+The immediate application is post-earthquake urban search and rescue, where survival rates decline
+sharply after the first seventy-two hours and where, without access to water, most trapped victims
+are unlikely to survive beyond one hundred and twenty hours. A robot that both delivers water and
+establishes persistent monitoring addresses those two clocks simultaneously.
+Beyond earthquake response, the same platform and the same principle extend to:
+
+=== PAGE 27 ===
+● Building collapse and industrial accident response, where partial structural failures are far
+more common than total collapse and where robots are more often deployable than at
+catastrophic sites.
+● Landslide and debris-flow response, where the terrain is unconsolidated and irregular in
+exactly the way compliant legged locomotion suits, and where searchable area is large
+relative to available responders.
+● Confined space entry in mining and utilities, where the pod's function inverts: it is deposited
+to monitor atmosphere and sound for a worker who has entered, rather than to search for
+one who is lost.
+● Persistent environmental monitoring generally, where a legged carrier deposits a sparse
+sensor network across terrain that wheeled vehicles cannot cross and that is too large to
+instrument by hand.
+The transferable principle, and the basis of the intellectual property claim, is the combination of a
+consumable payload that is simultaneously the aid delivered and the sensor left behind, with passive
+compliance providing impact survival, self-righting and sensor coupling without any actuator.
+19. Size of Robot Proposed for Proof of Concept
+● Length: 265 mm
+● Width: 194 mm
+● Height: 240 mm, legs parked (static, as measured at scrutineering)
+● Body: 240 x 150 x 130 mm; body clearance standing 110 mm
+● Mass: approximately 3.5 kg including three sentinel pods
+● Sentinel pod: 60 mm diameter x 70 mm, 210 g, 100 ml water each
+At the proof-of-concept stage the machine demonstrates autonomous traversal of a step field of loose
+debris, multi-modal victim confirmation on both heat and colour cues, and deployment of a self-
+righting pod that joins the mesh and reports.
+20. Size of Robot Proposed as Prototype (Actual Version)
+● Length: 265 mm
+● Width: 194 mm
+● Height: 240 mm, legs parked
+● Mass: approximately 3.5 kg including three sentinel pods
+The prototype retains the same envelope, the same leg geometry and the same kinematic
+architecture. Development between the two stages concentrates on the acoustic detection
+algorithms, the recovery behaviours, and mobility robustness across a wider range of debris, rather
+than on any change of mechanism. Holding the mechanical design constant between stages is
+intentional: it keeps the mobility data and the acoustic recordings gathered during the proof of
+concept valid as training and validation material for the prototype.
+21. Validation Plan and Timeline
+The plan is ordered by dependency, and by how much of the design each step can invalidate. Nothing
+downstream begins until Gate 0 has produced numbers.
+
+=== PAGE 28 ===
+21.1 Gate 0: mobility characterisation, before anything else is built
+A mobility mule is built first: six motors, a plywood body of the correct mass and centre of gravity,
+three pairs of legs, no sensors and no mission software. Its only purpose is to measure. It is driven over
+a representative step field of loose bricks and rubble, and the following are recorded:
+Measurement Target Consequence if missed
+Average traverse speed over rubble 0.10 m/s; 0.074 m/s minimum Below 0.074 m/s the time
+bonus is unattainable; below
+0.06 m/s the platform is
+reconsidered
+Maximum step or obstacle height cleared At least 110 mm, equal to body
+clearance
+Below this, leg radius or body
+clearance is revised before
+any other part is built
+Tip-over rate Fewer than 1 in 20 passes Above this, posture and
+centre of gravity are revised
+Slip rate, heading error per metre Below 5 degrees per metre Above this, sweep lane
+spacing widens and coverage
+assumptions are recomputed
+Motor current and case temperature Below 50 percent of stall; below
+60 C after 10 min
+Above this, motors or gearing
+are re-specified
+Autonomous recovery rate from induced tips Above 80 percent Below this, recovery
+behaviours are redesigned
+before mission software
+begins
+An architecture decision point follows immediately. If the measured speed and step height meet
+target, the design proceeds unchanged. If speed is between 0.074 and 0.10 m/s, the mission plan is
+re-tuned by widening lane spacing or reducing deployments, and the proposal's time budget is
+restated against the measured figure. If speed is below 0.074 m/s after gait tuning, the compliant
+hexapod cannot earn the time bonus on this arena and the platform is formally reconsidered. That
+decision is scheduled for early October, which is when it can still be acted upon.
+21.2 Proof-of-concept gates
+Each gate is a demonstrated capability, not a completed subsystem, and each depends on the one
+before it:
+● Gate 1, rubble traversal. The integrated robot crosses a representative debris field
+autonomously, without intervention, five runs in succession.
+● Gate 2, victim detection. Thermal and colour-coded dummies are detected and declared
+under each of the three declaration presets, with false-positive rate recorded.
+● Gate 3, victim approach and positioning. The robot converges on a declared candidate and
+halts abeam within the 150 plus or minus 100 mm standoff band, including at least one
+blocked-approach recovery.
+● Gate 4, reliable aid deployment. Fifty pod releases with occupancy and break-beam logging;
+self-righting measured over fifty drops onto rubble from 150 mm.
+● Gate 5, drop verification. Placement estimated and accepted or rejected correctly against
+ground truth, in both pod configurations.
+
+=== PAGE 29 ===
+● Gate 6, complete autonomous mission. The full sequence against the clock, targeting
+completion under five minutes.
+21.3 Schedule
+Fig. 9 Project timeline. Dark bars are Gate 0 and the architecture decision that follows it.
+Gate 0 and the leg characterisation that precedes it cost roughly twelve thousand rupees and five
+weeks. They are cheap relative to the build and they are the only steps capable of invalidating the
+machine, which is why they come first. No pod electronics, no perception and no mission software is
+begun until the mule has produced a speed and a step height.
+If those numbers are poor, the correct response is to change the machine rather than to compensate
+in software, and that option must still be open when the answer arrives.
+22. Status of Claims
+This section states plainly how much of this proposal is established and how much remains to be
+demonstrated. Claims are classified as required by the competition, designed, computed, or
+hypothesis awaiting test.
+Claim Status Basis or test that resolves it
+300 mm static bounding envelope Required ABR guidelines
+Fully autonomous operation Required ABR guidelines
+Victim 20 pts, aid 30 pts per pack, 20 pt
+bonus under 5 min
+Required ABR guidelines, track (b)
+Envelope 265 x 194 x 240 mm, no folding
+mechanism
+Designed Fig. 6. Confirmed against a physical
+gauge frame at build
+Six hips, alternating tripod gait, no inverse
+kinematics
+Designed Sections 7.1, 10
+Two pod configurations with matched mass
+properties
+Designed Section 7.7
+
+=== PAGE 30 ===
+Claim Status Basis or test that resolves it
+Approach control at the gait clock, bang-
+bang with deadband
+Designed Section 13.2. Convergence tested at Gate
+3
+Occupancy plus break-beam separates jam,
+empty and success
+Designed Section 13.3. Tested at Gate 4
+Leg tip stiffness 0.89 N/mm graded,
+deflection 12.8 mm
+Computed Castigliano with varying section, Section
+11.1. Measured at the leg rig
+Ply build-up at mid-arc, 8:1 grading ratio Computed Bending moment distribution, Section
+11.2
+Hip torque 0.74 N.m, 2.6x actuator margin Computed Section 11.3. Confirmed by current
+logging at Gate 0
+Pod CG 32 mm below centre of curvature
+45 mm, margin 13 mm
+Computed Section 11.4. Confirmed by 50-drop trial
+at Gate 4
+Lane spacing 1.0 m from thermal field of
+view
+Computed Section 14.1
+Mission completes in 244 s Computed, conditional Section 14.1. Conditional on traverse
+speed, see below
+Traverse speed 0.10 m/s over rubble Hypothesis Gate 0. Minimum viable value is 0.074
+m/s
+Step height at least 110 mm cleared Hypothesis Gate 0
+Tip-over rate below 1 in 20 passes Hypothesis Gate 0
+Conformal foot improves acoustic coupling
+to rubble
+Hypothesis Bench comparison against a rigid foot
+Drop placement within 500 mm, detected
+reliably
+Hypothesis Gate 5
+ABR-II sub-category classification Requires confirmation Section 9.5. Written clarification from
+GUJCOST
+No row in this table is yet marked validated, because nothing has been built. That is the honest state
+of an ideation submission, and it is stated rather than obscured. The validation plan in Section 21 exists
+to move rows from hypothesis to validated in a defined order, with the most load-bearing assumption
+first.
+One row carries disproportionate weight. The traverse speed of 0.10 m/s determines whether a
+twenty-point line is available, and it is the only figure in this document with no analytical basis at all,
+because legged locomotion over unstructured debris is not predictable from first principles.
+Everything else can be checked on paper. That one has to be driven.

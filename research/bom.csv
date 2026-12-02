@@ -1,0 +1,112 @@
+variant,item,qty,unit_inr,line_inr,status(V/P/E),source,checked
+v2,"Raspberry Pi 5, 2 GB",1,6800,6800,V,"https://thinkrobotics.com/blogs/product-reviews-buying-guides/raspberry-pi-5-price-india-complete-cost-analysis-and-buying-guide (search snippet of ThinkRobotics listing: 2 GB Rs 6,800, 4 GB Rs 7,800)",2026-11-18
+v2,microSD 32 GB A1,1,350,350,E,-,2026-11-18
+v2,Pi 5 active cooler,1,450,450,E,-,2026-11-18
+v2,5 V 5 A buck converter for Pi,1,450,450,E,-,2026-11-18
+v2,ESP32-WROOM-32 DevKit (classic ESP32: 8 PCNT units = 6 encoders in hardware),1,400,400,E,PCNT count: https://raw.githubusercontent.com/espressif/esp-idf/v5.0/components/soc/esp32/include/soc/soc_caps.h,2026-11-18
+v2,"12 V JGB37-545/GM37-545 gearmotor with Hall AB encoder, 1:50 (112 rpm no-load, 95 rpm / 4.8 kgf.cm rated); lower ratio (1:30-1:40) if the seller has a 12 V one; NOT the 1:90",6,1500,9000,E,vendor 12 V table: https://rcdrone.top/products/chihai-gm37-545abhl-dc-gear-motor-ab-hall-encoder (spec only; no Indian price found),2026-11-18
+v2,"BTS7960 motor driver module (43 A, IS current-sense pin), one per motor",6,400,2400,E,range Rs 314-764: https://robocraze.com/products/smartelex-bts7960-high-power-dual-channel-43a-dc-motor-driver-module,2026-11-18
+v2,"MLX90640 32x24 thermal, 55 deg (7Semi breakout)",1,4585,4585,V,"https://vishaworld.com/products/7semi-mlx90640-55-fov-thermal-camera-ir-array-breakout-qwiic-compatible (Probots Rs 4,799)",2026-11-18
+v2,5 MP OV5647 camera + Pi 5 22-pin FFC cable,1,800,800,E,-,2026-11-18
+v2,VL53L5CX 8x8 multizone ToF (forward-down),1,760,760,V,https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor,2026-11-18
+v2,VL53L1X ToF (chute side + off side),2,400,800,P,"proposal line 8 (Rs 1,200 for 3)",2026-11-18
+v2,"MPU-6050 IMU (gyro yaw + tilt, Madgwick on ESP32)",1,200,200,E,-,2026-11-18
+v2,Hall index sensor + magnet per hip (absolute leg phase),6,25,150,E,-,2026-11-18
+v2,INA219 battery voltage/current monitor,1,200,200,V,range Rs 119-289: https://probots.co.in/ina219-power-monitoring-sensor-dc-power-supply-sensor-breakthrough-module.html,2026-11-18
+v2,"Magazine servo, chute hardware, break-beam pair",1,800,800,P,proposal line 9,2026-11-18
+v2,Magazine occupancy sensor + wiring,1,200,200,P,proposal line 10,2026-11-18
+v2,LiPo 3S 2200-3000 mAh 25C+,1,2000,2000,E,-,2026-11-18
+v2,LiPo balance charger,1,800,800,E,-,2026-11-18
+v2,"Distribution board, fuse, XT60, kill switch, wiring",1,1500,1500,P,proposal line 13 less the separate 5 A buck,2026-11-18
+v2,"Glass cloth, epoxy, PETG mandrels (R55 and R65 leg sets)",1,1500,1500,P,proposal line 14; cloth Rs 125-200/m2: https://www.aajjo.com/product/fiber-glass-cloth-in-bengaluru-aarvi-industrial-materials,2026-11-18
+v2,"Silicone (pod skins) + TPU 95A (toe pads, chute, bumper)",1,1600,1600,E,"proposal had Rs 2,000 silicone+PU",2026-11-18
+v2,PETG filament 1 kg,1,1200,1200,P,proposal line 16,2026-11-18
+v2,"Aluminium/printed hubs, D-shaft couplers, fasteners",1,1300,1300,E,"proposal had Rs 1,500",2026-11-18
+v2,Pod shell (Daruma capsule) + steel-shot ballast + 100 ml water pouch,3,150,450,E,-,2026-11-18
+v2,"Pod electronics puck: ESP32-C3, INMP441 mic, MAX98357A amp, speaker, LED, 500 mAh LiPo, TP4056",2,1100,2200,E,-,2026-11-18
+v2,"Test arena: bricks, plywood step field, heat packs, colour dummies",1,600,600,E,-,2026-11-18
+v2,Consumables and small spares,1,1500,1500,E,"proposal had Rs 4,000",2026-11-18
+lite,Raspberry Pi Zero 2 W,1,1900,1900,E,no live price fetched,2026-11-18
+lite,microSD 32 GB A1,1,350,350,E,-,2026-11-18
+lite,5 V 3 A buck converter,1,250,250,E,-,2026-11-18
+lite,ESP32-WROOM-32 DevKit (classic ESP32: 8 PCNT units = 6 encoders in hardware),1,400,400,E,PCNT count: https://raw.githubusercontent.com/espressif/esp-idf/v5.0/components/soc/esp32/include/soc/soc_caps.h,2026-11-18
+lite,"12 V JGB37-545/GM37-545 gearmotor with Hall AB encoder, 1:50 (112 rpm no-load, 95 rpm / 4.8 kgf.cm rated); lower ratio (1:30-1:40) if the seller has a 12 V one; NOT the 1:90",6,1500,9000,E,vendor 12 V table: https://rcdrone.top/products/chihai-gm37-545abhl-dc-gear-motor-ab-hall-encoder (spec only; no Indian price found),2026-11-18
+lite,"BTS7960 motor driver module (43 A, IS current-sense pin), one per motor",6,400,2400,E,range Rs 314-764: https://robocraze.com/products/smartelex-bts7960-high-power-dual-channel-43a-dc-motor-driver-module,2026-11-18
+lite,"MLX90640 32x24 thermal, 55 deg (7Semi breakout)",1,4585,4585,V,"https://vishaworld.com/products/7semi-mlx90640-55-fov-thermal-camera-ir-array-breakout-qwiic-compatible (Probots Rs 4,799)",2026-11-18
+lite,5 MP OV5647 camera + Pi 5 22-pin FFC cable,1,800,800,E,-,2026-11-18
+lite,VL53L0X ToF (2 m),3,200,600,E,-,2026-11-18
+lite,"MPU-6050 IMU (gyro yaw + tilt, Madgwick on ESP32)",1,200,200,E,-,2026-11-18
+lite,Hall index sensor + magnet per hip (absolute leg phase),6,25,150,E,-,2026-11-18
+lite,"Magazine servo, chute hardware, break-beam pair",1,800,800,P,proposal line 9,2026-11-18
+lite,Magazine occupancy sensor + wiring,1,200,200,P,proposal line 10,2026-11-18
+lite,LiPo 3S 2200-3000 mAh 25C+,1,2000,2000,E,-,2026-11-18
+lite,LiPo balance charger,1,800,800,E,-,2026-11-18
+lite,"Distribution board, fuse, XT60, kill switch, wiring",1,1500,1500,P,proposal line 13 less the separate 5 A buck,2026-11-18
+lite,"Glass cloth, epoxy, PETG mandrels (R55 and R65 leg sets)",1,1500,1500,P,proposal line 14; cloth Rs 125-200/m2: https://www.aajjo.com/product/fiber-glass-cloth-in-bengaluru-aarvi-industrial-materials,2026-11-18
+lite,"Silicone (pod skins) + TPU 95A (toe pads, chute, bumper)",1,1600,1600,E,"proposal had Rs 2,000 silicone+PU",2026-11-18
+lite,PETG filament 1 kg,1,1200,1200,P,proposal line 16,2026-11-18
+lite,"Aluminium/printed hubs, D-shaft couplers, fasteners",1,1300,1300,E,"proposal had Rs 1,500",2026-11-18
+lite,Pod shell (Daruma capsule) + steel-shot ballast + 100 ml water pouch,3,150,450,E,-,2026-11-18
+lite,"Test arena: bricks, plywood step field, heat packs, colour dummies",1,600,600,E,-,2026-11-18
+lite,Consumables and small spares,1,1500,1500,E,"proposal had Rs 4,000",2026-11-18
+pro,microSD 32 GB A1,1,350,350,E,-,2026-11-18
+pro,Pi 5 active cooler,1,450,450,E,-,2026-11-18
+pro,5 V 5 A buck converter for Pi,1,450,450,E,-,2026-11-18
+pro,ESP32-WROOM-32 DevKit (classic ESP32: 8 PCNT units = 6 encoders in hardware),1,400,400,E,PCNT count: https://raw.githubusercontent.com/espressif/esp-idf/v5.0/components/soc/esp32/include/soc/soc_caps.h,2026-11-18
+pro,"12 V JGB37-545/GM37-545 gearmotor with Hall AB encoder, 1:50 (112 rpm no-load, 95 rpm / 4.8 kgf.cm rated); lower ratio (1:30-1:40) if the seller has a 12 V one; NOT the 1:90",6,1500,9000,E,vendor 12 V table: https://rcdrone.top/products/chihai-gm37-545abhl-dc-gear-motor-ab-hall-encoder (spec only; no Indian price found),2026-11-18
+pro,"BTS7960 motor driver module (43 A, IS current-sense pin), one per motor",6,400,2400,E,range Rs 314-764: https://robocraze.com/products/smartelex-bts7960-high-power-dual-channel-43a-dc-motor-driver-module,2026-11-18
+pro,"MLX90640 32x24 thermal, 55 deg (7Semi breakout)",1,4585,4585,V,"https://vishaworld.com/products/7semi-mlx90640-55-fov-thermal-camera-ir-array-breakout-qwiic-compatible (Probots Rs 4,799)",2026-11-18
+pro,VL53L5CX 8x8 multizone ToF (forward-down),1,760,760,V,https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor,2026-11-18
+pro,VL53L1X ToF (chute side + off side),2,400,800,P,"proposal line 8 (Rs 1,200 for 3)",2026-11-18
+pro,Hall index sensor + magnet per hip (absolute leg phase),6,25,150,E,-,2026-11-18
+pro,INA219 battery voltage/current monitor,1,200,200,V,range Rs 119-289: https://probots.co.in/ina219-power-monitoring-sensor-dc-power-supply-sensor-breakthrough-module.html,2026-11-18
+pro,"Magazine servo, chute hardware, break-beam pair",1,800,800,P,proposal line 9,2026-11-18
+pro,Magazine occupancy sensor + wiring,1,200,200,P,proposal line 10,2026-11-18
+pro,LiPo 3S 2200-3000 mAh 25C+,1,2000,2000,E,-,2026-11-18
+pro,LiPo balance charger,1,800,800,E,-,2026-11-18
+pro,"Distribution board, fuse, XT60, kill switch, wiring",1,1500,1500,P,proposal line 13 less the separate 5 A buck,2026-11-18
+pro,"Glass cloth, epoxy, PETG mandrels (R55 and R65 leg sets)",1,1500,1500,P,proposal line 14; cloth Rs 125-200/m2: https://www.aajjo.com/product/fiber-glass-cloth-in-bengaluru-aarvi-industrial-materials,2026-11-18
+pro,"Silicone (pod skins) + TPU 95A (toe pads, chute, bumper)",1,1600,1600,E,"proposal had Rs 2,000 silicone+PU",2026-11-18
+pro,PETG filament 1 kg,1,1200,1200,P,proposal line 16,2026-11-18
+pro,"Aluminium/printed hubs, D-shaft couplers, fasteners",1,1300,1300,E,"proposal had Rs 1,500",2026-11-18
+pro,"Test arena: bricks, plywood step field, heat packs, colour dummies",1,600,600,E,-,2026-11-18
+pro,Consumables and small spares,1,1500,1500,E,"proposal had Rs 4,000",2026-11-18
+pro,"Raspberry Pi 5, 4 GB",1,7800,7800,V,same ThinkRobotics snippet,2026-11-18
+pro,Raspberry Pi Camera Module 3 + FFC cable,1,2800,2800,E,-,2026-11-18
+pro,BNO055 IMU,1,1800,1800,P,proposal line 7,2026-11-18
+pro,"Pod electronics puck: ESP32-C3, INMP441 mic, MAX98357A amp, speaker, LED, 500 mAh LiPo, TP4056",4,1100,4400,E,-,2026-11-18
+pro,Pod shell (Daruma capsule) + steel-shot ballast + 100 ml water pouch,4,150,600,E,-,2026-11-18
+pro,LDROBOT D500/LD19 2D lidar kit (SLAM demo),1,7550,7550,V,"https://thinkrobotics.com/collections/lidars-online (Rs 7,549.99, snippet)",2026-11-18
+pro,VL53L5CX 8x8 multizone ToF (forward-down),1,760,760,V,https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor,2026-11-18
+pro,"HLK-LD2410C 24 GHz presence radar (one pod, demo)",1,585,585,V,https://probots.co.in/hlk-ld2410c-24ghz-mmwave-human-presence-sensor-bluetooth.html (Rs 495 + GST),2026-11-18
+pro,Paper test bed: solenoid tapper + MOSFET + ESP32 + speaker + rubble box,1,1500,1500,E,-,2026-11-18
+pro,Spare gearmotor,2,1500,3000,E,as motor line,2026-11-18
+pro,Spare driver,1,400,400,E,as driver line,2026-11-18
+poc21,"Raspberry Pi 5, 2 GB",1,6800,6800,V,"https://thinkrobotics.com/blogs/product-reviews-buying-guides/raspberry-pi-5-price-india-complete-cost-analysis-and-buying-guide (search snippet of ThinkRobotics listing: 2 GB Rs 6,800, 4 GB Rs 7,800)",2026-11-18
+poc21,microSD 32 GB A1,1,350,350,E,-,2026-11-18
+poc21,Pi 5 active cooler,1,450,450,E,-,2026-11-18
+poc21,5 V 5 A buck converter for Pi,1,450,450,E,-,2026-11-18
+poc21,ESP32-WROOM-32 DevKit (classic ESP32: 8 PCNT units = 6 encoders in hardware),1,400,400,E,PCNT count: https://raw.githubusercontent.com/espressif/esp-idf/v5.0/components/soc/esp32/include/soc/soc_caps.h,2026-11-18
+poc21,PCA9685 16-channel I2C PWM board (12 BTS7960 PWM lines; OE pin = hardware motor cut),1,250,250,E,-,2026-11-18
+poc21,"12 V JGB37-545/GM37-545 gearmotor with Hall AB encoder, 1:50 (112 rpm no-load, 95 rpm / 4.8 kgf.cm rated); lower ratio (1:30-1:40) if the seller has a 12 V one; NOT the 1:90",6,1500,9000,E,vendor 12 V table: https://rcdrone.top/products/chihai-gm37-545abhl-dc-gear-motor-ab-hall-encoder (spec only; no Indian price found),2026-11-18
+poc21,Spare gearmotor,1,1500,1500,E,as motor line,2026-11-18
+poc21,"BTS7960 motor driver module (43 A, IS current-sense pin), one per motor",6,400,2400,E,range Rs 314-764: https://robocraze.com/products/smartelex-bts7960-high-power-dual-channel-43a-dc-motor-driver-module,2026-11-18
+poc21,"MLX90640 32x24 thermal, 55 deg (7Semi breakout)",1,4585,4585,V,"https://vishaworld.com/products/7semi-mlx90640-55-fov-thermal-camera-ir-array-breakout-qwiic-compatible (Probots Rs 4,799)",2026-11-18
+poc21,5 MP OV5647 camera + Pi 5 22-pin FFC cable,1,800,800,E,-,2026-11-18
+poc21,VL53L5CX 8x8 multizone ToF (forward-down),1,760,760,V,https://robocraze.com/products/smartelex-vl53l5cx-tof-image-sensor,2026-11-18
+poc21,VL53L1X ToF (chute side + off side),2,400,800,P,"proposal line 8 (Rs 1,200 for 3)",2026-11-18
+poc21,BNO055 IMU,1,1800,1800,P,proposal line 7,2026-11-18
+poc21,INA219 battery voltage/current monitor,1,200,200,V,range Rs 119-289: https://probots.co.in/ina219-power-monitoring-sensor-dc-power-supply-sensor-breakthrough-module.html,2026-11-18
+poc21,"Magazine servo, chute hardware, break-beam pair",1,800,800,P,proposal line 9,2026-11-18
+poc21,Magazine occupancy sensor + wiring,1,200,200,P,proposal line 10,2026-11-18
+poc21,LiPo 3S 2200-3000 mAh 25C+,1,2000,2000,E,-,2026-11-18
+poc21,LiPo balance charger,1,800,800,E,-,2026-11-18
+poc21,"Distribution board, fuse, XT60, kill switch, wiring",1,1500,1500,P,proposal line 13 less the separate 5 A buck,2026-11-18
+poc21,"Glass cloth, epoxy, PETG mandrels (R55 and R65 leg sets)",1,1500,1500,P,proposal line 14; cloth Rs 125-200/m2: https://www.aajjo.com/product/fiber-glass-cloth-in-bengaluru-aarvi-industrial-materials,2026-11-18
+poc21,"Silicone (pod skins) + TPU 95A (toe pads, chute, bumper)",1,1600,1600,E,"proposal had Rs 2,000 silicone+PU",2026-11-18
+poc21,PETG filament 1 kg,1,1200,1200,P,proposal line 16,2026-11-18
+poc21,TPU 95A filament 0.5 kg (printed fallback C-legs and toe pads),1,900,900,E,-,2026-11-18
+poc21,"Aluminium/printed hubs, D-shaft couplers, fasteners",1,1300,1300,E,"proposal had Rs 1,500",2026-11-18
+poc21,Pod shell (Daruma capsule) + steel-shot ballast + 100 ml water pouch,3,150,450,E,-,2026-11-18
+poc21,"Test arena: bricks, plywood step field, heat packs, colour dummies",1,600,600,E,-,2026-11-18
+poc21,Consumables and small spares,1,1500,1500,E,"proposal had Rs 4,000",2026-11-18
