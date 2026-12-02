@@ -29,11 +29,12 @@ If `build123d` is unavailable, the script records the limitation in
 
 ## Current released layout
 
-The checked C-fixed layout preserves the locked Robokits Rhino RMCS-5031
-motor, 50 mm C-leg radius, and 120 mm hip spacing. Its folded inspection
-envelope is 284 × 298 × 280 mm. Read `cad_report.md` before manufacturing;
-it documents required clearances, baseline failures, smallest fixes, and the
-mass-model limitations.
+The checked direct-drive Option B layout preserves the locked Robokits Rhino
+RMCS-5031 motor, 50 mm C-leg radius, and 120 mm hip spacing. It uses a 196 mm
+body, 15 mm legs, a 20 mm middle-leg offset, and no gears. Its parked envelope
+is 284 × 292 × 230 mm with countersunk outer clamps. Read `cad_report.md`
+before manufacturing; the full-body print is on hold until one real Rhino is
+measured with calipers and a motor-seat test slice is fitted.
 
 ## Project structure
 
@@ -42,4 +43,3 @@ mass-model limitations.
 - `cad/` — earlier CAD development files
 - `parts/` — generated part STLs
 - `renders/` — generated model previews
-

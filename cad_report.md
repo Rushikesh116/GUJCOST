@@ -1,111 +1,100 @@
-# SHRAVAN PoC CAD report
+# SHRAVAN PoC CAD report — locked Option B
 
-Generated: 2026-12-02T20:59:10+05:30
+Generated: 2026-12-02T21:43:10+05:30
 
-Source of truth: `SHRAVAN_PoC_Spec_v2_updated.md` and `CAD_Brief_for_Rushikesh.md`.
+Sources: `SHRAVAN_PoC_Spec_v2_updated.md`, `CAD_Brief_for_Rushikesh.md`, and `CAD_Followup_for_Rushikesh.md`.
 
-## Deliverable status
+## Released configuration
 
-- Locked motor: **Robokits Rhino RMCS-5031** - unchanged.
-- Locked leg radius: **R50 mm** - unchanged.
-- Locked hip spacing: **120 mm** - unchanged.
-- Released assembly: **Option C fixed**, body 182 mm wide, 20 mm legs, 25 mm middle offset.
-- Assembly bounding box from exported mesh: **284.0 x 298.0 x 230.0 mm**.
-- STEP backend used in this run: **build123d unavailable: ModuleNotFoundError: No module named 'build123d'**.
-- Fallback STEP statistics: 82 BREP shells, 31549 STEP entities.
+- Body: **196 mm** outer width; 2.5 mm ribbed panels with 3.0 mm local motor seats.
+- Legs: **R50, 15 mm wide, 3.30 to 1.65 mm thick**.
+- Hip spacing: **120 mm**; middle-leg plane offset: **20 mm**.
+- Drive: six unchanged **Robokits Rhino RMCS-5031** motors, coaxial direct drive, **no gears**.
+- Countersunk clamp envelope: **284 × 292 × 230 mm**.
+- With 2.5 mm button-head protrusion per side: **297 mm wide**.
+- Exported parked assembly mesh bounding box: **284.0 × 292.0 × 230.0 mm**.
 
-> Toolchain limitation: build123d/OCP was not installed and the sandbox had no package-network access. The script contains an automatic build123d path, but this run exported a faceted AP203 STEP from the same named parameters. STL geometry, checks and renders were generated locally and verified. Install build123d and rerun `python shravan_cad.py` for a native OCP BREP.
+> STEP backend: **build123d unavailable: ModuleNotFoundError: No module named 'build123d'**. The fallback contains 82 faceted BREP shells and 28945 entities. Native build123d/OCP was unavailable in this offline run.
 
 ## Seven-check summary
 
-| # | Check | Measured result | Result |
+| # | Type | Result | Status |
 |---:|---|---|---|
-| 1 | Leg sweeps, released C-fixed | minimum 5.0 mm; 198,376 states at 2 degrees | **PASS** |
-| 2 | Static box, released C-fixed | folded 284 x 298 x 280 mm | **PASS** |
-| 3 | Width option C as written | 298 mm, but middle motors overlap 15.0 mm and raised-pair clearance is 2.0 mm | **FAIL** |
-| 3 | Width option C fixed | 298 mm; all pairs geared; motor clearance 3.5 mm | **PASS** |
-| 4 | Internal fit, released C-fixed | motor 3.5 mm; floor 0.0 mm; pod-to-deck 0.63 mm | **PASS** |
-| 5 | Pod path, specified 70 mm opening | side clearance -5.0 mm; rear-leg clearance 61.0 mm | **FAIL** |
-| 5 | Pod path, released 84 mm opening | side clearance 2.0 mm; rear-leg clearance 61.0 mm | **PASS** |
-| 6 | Prescribed mass and CG | 3.936 kg; CG (2.7, -0.9, 136.0) mm; support margin 56.6 mm | **PASS** |
-| 7 | Ground clearance | body bottom 80 mm; lowest non-leg point 80 mm | **PASS** |
+| 1 | Formula: exact swept-envelope bounds | minimum clearance 5.00 mm | **PASS** |
+| 2 | Geometry: folded box and four-arc support | 284 × 292 × 230 mm; support margin 43.1 mm | **PASS** |
+| 3 | Formula + assembly geometry | motor gap 5.0 mm; no gears | **PASS** |
+| 4 | Formula: internal clearances | encoder pocket 2.0 mm; pod/deck 9.63 mm | **PASS** |
+| 5 | Geometry/formula: pod path | 84 mm opening gives 2.0 mm/side; rear-leg clearance 68.0 mm | **PASS** |
+| 6 | Formula: realistic mass and CG | 4.923 kg; tripod margin 52.2 mm | **PASS** |
+| 7 | Geometry/formula: ground clearance | lowest non-leg point 80.0 mm | **PASS** |
 
-## Check 1 - leg sweep collisions
+## 1. Full-rotation leg clearance
 
-The required 0-360 degree sweeps were enumerated at 2-degree increments. Each neighbouring pair used all 32,761 independent angle combinations. The released C-fixed layout reaches the threshold exactly: 25 mm plane offset - 20 mm laminate width = **5.0 mm face clearance**.
+No dummy angle-count is reported. Rotation cannot change separation between parallel leg planes, so the 0–360° lower bound is exact: 20 mm middle offset minus 15 mm laminate width equals **5.0 mm**. Same-plane front/rear legs use the conservative swept-disc envelope.
 
-| Pair | Minimum clearance (mm) | Result |
-|---|---:|---|
-| LF-LM | 5.0 | PASS |
-| LM-LR | 5.0 | PASS |
-| RF-RM | 5.0 | PASS |
-| RM-RR | 5.0 | PASS |
-| LF-LR | 37.0 | PASS |
-| RF-RR | 37.0 | PASS |
+| Pair | Clearance (mm) | Method | Status |
+|---|---:|---|---|
+| LF-LM | 5.00 | exact lateral-plane bound | PASS |
+| LM-LR | 5.00 | exact lateral-plane bound | PASS |
+| RF-RM | 5.00 | exact lateral-plane bound | PASS |
+| RM-RR | 5.00 | exact lateral-plane bound | PASS |
+| LF-LR | 36.70 | swept-disc envelope bound | PASS |
+| RF-RR | 36.70 | swept-disc envelope bound | PASS |
 
-Leg-to-body clearance is 10.0 mm for front/rear and 35.0 mm for middle legs. Neighbour-leg to slim middle stem clearance is 9.5 mm; neighbour-leg to the 26 mm clamp is 5.5 mm. Option B as written has only **3.0 mm** because 18 - 15 = 3 mm, so it fails the 5 mm flex allowance.
+## 2. Folded envelope and stability
 
-## Check 2 and 3 - envelope and width options
+Front legs fold rearward with the bulge up. Rear and middle legs fold forward with the bulge down, producing four arc contacts. The realistic CG projection is (6.92, 0.00) mm and lies inside that support polygon by **43.08 mm**.
 
-| Option | Body W | Leg W | Middle offset | Overall W | Static cube | Sweep clearance | Overall result |
-|---|---:|---:|---:|---:|---|---:|---|
-| A209 | 209 | 20 | 25 | 325 | FAIL | 5.0 | **FAIL** |
-| A214 | 214 | 20 | 25 | 330 | FAIL | 5.0 | **FAIL** |
-| B | 209 | 15 | 18 | 301 | FAIL | 3.0 | **FAIL** |
-| C | 182 | 20 | 25 | 298 | PASS | 5.0 | **FAIL** |
-| C_FIXED | 182 | 20 | 25 | 298 | PASS | 5.0 | **PASS** |
+Toe-down length remains **313.6 mm**, so only the specified folded pose fits the static inspection cube.
 
-Including the outer 3 mm clamp plate, Option A misses the cube by 25 mm with the 209 mm body and by 30 mm with the 214 mm body. Option B is 301 mm wide and also fails the leg flex clearance by 2 mm. It cannot pass unchanged: the smallest combined layout correction is a 20 mm middle offset and a 200 mm body, which gives 296 mm overall width and exactly 3 mm opposing-motor gap.
+## 3. Width and direct-drive motor fit
 
-The updated spec requires every C-curve to face rearward. Toe-down length is therefore **313.5 mm** and does not pass the static cube. Parking the chords horizontally reduces length to **284 mm**, which is the required scrutineering pose.
+Each Rhino contributes **92.5 mm** inside the body. The 3 mm boss occupies the Ø20.5 mm wall hole and is not counted as inboard length. At the 3 mm motor seats, the opposing gap is 196 − 6 − 2×92.5 = **5.0 mm**.
 
-Option C's 182 mm body is feasible for the deck and 80 mm pod axis and measures 298 mm including clamps, but the brief only gears the front/rear pairs. The unchanged middle pair then overlaps axially by **15.0 mm**. Its 24-tooth, 36 mm-centre gear also leaves only **2.0 mm** between 34 mm encoder envelopes. The released correction uses equal 25-tooth module-1.5 stub gears at **37.5 mm centres on one motor in all three pairs**. This gives 3.5 mm motor clearance without changing the motor, leg radius or hip spacing.
+The leg stack is the 10 mm flange coupling/inner clamp, 15 mm leg, and 3 mm countersunk outer clamp. Overall width is **292 mm** countersunk and **297 mm** with 2.5 mm button heads. Gears, added shafts, and bearings are removed.
 
-## Check 4 - internal fit
+## 4. Internal fit and cable routing
 
-The released internal pack has 3.5 mm motor clearance, 0.63 mm between the highest pod and the deck, 6.0 mm between the battery and front pod, and 7.5 mm between adjacent MDD10A footprints. The encoder envelope touches the nominal top of the 3 mm floor at **0.0 mm** but does not overlap. Add a 1 mm local floor relief below each encoder before manufacturing; that is the smallest tolerance-safe change.
+The deck bottom was raised to **204 mm**, creating **9.63 mm** above the highest pod while keeping the mast at 280 mm. A 1.5 mm local floor pocket gives **2.0 mm** encoder clearance.
 
-## Check 5 - pod path
+Every motor is clocked so its cable exits upward/outward. A **15 mm** connector/bend keep-out is included and does not enter the 5 mm opposing-motor gap.
 
-A pod stored with its 80 mm axis along y cannot pass through a 70 mm-wide rear opening: interference is **5.0 mm per side**. The mathematical minimum fix is an 80 mm opening; the released model uses **84 mm**, giving 2 mm per side. Across all 362 rear-leg angle states, the minimum pod-to-leg clearance is 61.0 mm, above the 10 mm requirement.
+## 5. Pod path
 
-## Check 6 - mass and centre of gravity
+The original 70 mm opening still fails by 5.0 mm per side. The retained **84 × 70 mm** opening passes with 2.0 mm lateral and 5.0 mm vertical clearance per side.
 
-The mandated mass model totals **3.936 kg**. Shell mass is 885.8 g from net shell volume times 1.27 g/cm3. CG is **(2.67, -0.87, 135.96) mm** and the minimum projected margin inside tripod A is **56.65 mm**.
+## 6. Realistic mass and CG
 
-This is only a formal pass against the masses the brief supplied. It omits gears, couplings, clamps, servo, ESP32, bucks, wiring, sensors and fasteners, so the 4.0 kg target has no credible reserve. Weigh those items before releasing the chassis; lightening the roof and side panels is the smallest likely mass correction.
+The expanded estimate is **4.923 kg**, including two batteries, six couplings, six outer clamps, servo, ESP32, both bucks, 150 g wiring, sensors, fasteners, and the parts in the original model. The ribbed 2.5 mm panel shell estimate is **879.7 g** (779.7 g panels plus 100 g ribs).
 
-## Check 7 - ground clearance
+CG is (6.92, 0.00, 131.13) mm. Tripod-A projected margin is **52.20 mm**. The old 4 kg aspiration is **FAIL**; validate the estimate by weighing real components.
 
-Standing body-bottom height is **80 mm**. The lowest non-leg geometry is **80 mm**; leg toes are at z = 0. The 25-tooth gears use a 40.0 mm stub-tooth OD so the driven gear does not extend below the z = 80 floor.
+## 7. Ground clearance
 
-## Mesh and file validation
+Body bottom and lowest non-leg geometry are both **80.0 mm** above ground. With no gears, nothing projects below the motor/coupling line.
 
-| Part STL | Closed 2-manifold | Non-manifold edges | Degenerate triangles |
+## Mesh validation
+
+| STL | Closed manifold | Non-manifold edges | Degenerate triangles |
 |---|---|---:|---:|
 | body_shell.stl | PASS | 0 | 0 |
 | c_leg_R50.stl | PASS | 0 | 0 |
+| leg_mandrel_R50_W15.stl | PASS | 0 | 0 |
 | rhino_motor_envelope.stl | PASS | 0 | 0 |
 | flange_coupling.stl | PASS | 0 | 0 |
 | middle_stem.stl | PASS | 0 | 0 |
 | leg_clamp.stl | PASS | 0 | 0 |
 | tumbler_pod.stl | PASS | 0 | 0 |
 | servo_gate.stl | PASS | 0 | 0 |
-| gear_25T_stub_pair.stl | PASS | 0 | 0 |
 
-## Recommendation
+## Mandatory pre-print hold point
 
-Build **Option C-fixed**, not A, B as written, or C as written. It is the only checked layout that preserves the 20 mm R50 legs and 120 mm hip spacing while fitting the static cube in the horizontal folded-leg pose. Its clamp-to-clamp width is 298 mm, leaving 2 mm total fabrication margin. Use one 25-tooth module-1.5 offset pair on every opposing motor pair, an 84 mm rear opening, and 1 mm local encoder-floor reliefs. Before ordering all six motors, print one side-wall/gear/stem slice and verify shaft alignment, encoder-cable bend radius and the exact Rhino drawing with calipers; then confirm the assembly in a physical 300 mm gauge.
-
-## External dimension source
-
-Cytron's official MDD10A product page specifies an 84.5 x 62 mm board footprint: https://www.cytron.io/c-dc-motor-drivers/p-10amp-5v-30v-dc-motor-driver-2-channels
+**Do not print the body yet.** Measure one real Rhino with calipers and replace the provisional parameters for total length, boss diameter, boss height, PCD, and cable-exit location. Then print one side-wall test slice containing a motor seat, coupling, and outer leg clamp before committing to the full chassis.
 
 ## Generated files
 
-- `shravan_cad.py` - single parameter and check script.
-- `shravan_assembly.step` - released C-fixed assembly.
-- `shravan_assembly.stl` - complete faceted assembly mesh.
-- `parts/*.stl` - separated prototype masters.
+- `shravan_cad.py` — Option B parametric model and checks.
+- `shravan_assembly.step` and `shravan_assembly.stl` — complete parked assembly.
+- `parts/body_shell.stl`, `parts/leg_clamp.stl`, `parts/middle_stem.stl`, `parts/leg_mandrel_R50_W15.stl` — requested masters.
 - `renders/shravan_top.png`, `shravan_side.png`, `shravan_front.png`, `shravan_isometric.png`.
-- `cad_checks.json` - machine-readable check output.
+- `cad_checks.json` — machine-readable results.

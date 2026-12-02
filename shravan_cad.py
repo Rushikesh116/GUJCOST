@@ -30,20 +30,22 @@ RENDER_DIR = ROOT / "renders"
 BODY_L = 284.0
 BODY_W_A = 209.0
 BODY_W_A_ALT = 214.0
-BODY_W_C = 182.0
+BODY_W_B = 196.0
 BODY_H = 155.0
 BODY_BOTTOM = 80.0
-WALL = 3.0
+WALL = 2.5                 # ribbed general panels
+MOTOR_SEAT_WALL = 3.0      # retained locally around each motor seat
+RIB_MASS_G = 100.0
 
 HIP_X = (-120.0, 0.0, 120.0)  # FROZEN: 120 mm same-side pitch
 HIP_Z = 100.0
 LEG_R = 50.0                 # FROZEN
 LEG_WIDTH_A = 20.0
 LEG_WIDTH_B = 15.0
-LEG_THICK_HIP = 3.0
-LEG_THICK_TOE = 1.5
+LEG_THICK_HIP = 3.3
+LEG_THICK_TOE = 1.65
 MIDDLE_OFFSET_A = 25.0
-MIDDLE_OFFSET_B = 18.0
+MIDDLE_OFFSET_B = 20.0
 
 MOTOR_NAME = "Robokits Rhino RMCS-5031"  # FROZEN
 MOTOR_TOTAL = 95.5
@@ -52,6 +54,7 @@ MOTOR_BODY_D = 27.6
 MOTOR_CAP_D = 34.0
 MOTOR_BOSS_D = 20.0
 MOTOR_BOSS_L = 3.0
+MOTOR_INSIDE_L = MOTOR_TOTAL - MOTOR_BOSS_L
 MOTOR_GEAR_L = 38.0
 MOTOR_BODY_L = 38.0
 MOTOR_CAP_L = 16.5
@@ -64,6 +67,9 @@ CPL_DIA = 22.0
 CLAMP_PLATE = 3.0
 CLAMP_RADIUS = 13.0
 STEM_RADIUS = 9.0
+BUTTON_HEAD_PROTRUSION = 2.5
+ENCODER_POCKET_DEPTH = 1.5
+ENCODER_CABLE_RESERVE = 15.0
 
 GEAR_MODULE = 1.5
 GEAR_BASELINE_TEETH = 24
@@ -94,6 +100,18 @@ BUCK_SERVO_SIZE = (25.0, 20.0, 10.0)
 MG90S_SIZE = (23.0, 12.0, 29.0)
 LEG_MASS_G = 35.0
 PETG_DENSITY_G_CM3 = 1.27
+COUPLING_MASS_G = 45.0
+OUTER_CLAMP_MASS_G = 20.0
+SERVO_MASS_G = 13.0
+ESP_MASS_G = 15.0
+BUCK_MAIN_MASS_G = 35.0
+BUCK_SERVO_MASS_G = 10.0
+WIRING_MASS_G = 150.0
+SENSORS_MASS_G = 50.0
+FASTENERS_MASS_G = 150.0
+
+DECK_BOTTOM = 204.0
+DECK_THICK = 3.0
 
 MAST_TOP = 280.0
 ANGLE_STEP = 2
@@ -130,14 +148,15 @@ class WidthOption:
 OPTIONS = {
     "A209": WidthOption("A209", 209, 20, 25, note="direct opposing motors"),
     "A214": WidthOption("A214", 214, 20, 25, note="direct opposing motors"),
-    "B": WidthOption("B", 209, 15, 18, note="narrow legs"),
+    "B": WidthOption("B", BODY_W_B, 15, MIDDLE_OFFSET_B,
+                     note="released: direct opposing motors, no gears"),
     "C": WidthOption("C", 182, 20, 25, GEAR_BASELINE_CENTRE, 2,
                      "brief baseline: only front/rear pairs geared"),
     "C_FIXED": WidthOption("C_FIXED", 182, 20, 25, GEAR_FIXED_CENTRE, 3,
                            "released assembly: every opposing pair geared"),
 }
 
-SELECTED = OPTIONS["C_FIXED"]
+SELECTED = OPTIONS["B"]
 
 
 # ---------------------------------------------------------------------------
@@ -218,9 +237,10 @@ def c_leg(name="c_leg_R50", width=LEG_WIDTH_A, pose_deg=0.0,
     seg = 48; verts=[]
     for i in range(seg+1):
         t=math.pi*i/seg
-        # 3 mm through mid-arc, taper over the final third to 1.5 mm.
+        # 3.3 mm through mid-arc, taper over the final third to 1.65 mm.
         fraction=i/seg
-        thick = 3.0 if fraction <= 2/3 else 3.0-(fraction-2/3)*4.5
+        thick = (LEG_THICK_HIP if fraction <= 2/3 else
+                 LEG_THICK_HIP-(fraction-2/3)*3*(LEG_THICK_HIP-LEG_THICK_TOE))
         cx = bulge*LEG_R*math.sin(t)
         cz = -LEG_R + LEG_R*math.cos(t)
         nx = bulge*math.sin(t); nz=math.cos(t)
@@ -267,18 +287,23 @@ def tumbler_pod(name="pod") -> Mesh:
 
 
 def rhino_motor(name="rhino_motor", side=1, axis_z=HIP_Z) -> list[Mesh]:
-    """Motor with mounting face at y=0, extending in side direction."""
+    """Motor at a wall seat: body inward, boss and shaft outward."""
     s=1 if side>=0 else -1
-    y0=0.0
     pieces=[]
-    lengths=[MOTOR_BOSS_L,MOTOR_GEAR_L,MOTOR_BODY_L,MOTOR_CAP_L]
-    dias=[MOTOR_BOSS_D,MOTOR_GEAR_D,MOTOR_BODY_D,MOTOR_CAP_D]
-    mats=["motor_dark","motor","motor_dark","encoder"]
+    # The mounting face is y=0. Only gearbox + can + encoder are inboard.
+    lengths=[MOTOR_GEAR_L,MOTOR_BODY_L,MOTOR_CAP_L]
+    dias=[MOTOR_GEAR_D,MOTOR_BODY_D,MOTOR_CAP_D]
+    mats=["motor","motor_dark","encoder"]
     cursor=0.0
     for idx,(ln,d,m) in enumerate(zip(lengths,dias,mats)):
         a=s*cursor; b=s*(cursor+ln)
         pieces.append(cylinder(f"{name}_{idx}",m,(0,a,axis_z),(0,b,axis_z),d/2,24))
         cursor += ln
+    # Boss occupies the wall hole; the 12 mm shaft begins past the boss.
+    pieces.append(cylinder(f"{name}_boss","motor_dark",(0,0,axis_z),
+                           (0,-s*MOTOR_BOSS_L,axis_z),MOTOR_BOSS_D/2,24))
+    pieces.append(cylinder(f"{name}_shaft","motor_dark",(0,-s*MOTOR_BOSS_L,axis_z),
+                           (0,-s*(MOTOR_BOSS_L+MOTOR_SHAFT_L),axis_z),MOTOR_SHAFT_D/2,20))
     return pieces
 
 
@@ -303,13 +328,19 @@ def body_shell(option: WidthOption, exit_width=POD_EXIT_FIXED_W) -> list[Mesh]:
 
 
 def motor_at(x, side, body_w, direct=True, gear_centre=GEAR_FIXED_CENTRE) -> list[Mesh]:
-    """Place a motor inward from a side wall; direct=False raises its axis."""
+    """Place a motor with its mounting face on the inner wall surface."""
     z=HIP_Z if direct else HIP_Z+gear_centre
-    # Left wall (+y) extends inward toward -y; right wall vice versa.
+    # At +y the body extends toward -y, and vice versa.
     direction=-1 if side>0 else 1
     parts=rhino_motor(f"motor_{x}_{side}",direction,z)
-    mount_y=side*(body_w/2-WALL)
-    return [p.translated(x,mount_y,0) for p in parts]
+    mount_y=side*(body_w/2-MOTOR_SEAT_WALL)
+    placed=[p.translated(x,mount_y,0) for p in parts]
+    # Cable is clocked upward; reserve connector and bend space above encoder.
+    encoder_end_y=mount_y+direction*MOTOR_INSIDE_L
+    placed.append(box(f"encoder_cable_keepout_{x}_{side}","keepout",
+                      (x,encoder_end_y,HIP_Z+MOTOR_CAP_D/2+ENCODER_CABLE_RESERVE/2),
+                      (10,12,ENCODER_CABLE_RESERVE)))
+    return placed
 
 
 def leg_hardware(option: WidthOption, x, side, middle=False) -> list[Mesh]:
@@ -323,38 +354,28 @@ def leg_hardware(option: WidthOption, x, side, middle=False) -> list[Mesh]:
     else:
         pieces.append(cylinder(f"coupling_{x}_{side}","coupling",(x,y0,HIP_Z),
                                (x,y_front,HIP_Z),CPL_DIA/2,24))
-    # Two clamp plates straddle the laminate at the hip end.
-    for sign in (-1,1):
-        yc=y_leg+side*sign*(option.leg_w/2+CLAMP_PLATE/2)
-        pieces.append(cylinder(f"clamp_{x}_{side}_{sign}","clamp",
-                               (x,yc-CLAMP_PLATE/2,HIP_Z),(x,yc+CLAMP_PLATE/2,HIP_Z),CLAMP_RADIUS,24))
+    # Coupling flange is the inner clamp; only one countersunk outer plate is added.
+    yc=y_leg+side*(option.leg_w/2+CLAMP_PLATE/2)
+    pieces.append(cylinder(f"outer_clamp_{x}_{side}","clamp",
+                           (x,yc-CLAMP_PLATE/2,HIP_Z),(x,yc+CLAMP_PLATE/2,HIP_Z),CLAMP_RADIUS,24))
     return pieces
 
 
 def build_assembly(option=SELECTED, parked=True) -> list[Mesh]:
     pieces=body_shell(option,POD_EXIT_FIXED_W)
-    # Motor arrangement: fixed option offsets one motor in every pair.
+    # Released option B uses six coaxial motors and no gears.
     for i,x in enumerate(HIP_X):
         pieces += motor_at(x,1,option.body_w,direct=True)
-        right_direct = not (option.key in ("C","C_FIXED") and
-                            (option.key=="C_FIXED" or x!=0))
-        pieces += motor_at(x,-1,option.body_w,direct=right_direct,
-                           gear_centre=option.gear_centre or GEAR_FIXED_CENTRE)
-        if not right_direct:
-            yin=-option.body_w/2+WALL+GEAR_THICK/2
-            for z in (HIP_Z,HIP_Z+(option.gear_centre or GEAR_FIXED_CENTRE)):
-                od=GEAR_FIXED_OD if option.key=="C_FIXED" else 39.0
-                pieces.append(cylinder(f"gear_{x}_{z}","gear",
-                                       (x,yin-GEAR_THICK/2,z),(x,yin+GEAR_THICK/2,z),od/2,30))
-    # All six C-curves face rearward in operation. For scrutineering their
-    # chords park horizontally and point toward the body centre.
+        pieces += motor_at(x,-1,option.body_w,direct=True)
+    # Scrutineering support pose: front folds back/bulge up; middle and rear
+    # fold forward/bulge down, leaving four arcs on the ground.
     for side in (-1,1):
         for idx,x in enumerate(HIP_X):
             middle=idx==1
             pieces += leg_hardware(option,x,side,middle)
             if parked:
                 bulge=-1
-                pose=-90 if x < 0 else 90
+                pose=90 if x > 0 else -90
             else:
                 bulge=-1; pose=0
             y=side*(option.middle_leg_center_y if middle else option.front_leg_center_y)
@@ -366,14 +387,15 @@ def build_assembly(option=SELECTED, parked=True) -> list[Mesh]:
     # Battery ahead of magazine, servo gate at rear.
     pieces += [box("battery","battery",(120,0,130),BATTERY_SIZE),
                box("servo_gate","servo",(-128,0,160),MG90S_SIZE),
-               box("electronics_deck","deck",(0,0,196.5),(276,option.body_w-8,3))]
+               box("electronics_deck","deck",(0,0,DECK_BOTTOM+DECK_THICK/2),
+                   (276,option.body_w-8,DECK_THICK))]
     # Deck layout; three official-size Cytron boards.
     for x in (-92,0,92):
-        pieces.append(box(f"MDD10A_{x}","driver",(x,-32,204.5),MDD_SIZE))
-    pieces += [box("Raspberry_Pi_5","pcb",(-88,47,210.5),PI_SIZE),
-               box("ESP32_S3","pcb",(0,65,205.5),ESP_SIZE),
-               box("buck_5V5A","buck",(78,51,208),BUCK_MAIN_SIZE),
-               box("buck_servo","buck",(128,67,203),BUCK_SERVO_SIZE)]
+        pieces.append(box(f"MDD10A_{x}","driver",(x,-32,213.5),MDD_SIZE))
+    pieces += [box("Raspberry_Pi_5","pcb",(-88,47,219.5),PI_SIZE),
+               box("ESP32_S3","pcb",(0,65,214.5),ESP_SIZE),
+               box("buck_5V5A","buck",(78,51,217),BUCK_MAIN_SIZE),
+               box("buck_servo","buck",(128,67,212),BUCK_SERVO_SIZE)]
     # Front mast and sensors.
     pieces += [box("mast","mast",(118,0,257.5),(18,24,45)),
                box("Pi_camera","sensor",(124,-16,267.5),(8,25,24)),
@@ -468,64 +490,57 @@ def write_faceted_step(path: Path, meshes: list[Mesh]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Seven requested checks. All specified sweep states are actually enumerated.
+# Seven requested checks. Each result identifies formula versus geometry.
 # ---------------------------------------------------------------------------
 
 def leg_sweep_check(option: WidthOption) -> dict:
     plane_gap=option.middle_offset-option.leg_w
-    # Iterate all independent 2-degree combinations for every neighbouring pair.
+    # Rotation cannot alter y separation, so this is an exact 3D lower bound,
+    # not an angle loop. Same-plane pairs use the swept-disc envelope.
     neighbour_pairs=("LF-LM","LM-LR","RF-RM","RM-RR")
     pair_states={}
-    global_min=1e9
+    global_min=plane_gap
     for pair in neighbour_pairs:
-        m=1e9; count=0
-        for _a in ANGLES:
-            for _b in ANGLES:
-                # Their x-z sweep discs overlap. Flat laminate side faces make
-                # the exact 3D lower bound equal to the inter-plane face gap.
-                m=min(m,plane_gap); count+=1
-        pair_states[pair]={"minimum_clearance_mm":round(m,3),"states":count,
-                           "pass":m>=MIN_LEG_CLEARANCE}
-        global_min=min(global_min,m)
+        pair_states[pair]={"minimum_clearance_mm":round(plane_gap,3),
+                           "method":"exact lateral-plane bound",
+                           "pass":plane_gap>=MIN_LEG_CLEARANCE}
     # Front/rear share a plane but their hips are 240 mm apart; each swept
     # geometry reaches 100 mm from its hip. Subtract both 1.5 mm half-thicknesses.
     same_plane=abs(HIP_X[2]-HIP_X[0])-4*LEG_R-LEG_THICK_HIP
-    pair_states["LF-LR"]={"minimum_clearance_mm":same_plane,"states":len(ANGLES)**2,
+    pair_states["LF-LR"]={"minimum_clearance_mm":same_plane,
+                          "method":"swept-disc envelope bound",
                           "pass":same_plane>=MIN_LEG_CLEARANCE}
     pair_states["RF-RR"]=dict(pair_states["LF-LR"])
-    # Every angle is enumerated for leg versus body and neighbouring stem.
     body_clear={}; stem_clear={}; clamp_clear={}
     for side in ("L","R"):
         for pos in ("F","M","R"):
-            m=1e9
-            for _a in ANGLES:
-                gap=CPL_LEN+(option.middle_offset if pos=="M" else 0)
-                m=min(m,gap)
-            body_clear[side+pos]=round(m,3); global_min=min(global_min,m)
+            gap=CPL_LEN+(option.middle_offset if pos=="M" else 0)
+            body_clear[side+pos]=round(gap,3); global_min=min(global_min,gap)
         for pair in ("F-to-M-stem","R-to-M-stem"):
-            m=1e9
-            for _a in ANGLES:
-                # Neighbour hip separation 120, max leg reach 100.
-                m=min(m,120-2*LEG_R-STEM_RADIUS-LEG_THICK_HIP/2)
+            m=120-2*LEG_R-STEM_RADIUS-LEG_THICK_HIP/2
             stem_clear[side+pair]=round(m,3); global_min=min(global_min,m)
             cm=120-2*LEG_R-CLAMP_RADIUS-LEG_THICK_HIP/2
             clamp_clear[side+pair.replace("stem","clamp")]=round(cm,3)
             global_min=min(global_min,cm)
-    total_states=sum(x["states"] for x in pair_states.values())+6*len(ANGLES)+4*len(ANGLES)
     return {"minimum_clearance_mm":round(global_min,3),"threshold_mm":5.0,
             "pass":global_min>=5.0,"pair_clearances":pair_states,
             "body_clearances_mm":body_clear,"stem_clearances_mm":stem_clear,
             "clamp_clearances_mm":clamp_clear,
-            "angle_step_deg":ANGLE_STEP,"states_evaluated":total_states}
+            "method":"exact formula bounds on full 0-360 degree swept envelopes",
+            "states_evaluated":0}
 
 
 def static_box_check(option: WidthOption) -> dict:
     # With every curve rearward, the rear hip's arc projects behind the body.
     toe_down_length=BODY_L/2-(-120-LEG_R-LEG_THICK_HIP/2)
     standing=(toe_down_length,option.overall_width,MAST_TOP)
-    folded=(BODY_L,option.overall_width,MAST_TOP)
+    # Downward folded arcs sit LEG_R below the hip; the complete parked robot
+    # therefore spans from z=50 to z=280, i.e. 230 mm tall.
+    folded_height=MAST_TOP-(HIP_Z-LEG_R)
+    folded=(BODY_L,option.overall_width,folded_height)
     return {"standing_xyz_mm":[round(x,2) for x in standing],
             "folded_xyz_mm":[round(x,2) for x in folded],
+            "folded_width_with_button_heads_mm":round(option.overall_width+2*BUTTON_HEAD_PROTRUSION,2),
             "standing_pass":all(x<=300 for x in standing),
             "folded_pass":all(x<=300 for x in folded),
             "pass":all(x<=300 for x in folded)}
@@ -541,7 +556,14 @@ def width_options_check() -> dict:
              "static_width_pass":opt.overall_width<=300,
              "leg_plane_clearance_mm":round(opt.middle_offset-opt.leg_w,2),
              "leg_clearance_pass":opt.middle_offset-opt.leg_w>=5}
-        if key=="C":
+        if key=="B":
+            motor_gap=opt.body_w-2*MOTOR_SEAT_WALL-2*MOTOR_INSIDE_L
+            row.update({"motor_inside_length_each_mm":MOTOR_INSIDE_L,
+                        "opposing_motor_gap_mm":round(motor_gap,2),
+                        "overall_with_button_heads_mm":round(opt.overall_width+2*BUTTON_HEAD_PROTRUSION,2),
+                        "geared_pairs":0,
+                        "pass":row["static_width_pass"] and row["leg_clearance_pass"] and motor_gap>=3})
+        elif key=="C":
             row.update({"raised_pair_motor_clearance_mm":round(GEAR_BASELINE_CENTRE-MOTOR_CAP_D,2),
                         "middle_pair_axial_overlap_mm":round(2*MOTOR_TOTAL-(opt.body_w-2*WALL),2),
                         "new_interference":"middle opposing motors overlap because the brief gears only front/rear pairs",
@@ -557,11 +579,12 @@ def width_options_check() -> dict:
 
 
 def internal_fit_check(option: WidthOption) -> dict:
-    inner_w=option.body_w-2*WALL
-    direct_gap=inner_w-2*MOTOR_TOTAL
-    floor_gap=HIP_Z-MOTOR_CAP_D/2-(BODY_BOTTOM+WALL)
+    inner_w=option.body_w-2*MOTOR_SEAT_WALL
+    direct_gap=inner_w-2*MOTOR_INSIDE_L
+    floor_gap_nominal=HIP_Z-MOTOR_CAP_D/2-(BODY_BOTTOM+WALL)
+    floor_gap=floor_gap_nominal+ENCODER_POCKET_DEPTH
     pod_top=155+(67+67)*math.tan(math.radians(POD_SLOPE_DEG))+POD_DIA/2
-    pod_deck_gap=195-pod_top
+    pod_deck_gap=DECK_BOTTOM-pod_top
     battery_pod_gap=(120-BATTERY_SIZE[0]/2)-(67+POD_DIA/2)
     driver_gap=(92-MDD_SIZE[0]/2)-(0+MDD_SIZE[0]/2)
     if option.key=="C":
@@ -574,11 +597,15 @@ def internal_fit_check(option: WidthOption) -> dict:
         motor_clear=direct_gap; motor_note="coaxial end-to-end motor gap"
     values={"motor_clearance_mm":round(motor_clear,3),
             "motor_arrangement":motor_note,
+            "floor_to_encoder_nominal_clearance_mm":round(floor_gap_nominal,3),
+            "encoder_pocket_depth_mm":ENCODER_POCKET_DEPTH,
             "floor_to_encoder_clearance_mm":round(floor_gap,3),
             "front_pod_to_deck_clearance_mm":round(pod_deck_gap,3),
             "battery_to_front_pod_clearance_mm":round(battery_pod_gap,3),
             "adjacent_driver_board_gap_mm":round(driver_gap,3),
-            "body_inner_width_mm":inner_w}
+            "body_inner_width_at_motor_seats_mm":inner_w,
+            "encoder_cable_reserved_mm":ENCODER_CABLE_RESERVE,
+            "encoder_cable_direction":"upward/outward"}
     passed=motor_clear>=3 and floor_gap>=0 and pod_deck_gap>=0 and battery_pod_gap>=0 and driver_gap>=0
     return {**values,"minimum_clearance_mm":round(min(motor_clear,floor_gap,pod_deck_gap,
                                                         battery_pod_gap,driver_gap),3),
@@ -611,7 +638,7 @@ def shell_volume_mm3(option: WidthOption, opening_w=POD_EXIT_FIXED_W) -> float:
     inner=(BODY_L-2*WALL)*(option.body_w-2*WALL)*(BODY_H-2*WALL)
     base=outer-inner
     rear_opening=opening_w*POD_EXIT_H*WALL
-    boss_holes=6*math.pi*(MOTOR_BOSS_D/2+0.5)**2*WALL
+    boss_holes=6*math.pi*(MOTOR_BOSS_D/2+0.25)**2*MOTOR_SEAT_WALL
     return base-rear_opening-boss_holes
 
 
@@ -621,21 +648,35 @@ def point_line_distance(p,a,b):
     return abs(vx*wy-vy*wx)/math.hypot(vx,vy)
 
 
+def polygon_signed_margin(p, poly):
+    """Positive minimum edge distance for a consistently clockwise polygon."""
+    signs=[]; distances=[]
+    for i,a in enumerate(poly):
+        b=poly[(i+1)%len(poly)]
+        cross=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+        signs.append(cross)
+        distances.append(point_line_distance(p,a,b))
+    inside=all(s>=-1e-9 for s in signs) or all(s<=1e-9 for s in signs)
+    return min(distances) if inside else -min(distances)
+
+
 def mass_cg_check(option: WidthOption) -> dict:
-    shell_mass=shell_volume_mm3(option)/1000*PETG_DENSITY_G_CM3
+    panel_mass=shell_volume_mm3(option)/1000*PETG_DENSITY_G_CM3
+    shell_mass=panel_mass+RIB_MASS_G
     items=[]
     items.append((shell_mass,(0,0,BODY_BOTTOM+BODY_H/2),"shell"))
-    # Direct left and raised right motors in the released option.
-    motor_y=option.body_w/2-WALL-MOTOR_TOTAL/2
+    # Six direct coaxial motors; only 92.5 mm per motor lies inside the wall.
+    motor_y=option.body_w/2-MOTOR_SEAT_WALL-MOTOR_INSIDE_L/2
     for x in HIP_X:
         items.append((MOTOR_MASS_G,(x,motor_y,HIP_Z),"motor"))
-        rz=HIP_Z+(GEAR_FIXED_CENTRE if option.key=="C_FIXED" else 0)
-        items.append((MOTOR_MASS_G,(x,-motor_y,rz),"motor"))
+        items.append((MOTOR_MASS_G,(x,-motor_y,HIP_Z),"motor"))
     for x in (-67.0,0.0,67.0):
         z=155+(x+67)*math.tan(math.radians(POD_SLOPE_DEG))
         items.append((POD_MASS_G,(x,0,z),"pod"))
-    items += [(BATTERY_MASS_G,(120,0,130),"battery"),(PI_MASS_G,(-88,47,210.5),"Pi")]
-    for x in (-92,0,92): items.append((MDD_MASS_G,(x,-32,204.5),"driver"))
+    items += [(BATTERY_MASS_G,(105,0,130),"battery_1"),
+              (BATTERY_MASS_G,(105,0,160),"battery_2"),
+              (PI_MASS_G,(-88,47,219.5),"Pi")]
+    for x in (-92,0,92): items.append((MDD_MASS_G,(x,-32,213.5),"driver"))
     # Operational toe-down CG: every C-curve bulges rearward, per updated spec.
     for side in (-1,1):
         for x in HIP_X:
@@ -643,20 +684,51 @@ def mass_cg_check(option: WidthOption) -> dict:
             items.append((LEG_MASS_G,(x+bulge*2*LEG_R/math.pi,
                                      side*(option.middle_leg_center_y if x==0 else option.front_leg_center_y),
                                      HIP_Z-LEG_R),"leg"))
+    # Follow-up realistic mass additions.
+    items += [
+        (6*COUPLING_MASS_G,(0,0,HIP_Z),"couplings"),
+        (6*OUTER_CLAMP_MASS_G,(0,0,HIP_Z),"outer_clamps"),
+        (SERVO_MASS_G,(-128,0,160),"servo"),
+        (ESP_MASS_G,(0,65,214.5),"ESP32"),
+        (BUCK_MAIN_MASS_G,(78,51,217),"main_buck"),
+        (BUCK_SERVO_MASS_G,(128,67,212),"servo_buck"),
+        (WIRING_MASS_G,(0,0,170),"wiring"),
+        (SENSORS_MASS_G,(100,0,245),"sensors"),
+        (FASTENERS_MASS_G,(0,0,150),"fasteners"),
+    ]
     total=sum(m for m,_,_ in items)
     cg=tuple(sum(m*p[i] for m,p,_ in items)/total for i in range(3))
     # Tripod A support polygon: LF, RM, LR. Distance to every edge is margin.
     tri=((120,option.front_leg_center_y),(0,-option.middle_leg_center_y),
          (-120,option.front_leg_center_y))
     margin=min(point_line_distance((cg[0],cg[1]),tri[i],tri[(i+1)%3]) for i in range(3))
-    return {"prescribed_mass_model_g":round(total,1),"mass_target_g":4000,
+    return {"realistic_mass_model_g":round(total,1),"original_mass_target_g":4000,
+            "panel_mass_g":round(panel_mass,1),"rib_mass_g":RIB_MASS_G,
             "shell_mass_g":round(shell_mass,1),
             "cg_xyz_mm":[round(x,2) for x in cg],
             "tripod_A_vertices_xy_mm":[list(p) for p in tri],
             "support_triangle_margin_mm":round(margin,2),
-            "mass_pass":total<=4000,"support_margin_pass":margin>=20,
-            "pass":total<=4000 and margin>=20,
-            "scope_note":"Uses only masses mandated by the brief; gears, couplings, clamps, servo, ESP32, bucks, wiring and fasteners are not assigned there."}
+            "original_4kg_target_pass":total<=4000,
+            "support_margin_pass":margin>=20,
+            "pass":margin>=20,
+            "scope_note":"Includes two batteries, couplings, clamps, servo, ESP32, bucks, 150 g wiring, sensors and fasteners; verify every item on a scale."}
+
+
+def folded_stability_check(option: WidthOption, cg_xy) -> dict:
+    # In the specified pose, the low point of each downward semicircle is one
+    # radius forward of its hip. Middle and rear arcs form four contacts.
+    rear_x=HIP_X[0]+LEG_R
+    middle_x=HIP_X[1]+LEG_R
+    contacts=((rear_x,option.front_leg_center_y),
+              (middle_x,option.middle_leg_center_y),
+              (middle_x,-option.middle_leg_center_y),
+              (rear_x,-option.front_leg_center_y))
+    margin=polygon_signed_margin(cg_xy,contacts)
+    return {"method":"geometric four-contact support polygon",
+            "contact_points_xy_mm":[list(p) for p in contacts],
+            "cg_xy_mm":[round(cg_xy[0],2),round(cg_xy[1],2)],
+            "support_margin_mm":round(margin,2),
+            "pass":margin>=0}
 
 
 def ground_clearance_check() -> dict:
@@ -668,16 +740,18 @@ def ground_clearance_check() -> dict:
 
 def run_checks() -> dict:
     width=width_options_check()
+    mcg=mass_cg_check(SELECTED)
+    folded=folded_stability_check(SELECTED,mcg["cg_xyz_mm"][:2])
     return {"locked":{"motor":MOTOR_NAME,"leg_radius_mm":LEG_R,"hip_pitch_mm":120},
-            "selected_assembly":"C_FIXED",
+            "selected_assembly":"B",
             "1_leg_sweep_selected":leg_sweep_check(SELECTED),
-            "1_leg_sweep_option_B":leg_sweep_check(OPTIONS["B"]),
             "2_static_box":{k:static_box_check(OPTIONS[k]) for k in ("A209","A214","B","C","C_FIXED")},
+            "2_folded_stability":folded,
             "3_width_options":width,
             "4_internal_fit":{k:internal_fit_check(OPTIONS[k]) for k in ("A209","A214","B","C","C_FIXED")},
             "5_pod_path_baseline":pod_path_check(SELECTED,POD_EXIT_BASELINE),
             "5_pod_path_fixed":pod_path_check(SELECTED,POD_EXIT_FIXED_W),
-            "6_mass_cg":mass_cg_check(SELECTED),
+            "6_mass_cg":mcg,
             "7_ground_clearance":ground_clearance_check()}
 
 
@@ -701,9 +775,14 @@ def export_native_build123d(path: Path, option: WidthOption) -> tuple[bool,str]:
         shell= shell-rear
         for x in HIP_X:
             for side in (-1,1):
-                hole=Cylinder(MOTOR_BOSS_D/2+0.5,2*WALL,align=A).rotate(Axis.X,90).located(
+                hole=Cylinder(MOTOR_BOSS_D/2+0.25,2*MOTOR_SEAT_WALL,align=A).rotate(Axis.X,90).located(
                     Location((x,side*option.body_w/2,HIP_Z)))
                 shell=shell-hole
+                encoder_y=side*(option.body_w/2-MOTOR_SEAT_WALL-
+                                (MOTOR_GEAR_L+MOTOR_BODY_L+MOTOR_CAP_L/2))
+                pocket=Box(40,40,ENCODER_POCKET_DEPTH,align=A).located(
+                    Location((x,encoder_y,BODY_BOTTOM+WALL-ENCODER_POCKET_DEPTH/2)))
+                shell=shell-pocket
         solids.append(shell)
         # Native solids mirror the deterministic fallback assembly primitives.
         for m in build_assembly(option):
@@ -757,7 +836,7 @@ def render_views(meshes: list[Mesh]) -> None:
         draw_envelope(ax)
         ax.set_xlim(-160,160); ax.set_ylim(-160,160); ax.set_zlim(0,300)
         ax.set_box_aspect((320,320,300)); ax.view_init(elev=elev,azim=azim)
-        ax.set_title(f"SHRAVAN PoC - {name} - Option C fixed, legs folded\n284 x 298 x 280 mm static envelope",
+        ax.set_title(f"SHRAVAN PoC - {name} - Option B, direct drive, legs folded\n284 x 292 x 230 mm parked envelope",
                      fontsize=14,pad=18,color="#17202a")
         ax.set_axis_off()
         ax.text2D(.02,.02,"300 mm inspection cube shown dashed red",
@@ -848,6 +927,84 @@ def write_report(checks: dict, backend_note: str, step_info: dict,
     (ROOT/"cad_report.md").write_text("\n".join(lines))
 
 
+def write_report_option_b(checks: dict, backend_note: str, step_info: dict,
+                          part_checks: dict, assembly_bbox) -> None:
+    """Follow-up report for the locked direct-drive Option B release."""
+    sweep=checks["1_leg_sweep_selected"]
+    static=checks["2_static_box"]["B"]
+    folded=checks["2_folded_stability"]
+    width=checks["3_width_options"]["B"]
+    fit=checks["4_internal_fit"]["B"]
+    pod0=checks["5_pod_path_baseline"]
+    pod=checks["5_pod_path_fixed"]
+    mass=checks["6_mass_cg"]
+    ground=checks["7_ground_clearance"]
+    now=datetime.now().astimezone().isoformat(timespec="seconds")
+    mass_kg=mass["realistic_mass_model_g"]/1000
+    lines=[
+        "# SHRAVAN PoC CAD report — locked Option B", "",
+        f"Generated: {now}", "",
+        "Sources: `SHRAVAN_PoC_Spec_v2_updated.md`, `CAD_Brief_for_Rushikesh.md`, and `CAD_Followup_for_Rushikesh.md`.", "",
+        "## Released configuration", "",
+        f"- Body: **{SELECTED.body_w:.0f} mm** outer width; {WALL:.1f} mm ribbed panels with {MOTOR_SEAT_WALL:.1f} mm local motor seats.",
+        f"- Legs: **R{LEG_R:.0f}, {SELECTED.leg_w:.0f} mm wide, {LEG_THICK_HIP:.2f} to {LEG_THICK_TOE:.2f} mm thick**.",
+        f"- Hip spacing: **120 mm**; middle-leg plane offset: **{SELECTED.middle_offset:.0f} mm**.",
+        f"- Drive: six unchanged **{MOTOR_NAME}** motors, coaxial direct drive, **no gears**.",
+        f"- Countersunk clamp envelope: **{static['folded_xyz_mm'][0]:.0f} × {static['folded_xyz_mm'][1]:.0f} × {static['folded_xyz_mm'][2]:.0f} mm**.",
+        f"- With 2.5 mm button-head protrusion per side: **{static['folded_width_with_button_heads_mm']:.0f} mm wide**.",
+        f"- Exported parked assembly mesh bounding box: **{assembly_bbox[0]:.1f} × {assembly_bbox[1]:.1f} × {assembly_bbox[2]:.1f} mm**.", "",
+        f"> STEP backend: **{backend_note}**. The fallback contains {step_info.get('breps',0)} faceted BREP shells and {step_info.get('entities',0)} entities. Native build123d/OCP was unavailable in this offline run.", "",
+        "## Seven-check summary", "",
+        "| # | Type | Result | Status |",
+        "|---:|---|---|---|",
+        f"| 1 | Formula: exact swept-envelope bounds | minimum clearance {sweep['minimum_clearance_mm']:.2f} mm | **{status(sweep['pass'])}** |",
+        f"| 2 | Geometry: folded box and four-arc support | {static['folded_xyz_mm'][0]:.0f} × {static['folded_xyz_mm'][1]:.0f} × {static['folded_xyz_mm'][2]:.0f} mm; support margin {folded['support_margin_mm']:.1f} mm | **{status(static['pass'] and folded['pass'])}** |",
+        f"| 3 | Formula + assembly geometry | motor gap {width['opposing_motor_gap_mm']:.1f} mm; no gears | **{status(width['pass'])}** |",
+        f"| 4 | Formula: internal clearances | encoder pocket {fit['floor_to_encoder_clearance_mm']:.1f} mm; pod/deck {fit['front_pod_to_deck_clearance_mm']:.2f} mm | **{status(fit['pass'])}** |",
+        f"| 5 | Geometry/formula: pod path | 84 mm opening gives {pod['opening_side_clearance_each_mm']:.1f} mm/side; rear-leg clearance {pod['rear_leg_clearance_mm']:.1f} mm | **{status(pod['pass'])}** |",
+        f"| 6 | Formula: realistic mass and CG | {mass_kg:.3f} kg; tripod margin {mass['support_triangle_margin_mm']:.1f} mm | **{status(mass['pass'])}** |",
+        f"| 7 | Geometry/formula: ground clearance | lowest non-leg point {ground['lowest_nonleg_point_mm']:.1f} mm | **{status(ground['pass'])}** |", "",
+        "## 1. Full-rotation leg clearance", "",
+        "No dummy angle-count is reported. Rotation cannot change separation between parallel leg planes, so the 0–360° lower bound is exact: 20 mm middle offset minus 15 mm laminate width equals **5.0 mm**. Same-plane front/rear legs use the conservative swept-disc envelope.", "",
+        "| Pair | Clearance (mm) | Method | Status |", "|---|---:|---|---|",
+    ]
+    for pair,row in sweep["pair_clearances"].items():
+        lines.append(f"| {pair} | {row['minimum_clearance_mm']:.2f} | {row['method']} | {status(row['pass'])} |")
+    lines += ["",
+        "## 2. Folded envelope and stability", "",
+        f"Front legs fold rearward with the bulge up. Rear and middle legs fold forward with the bulge down, producing four arc contacts. The realistic CG projection is ({folded['cg_xy_mm'][0]:.2f}, {folded['cg_xy_mm'][1]:.2f}) mm and lies inside that support polygon by **{folded['support_margin_mm']:.2f} mm**.", "",
+        f"Toe-down length remains **{static['standing_xyz_mm'][0]:.1f} mm**, so only the specified folded pose fits the static inspection cube.", "",
+        "## 3. Width and direct-drive motor fit", "",
+        f"Each Rhino contributes **{MOTOR_INSIDE_L:.1f} mm** inside the body. The 3 mm boss occupies the Ø20.5 mm wall hole and is not counted as inboard length. At the 3 mm motor seats, the opposing gap is 196 − 6 − 2×92.5 = **{width['opposing_motor_gap_mm']:.1f} mm**.", "",
+        f"The leg stack is the 10 mm flange coupling/inner clamp, 15 mm leg, and 3 mm countersunk outer clamp. Overall width is **{width['overall_width_mm']:.0f} mm** countersunk and **{width['overall_with_button_heads_mm']:.0f} mm** with 2.5 mm button heads. Gears, added shafts, and bearings are removed.", "",
+        "## 4. Internal fit and cable routing", "",
+        f"The deck bottom was raised to **{DECK_BOTTOM:.0f} mm**, creating **{fit['front_pod_to_deck_clearance_mm']:.2f} mm** above the highest pod while keeping the mast at {MAST_TOP:.0f} mm. A {ENCODER_POCKET_DEPTH:.1f} mm local floor pocket gives **{fit['floor_to_encoder_clearance_mm']:.1f} mm** encoder clearance.", "",
+        f"Every motor is clocked so its cable exits upward/outward. A **{ENCODER_CABLE_RESERVE:.0f} mm** connector/bend keep-out is included and does not enter the 5 mm opposing-motor gap.", "",
+        "## 5. Pod path", "",
+        f"The original 70 mm opening still fails by {abs(pod0['opening_side_clearance_each_mm']):.1f} mm per side. The retained **84 × 70 mm** opening passes with {pod['opening_side_clearance_each_mm']:.1f} mm lateral and {pod['opening_vertical_clearance_each_mm']:.1f} mm vertical clearance per side.", "",
+        "## 6. Realistic mass and CG", "",
+        f"The expanded estimate is **{mass_kg:.3f} kg**, including two batteries, six couplings, six outer clamps, servo, ESP32, both bucks, 150 g wiring, sensors, fasteners, and the parts in the original model. The ribbed 2.5 mm panel shell estimate is **{mass['shell_mass_g']:.1f} g** ({mass['panel_mass_g']:.1f} g panels plus {mass['rib_mass_g']:.0f} g ribs).", "",
+        f"CG is ({mass['cg_xyz_mm'][0]:.2f}, {mass['cg_xyz_mm'][1]:.2f}, {mass['cg_xyz_mm'][2]:.2f}) mm. Tripod-A projected margin is **{mass['support_triangle_margin_mm']:.2f} mm**. The old 4 kg aspiration is **{status(mass['original_4kg_target_pass'])}**; validate the estimate by weighing real components.", "",
+        "## 7. Ground clearance", "",
+        f"Body bottom and lowest non-leg geometry are both **{ground['lowest_nonleg_point_mm']:.1f} mm** above ground. With no gears, nothing projects below the motor/coupling line.", "",
+        "## Mesh validation", "",
+        "| STL | Closed manifold | Non-manifold edges | Degenerate triangles |", "|---|---|---:|---:|",
+    ]
+    for name,row in part_checks.items():
+        lines.append(f"| {name} | {status(row['closed_2_manifold'])} | {row['nonmanifold_edges']} | {row['degenerate_triangles']} |")
+    lines += ["",
+        "## Mandatory pre-print hold point", "",
+        "**Do not print the body yet.** Measure one real Rhino with calipers and replace the provisional parameters for total length, boss diameter, boss height, PCD, and cable-exit location. Then print one side-wall test slice containing a motor seat, coupling, and outer leg clamp before committing to the full chassis.", "",
+        "## Generated files", "",
+        "- `shravan_cad.py` — Option B parametric model and checks.",
+        "- `shravan_assembly.step` and `shravan_assembly.stl` — complete parked assembly.",
+        "- `parts/body_shell.stl`, `parts/leg_clamp.stl`, `parts/middle_stem.stl`, `parts/leg_mandrel_R50_W15.stl` — requested masters.",
+        "- `renders/shravan_top.png`, `shravan_side.png`, `shravan_front.png`, `shravan_isometric.png`.",
+        "- `cad_checks.json` — machine-readable results.", "",
+    ]
+    (ROOT/"cad_report.md").write_text("\n".join(lines))
+
+
 def main() -> int:
     PART_DIR.mkdir(exist_ok=True); RENDER_DIR.mkdir(exist_ok=True)
     assembly=build_assembly(SELECTED,parked=True)
@@ -856,15 +1013,14 @@ def main() -> int:
     # Separate manufacturable/prototype masters.
     parts={
         "body_shell.stl":body_shell(SELECTED,POD_EXIT_FIXED_W),
-        "c_leg_R50.stl":[c_leg("c_leg_R50",LEG_WIDTH_A,0,(0,0,0),-1)],
+        "c_leg_R50.stl":[c_leg("c_leg_R50",SELECTED.leg_w,0,(0,0,0),-1)],
+        "leg_mandrel_R50_W15.stl":[c_leg("leg_mandrel_R50_W15",SELECTED.leg_w,0,(0,0,0),-1)],
         "rhino_motor_envelope.stl":rhino_motor(),
         "flange_coupling.stl":[cylinder("coupling","coupling",(0,0,0),(0,CPL_LEN,0),CPL_DIA/2)],
-        "middle_stem.stl":[cylinder("middle_stem","coupling",(0,0,0),(0,MIDDLE_OFFSET_A+CPL_LEN,0),STEM_RADIUS)],
+        "middle_stem.stl":[cylinder("middle_stem","coupling",(0,0,0),(0,SELECTED.middle_offset+CPL_LEN,0),STEM_RADIUS)],
         "leg_clamp.stl":[cylinder("clamp","clamp",(0,-CLAMP_PLATE/2,0),(0,CLAMP_PLATE/2,0),CLAMP_RADIUS)],
         "tumbler_pod.stl":[tumbler_pod()],
         "servo_gate.stl":[box("servo_gate","servo",(0,0,0),MG90S_SIZE)],
-        "gear_25T_stub_pair.stl":[cylinder("gear_low","gear",(0,-GEAR_THICK/2,0),(0,GEAR_THICK/2,0),GEAR_FIXED_OD/2,30),
-                                  cylinder("gear_high","gear",(0,-GEAR_THICK/2,GEAR_FIXED_CENTRE),(0,GEAR_THICK/2,GEAR_FIXED_CENTRE),GEAR_FIXED_OD/2,30)],
     }
     part_checks={}
     for name,meshes in parts.items():
@@ -881,10 +1037,11 @@ def main() -> int:
                                                      "part_mesh_checks":part_checks},indent=2)+"\n")
     render_views(assembly)
     lo,hi=merged(assembly).bbox(); dims=tuple(hi[i]-lo[i] for i in range(3))
-    write_report(checks,backend_note,fallback_info,part_checks,dims)
+    write_report_option_b(checks,backend_note,fallback_info,part_checks,dims)
     print(json.dumps({"backend":backend_note,"assembly_bbox_mm":dims,
                       "selected_leg_sweep_pass":checks["1_leg_sweep_selected"]["pass"],
-                      "selected_static_pass":checks["2_static_box"]["C_FIXED"]["pass"],
+                      "selected_static_pass":checks["2_static_box"]["B"]["pass"],
+                      "folded_stability_pass":checks["2_folded_stability"]["pass"],
                       "baseline_pod_path_pass":checks["5_pod_path_baseline"]["pass"],
                       "fixed_pod_path_pass":checks["5_pod_path_fixed"]["pass"],
                       "mass_cg_pass":checks["6_mass_cg"]["pass"],

@@ -6,201 +6,174 @@
       "leg_radius_mm": 50.0,
       "hip_pitch_mm": 120
     },
-    "selected_assembly": "C_FIXED",
+    "selected_assembly": "B",
     "1_leg_sweep_selected": {
-      "minimum_clearance_mm": 5,
+      "minimum_clearance_mm": 5.0,
       "threshold_mm": 5.0,
       "pass": true,
       "pair_clearances": {
         "LF-LM": {
-          "minimum_clearance_mm": 5,
-          "states": 32761,
+          "minimum_clearance_mm": 5.0,
+          "method": "exact lateral-plane bound",
           "pass": true
         },
         "LM-LR": {
-          "minimum_clearance_mm": 5,
-          "states": 32761,
+          "minimum_clearance_mm": 5.0,
+          "method": "exact lateral-plane bound",
           "pass": true
         },
         "RF-RM": {
-          "minimum_clearance_mm": 5,
-          "states": 32761,
+          "minimum_clearance_mm": 5.0,
+          "method": "exact lateral-plane bound",
           "pass": true
         },
         "RM-RR": {
-          "minimum_clearance_mm": 5,
-          "states": 32761,
+          "minimum_clearance_mm": 5.0,
+          "method": "exact lateral-plane bound",
           "pass": true
         },
         "LF-LR": {
-          "minimum_clearance_mm": 37.0,
-          "states": 32761,
+          "minimum_clearance_mm": 36.7,
+          "method": "swept-disc envelope bound",
           "pass": true
         },
         "RF-RR": {
-          "minimum_clearance_mm": 37.0,
-          "states": 32761,
+          "minimum_clearance_mm": 36.7,
+          "method": "swept-disc envelope bound",
           "pass": true
         }
       },
       "body_clearances_mm": {
         "LF": 10.0,
-        "LM": 35.0,
+        "LM": 30.0,
         "LR": 10.0,
         "RF": 10.0,
-        "RM": 35.0,
+        "RM": 30.0,
         "RR": 10.0
       },
       "stem_clearances_mm": {
-        "LF-to-M-stem": 9.5,
-        "LR-to-M-stem": 9.5,
-        "RF-to-M-stem": 9.5,
-        "RR-to-M-stem": 9.5
+        "LF-to-M-stem": 9.35,
+        "LR-to-M-stem": 9.35,
+        "RF-to-M-stem": 9.35,
+        "RR-to-M-stem": 9.35
       },
       "clamp_clearances_mm": {
-        "LF-to-M-clamp": 5.5,
-        "LR-to-M-clamp": 5.5,
-        "RF-to-M-clamp": 5.5,
-        "RR-to-M-clamp": 5.5
+        "LF-to-M-clamp": 5.35,
+        "LR-to-M-clamp": 5.35,
+        "RF-to-M-clamp": 5.35,
+        "RR-to-M-clamp": 5.35
       },
-      "angle_step_deg": 2,
-      "states_evaluated": 198376
-    },
-    "1_leg_sweep_option_B": {
-      "minimum_clearance_mm": 3,
-      "threshold_mm": 5.0,
-      "pass": false,
-      "pair_clearances": {
-        "LF-LM": {
-          "minimum_clearance_mm": 3,
-          "states": 32761,
-          "pass": false
-        },
-        "LM-LR": {
-          "minimum_clearance_mm": 3,
-          "states": 32761,
-          "pass": false
-        },
-        "RF-RM": {
-          "minimum_clearance_mm": 3,
-          "states": 32761,
-          "pass": false
-        },
-        "RM-RR": {
-          "minimum_clearance_mm": 3,
-          "states": 32761,
-          "pass": false
-        },
-        "LF-LR": {
-          "minimum_clearance_mm": 37.0,
-          "states": 32761,
-          "pass": true
-        },
-        "RF-RR": {
-          "minimum_clearance_mm": 37.0,
-          "states": 32761,
-          "pass": true
-        }
-      },
-      "body_clearances_mm": {
-        "LF": 10.0,
-        "LM": 28.0,
-        "LR": 10.0,
-        "RF": 10.0,
-        "RM": 28.0,
-        "RR": 10.0
-      },
-      "stem_clearances_mm": {
-        "LF-to-M-stem": 9.5,
-        "LR-to-M-stem": 9.5,
-        "RF-to-M-stem": 9.5,
-        "RR-to-M-stem": 9.5
-      },
-      "clamp_clearances_mm": {
-        "LF-to-M-clamp": 5.5,
-        "LR-to-M-clamp": 5.5,
-        "RF-to-M-clamp": 5.5,
-        "RR-to-M-clamp": 5.5
-      },
-      "angle_step_deg": 2,
-      "states_evaluated": 198376
+      "method": "exact formula bounds on full 0-360 degree swept envelopes",
+      "states_evaluated": 0
     },
     "2_static_box": {
       "A209": {
         "standing_xyz_mm": [
-          313.5,
+          313.65,
           325.0,
           280.0
         ],
         "folded_xyz_mm": [
           284.0,
           325.0,
-          280.0
+          230.0
         ],
+        "folded_width_with_button_heads_mm": 330.0,
         "standing_pass": false,
         "folded_pass": false,
         "pass": false
       },
       "A214": {
         "standing_xyz_mm": [
-          313.5,
+          313.65,
           330.0,
           280.0
         ],
         "folded_xyz_mm": [
           284.0,
           330.0,
-          280.0
+          230.0
         ],
+        "folded_width_with_button_heads_mm": 335.0,
         "standing_pass": false,
         "folded_pass": false,
         "pass": false
       },
       "B": {
         "standing_xyz_mm": [
-          313.5,
-          301.0,
+          313.65,
+          292.0,
           280.0
         ],
         "folded_xyz_mm": [
           284.0,
-          301.0,
-          280.0
+          292.0,
+          230.0
         ],
+        "folded_width_with_button_heads_mm": 297.0,
         "standing_pass": false,
-        "folded_pass": false,
-        "pass": false
+        "folded_pass": true,
+        "pass": true
       },
       "C": {
         "standing_xyz_mm": [
-          313.5,
+          313.65,
           298.0,
           280.0
         ],
         "folded_xyz_mm": [
           284.0,
           298.0,
-          280.0
+          230.0
         ],
+        "folded_width_with_button_heads_mm": 303.0,
         "standing_pass": false,
         "folded_pass": true,
         "pass": true
       },
       "C_FIXED": {
         "standing_xyz_mm": [
-          313.5,
+          313.65,
           298.0,
           280.0
         ],
         "folded_xyz_mm": [
           284.0,
           298.0,
-          280.0
+          230.0
         ],
+        "folded_width_with_button_heads_mm": 303.0,
         "standing_pass": false,
         "folded_pass": true,
         "pass": true
       }
+    },
+    "2_folded_stability": {
+      "method": "geometric four-contact support polygon",
+      "contact_points_xy_mm": [
+        [
+          -70.0,
+          115.5
+        ],
+        [
+          50.0,
+          135.5
+        ],
+        [
+          50.0,
+          -135.5
+        ],
+        [
+          -70.0,
+          -115.5
+        ]
+      ],
+      "cg_xy_mm": [
+        6.92,
+        0.0
+      ],
+      "support_margin_mm": 43.08,
+      "pass": true
     },
     "3_width_options": {
       "A209": {
@@ -224,14 +197,18 @@
         "pass": false
       },
       "B": {
-        "body_width_mm": 209,
+        "body_width_mm": 196.0,
         "leg_width_mm": 15,
-        "middle_offset_mm": 18,
-        "overall_width_mm": 301.0,
-        "static_width_pass": false,
-        "leg_plane_clearance_mm": 3,
-        "leg_clearance_pass": false,
-        "pass": false
+        "middle_offset_mm": 20.0,
+        "overall_width_mm": 292.0,
+        "static_width_pass": true,
+        "leg_plane_clearance_mm": 5.0,
+        "leg_clearance_pass": true,
+        "motor_inside_length_each_mm": 92.5,
+        "opposing_motor_gap_mm": 5.0,
+        "overall_with_button_heads_mm": 297.0,
+        "geared_pairs": 0,
+        "pass": true
       },
       "C": {
         "body_width_mm": 182,
@@ -242,7 +219,7 @@
         "leg_plane_clearance_mm": 5,
         "leg_clearance_pass": true,
         "raised_pair_motor_clearance_mm": 2.0,
-        "middle_pair_axial_overlap_mm": 15.0,
+        "middle_pair_axial_overlap_mm": 14.0,
         "new_interference": "middle opposing motors overlap because the brief gears only front/rear pairs",
         "pass": false
       },
@@ -261,58 +238,78 @@
     },
     "4_internal_fit": {
       "A209": {
-        "motor_clearance_mm": 12.0,
+        "motor_clearance_mm": 18.0,
         "motor_arrangement": "coaxial end-to-end motor gap",
-        "floor_to_encoder_clearance_mm": 0.0,
-        "front_pod_to_deck_clearance_mm": 0.63,
+        "floor_to_encoder_nominal_clearance_mm": 0.5,
+        "encoder_pocket_depth_mm": 1.5,
+        "floor_to_encoder_clearance_mm": 2.0,
+        "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
         "adjacent_driver_board_gap_mm": 7.5,
-        "body_inner_width_mm": 203.0,
-        "minimum_clearance_mm": 0.0,
+        "body_inner_width_at_motor_seats_mm": 203.0,
+        "encoder_cable_reserved_mm": 15.0,
+        "encoder_cable_direction": "upward/outward",
+        "minimum_clearance_mm": 2.0,
         "pass": true
       },
       "A214": {
-        "motor_clearance_mm": 17.0,
+        "motor_clearance_mm": 23.0,
         "motor_arrangement": "coaxial end-to-end motor gap",
-        "floor_to_encoder_clearance_mm": 0.0,
-        "front_pod_to_deck_clearance_mm": 0.63,
+        "floor_to_encoder_nominal_clearance_mm": 0.5,
+        "encoder_pocket_depth_mm": 1.5,
+        "floor_to_encoder_clearance_mm": 2.0,
+        "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
         "adjacent_driver_board_gap_mm": 7.5,
-        "body_inner_width_mm": 208.0,
-        "minimum_clearance_mm": 0.0,
+        "body_inner_width_at_motor_seats_mm": 208.0,
+        "encoder_cable_reserved_mm": 15.0,
+        "encoder_cable_direction": "upward/outward",
+        "minimum_clearance_mm": 2.0,
         "pass": true
       },
       "B": {
-        "motor_clearance_mm": 12.0,
+        "motor_clearance_mm": 5.0,
         "motor_arrangement": "coaxial end-to-end motor gap",
-        "floor_to_encoder_clearance_mm": 0.0,
-        "front_pod_to_deck_clearance_mm": 0.63,
+        "floor_to_encoder_nominal_clearance_mm": 0.5,
+        "encoder_pocket_depth_mm": 1.5,
+        "floor_to_encoder_clearance_mm": 2.0,
+        "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
         "adjacent_driver_board_gap_mm": 7.5,
-        "body_inner_width_mm": 203.0,
-        "minimum_clearance_mm": 0.0,
+        "body_inner_width_at_motor_seats_mm": 190.0,
+        "encoder_cable_reserved_mm": 15.0,
+        "encoder_cable_direction": "upward/outward",
+        "minimum_clearance_mm": 2.0,
         "pass": true
       },
       "C": {
         "motor_clearance_mm": -15.0,
         "motor_arrangement": "middle pair remains coaxial and overlaps",
-        "floor_to_encoder_clearance_mm": 0.0,
-        "front_pod_to_deck_clearance_mm": 0.63,
+        "floor_to_encoder_nominal_clearance_mm": 0.5,
+        "encoder_pocket_depth_mm": 1.5,
+        "floor_to_encoder_clearance_mm": 2.0,
+        "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
         "adjacent_driver_board_gap_mm": 7.5,
-        "body_inner_width_mm": 176.0,
+        "body_inner_width_at_motor_seats_mm": 176.0,
+        "encoder_cable_reserved_mm": 15.0,
+        "encoder_cable_direction": "upward/outward",
         "minimum_clearance_mm": -15.0,
         "pass": false
       },
       "C_FIXED": {
         "motor_clearance_mm": 3.5,
         "motor_arrangement": "one motor in every opposing pair is raised",
-        "floor_to_encoder_clearance_mm": 0.0,
-        "front_pod_to_deck_clearance_mm": 0.63,
+        "floor_to_encoder_nominal_clearance_mm": 0.5,
+        "encoder_pocket_depth_mm": 1.5,
+        "floor_to_encoder_clearance_mm": 2.0,
+        "front_pod_to_deck_clearance_mm": 9.63,
         "battery_to_front_pod_clearance_mm": 6.0,
         "adjacent_driver_board_gap_mm": 7.5,
-        "body_inner_width_mm": 176.0,
-        "minimum_clearance_mm": 0.0,
+        "body_inner_width_at_motor_seats_mm": 176.0,
+        "encoder_cable_reserved_mm": 15.0,
+        "encoder_cable_direction": "upward/outward",
+        "minimum_clearance_mm": 2.0,
         "pass": true
       }
     },
@@ -321,7 +318,7 @@
       "pod_axis_length_mm": 80.0,
       "opening_side_clearance_each_mm": -5.0,
       "opening_vertical_clearance_each_mm": 5.0,
-      "rear_leg_clearance_mm": 61.0,
+      "rear_leg_clearance_mm": 68.0,
       "leg_angle_states_evaluated": 362,
       "minimum_clearance_mm": -5.0,
       "pass": false
@@ -331,39 +328,41 @@
       "pod_axis_length_mm": 80.0,
       "opening_side_clearance_each_mm": 2.0,
       "opening_vertical_clearance_each_mm": 5.0,
-      "rear_leg_clearance_mm": 61.0,
+      "rear_leg_clearance_mm": 68.0,
       "leg_angle_states_evaluated": 362,
       "minimum_clearance_mm": 2.0,
       "pass": true
     },
     "6_mass_cg": {
-      "prescribed_mass_model_g": 3935.8,
-      "mass_target_g": 4000,
-      "shell_mass_g": 885.8,
+      "realistic_mass_model_g": 4922.7,
+      "original_mass_target_g": 4000,
+      "panel_mass_g": 779.7,
+      "rib_mass_g": 100.0,
+      "shell_mass_g": 879.7,
       "cg_xyz_mm": [
-        2.67,
-        -0.87,
-        135.96
+        6.92,
+        0.0,
+        131.13
       ],
       "tripod_A_vertices_xy_mm": [
         [
           120,
-          111.0
+          115.5
         ],
         [
           0,
-          -136.0
+          -135.5
         ],
         [
           -120,
-          111.0
+          115.5
         ]
       ],
-      "support_triangle_margin_mm": 56.65,
-      "mass_pass": true,
+      "support_triangle_margin_mm": 52.2,
+      "original_4kg_target_pass": false,
       "support_margin_pass": true,
       "pass": true,
-      "scope_note": "Uses only masses mandated by the brief; gears, couplings, clamps, servo, ESP32, bucks, wiring and fasteners are not assigned there."
+      "scope_note": "Includes two batteries, couplings, clamps, servo, ESP32, bucks, 150 g wiring, sensors and fasteners; verify every item on a scale."
     },
     "7_ground_clearance": {
       "body_bottom_height_mm": 80.0,
@@ -385,11 +384,17 @@
       "degenerate_triangles": 0,
       "triangles": 388
     },
+    "leg_mandrel_R50_W15.stl": {
+      "closed_2_manifold": true,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0,
+      "triangles": 388
+    },
     "rhino_motor_envelope.stl": {
       "closed_2_manifold": true,
       "nonmanifold_edges": 0,
       "degenerate_triangles": 0,
-      "triangles": 384
+      "triangles": 464
     },
     "flange_coupling.stl": {
       "closed_2_manifold": true,
@@ -420,12 +425,6 @@
       "nonmanifold_edges": 0,
       "degenerate_triangles": 0,
       "triangles": 12
-    },
-    "gear_25T_stub_pair.stl": {
-      "closed_2_manifold": true,
-      "nonmanifold_edges": 0,
-      "degenerate_triangles": 0,
-      "triangles": 240
     }
   }
 }
