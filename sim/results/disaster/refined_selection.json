@@ -1,0 +1,42 @@
+{
+  "baseline": [
+    2,
+    0.75,
+    -0.785
+  ],
+  "challenger": [
+    2.4,
+    0.65,
+    -0.55
+  ],
+  "training_baseline": [
+    10,
+    -3,
+    17.57,
+    -489.4
+  ],
+  "training_challenger": [
+    11,
+    -3,
+    18.76,
+    -548.8
+  ],
+  "validation_baseline": [
+    35,
+    -6,
+    57.6,
+    -1102.7
+  ],
+  "validation_challenger": [
+    28,
+    -12,
+    52.28,
+    -1644.0
+  ],
+  "selected": [
+    2,
+    0.75,
+    -0.785
+  ],
+  "promoted": false
+}

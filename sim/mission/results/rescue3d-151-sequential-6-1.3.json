@@ -1,0 +1,110 @@
+{
+  "period": 1.3,
+  "rubble_cm": 6,
+  "markers": [
+    [
+      0.7757372972698112,
+      0.32355030066099294
+    ],
+    [
+      1.4000566298086692,
+      -0.31808320078115765
+    ],
+    [
+      2.3364436233080026,
+      -0.24269820952355387
+    ]
+  ],
+  "walking_forward_m_s": 0.1719,
+  "seed": 151,
+  "blind": false,
+  "motion": {
+    "surface": "",
+    "seed": 0,
+    "period": 1.3,
+    "stance": 0.75,
+    "offset": -0.785,
+    "elapsed": 26.002,
+    "forward_m": 3.1686,
+    "side_m": -0.2034,
+    "max_tilt_deg": 34.12,
+    "mean_tilt_deg": 4.16,
+    "max_motor_mechanical_w": 17.49,
+    "max_joint_rpm": 121.4,
+    "fell": false,
+    "score": 2.589
+  },
+  "events": [
+    {
+      "time": 0.2,
+      "event": "camera confirmation",
+      "track": 0,
+      "xy": [
+        0.800471497647965,
+        0.3433396151309651
+      ]
+    },
+    {
+      "time": 7.7,
+      "event": "release",
+      "track": 0,
+      "pod": 0,
+      "speed_m_s": 0.0053
+    },
+    {
+      "time": 9.8,
+      "event": "camera confirmation",
+      "track": 1,
+      "xy": [
+        1.4177061997310902,
+        -0.34193167272319347
+      ]
+    },
+    {
+      "time": 13.1,
+      "event": "release",
+      "track": 1,
+      "pod": 1,
+      "speed_m_s": 0.0043
+    },
+    {
+      "time": 15.2,
+      "event": "camera confirmation",
+      "track": 2,
+      "xy": [
+        2.34707291508646,
+        -0.25060058550798164
+      ]
+    },
+    {
+      "time": 22.4,
+      "event": "release",
+      "track": 2,
+      "pod": 2,
+      "speed_m_s": 0.0038
+    }
+  ],
+  "final_pods": [
+    [
+      0.9336396103174035,
+      0.03999270317732786,
+      0.05658586494811819
+    ],
+    [
+      1.5822916230415163,
+      0.01641458177405538,
+      0.029832483371430237
+    ],
+    [
+      2.586837816446054,
+      -0.10827950754819787,
+      0.029893956136348175
+    ]
+  ],
+  "intended_distances_m": [
+    0.325,
+    0.381,
+    0.284
+  ],
+  "unique_deliveries": 3
+}

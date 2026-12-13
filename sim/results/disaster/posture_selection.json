@@ -1,0 +1,29 @@
+{
+  "baseline": [
+    2,
+    0.75,
+    -0.785
+  ],
+  "challenger_gains": [
+    1,
+    0
+  ],
+  "validation_baseline": [
+    31,
+    -7,
+    53.37,
+    -1271.1
+  ],
+  "validation_challenger": [
+    34,
+    -11,
+    57.33,
+    -1209.6
+  ],
+  "accepted": false,
+  "selected": [
+    2,
+    0.75,
+    -0.785
+  ]
+}

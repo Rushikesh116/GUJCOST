@@ -1,0 +1,110 @@
+{
+  "period": 1.2,
+  "rubble_cm": 4,
+  "markers": [
+    [
+      0.6576827671928308,
+      0.22642294345818323
+    ],
+    [
+      1.4936645256967611,
+      -0.3377447010789173
+    ],
+    [
+      2.4733335000099492,
+      0.3284706396965289
+    ]
+  ],
+  "walking_forward_m_s": 0.2165,
+  "seed": 31,
+  "blind": false,
+  "motion": {
+    "surface": "",
+    "seed": 0,
+    "period": 1.2,
+    "stance": 0.75,
+    "offset": -0.785,
+    "elapsed": 22.302,
+    "forward_m": 3.0675,
+    "side_m": 0.0396,
+    "max_tilt_deg": 14.96,
+    "mean_tilt_deg": 3.64,
+    "max_motor_mechanical_w": 13.51,
+    "max_joint_rpm": 110.8,
+    "fell": false,
+    "score": 3.0477
+  },
+  "events": [
+    {
+      "time": 0.2,
+      "event": "camera confirmation",
+      "track": 0,
+      "xy": [
+        0.7384684300752274,
+        0.26950135093457966
+      ]
+    },
+    {
+      "time": 5.8,
+      "event": "release",
+      "track": 0,
+      "pod": 0,
+      "speed_m_s": 0.002
+    },
+    {
+      "time": 8.0,
+      "event": "camera confirmation",
+      "track": 1,
+      "xy": [
+        1.5089977721418109,
+        -0.3677840060011983
+      ]
+    },
+    {
+      "time": 11.8,
+      "event": "release",
+      "track": 1,
+      "pod": 1,
+      "speed_m_s": 0.006
+    },
+    {
+      "time": 13.9,
+      "event": "camera confirmation",
+      "track": 3,
+      "xy": [
+        2.4878016534911898,
+        0.34570156384330675
+      ]
+    },
+    {
+      "time": 18.7,
+      "event": "release",
+      "track": 3,
+      "pod": 2,
+      "speed_m_s": 0.0017
+    }
+  ],
+  "final_pods": [
+    [
+      0.7521574281436568,
+      0.04942475137661317,
+      0.04286205989305315
+    ],
+    [
+      1.5631274033533882,
+      0.004003852427651459,
+      0.02983248337135042
+    ],
+    [
+      2.459034636326405,
+      -0.0009416632846613252,
+      0.029833113908853476
+    ]
+  ],
+  "intended_distances_m": [
+    0.201,
+    0.349,
+    0.33
+  ],
+  "unique_deliveries": 3
+}

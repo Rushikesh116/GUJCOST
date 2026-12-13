@@ -1,0 +1,16 @@
+/ORB_SLAM3-native/
+/Pangolin-0.6/
+/build/
+/build-pangolin/
+/local/
+/datasets/
+/results/
+*.tar.gz
+*.log
+__pycache__/
+/lingbot-map-mlx/
+/lingbot-env/
+/lingbot-env314/
+/lingbot-checkpoints/
+/.uv-cache/
+/mlx-model-search.json

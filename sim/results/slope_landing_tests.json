@@ -1,0 +1,53 @@
+{
+  "warning": "Idealised 1.5m ramps with flat landing. Full-body crossing requires rear of robot past the end; no robust corridor test or hardware calibration.",
+  "runs": [
+    {
+      "surface": "slope6",
+      "seed": 31,
+      "period": 2,
+      "stance": 0.75,
+      "offset": -0.785,
+      "elapsed": 35.0,
+      "forward_m": 3.0346,
+      "side_m": -0.0103,
+      "max_tilt_deg": 9.93,
+      "mean_tilt_deg": 4.35,
+      "max_motor_mechanical_w": 4.36,
+      "max_joint_rpm": 84.4,
+      "fell": false,
+      "score": 3.0295
+    },
+    {
+      "surface": "slope",
+      "seed": 31,
+      "period": 2,
+      "stance": 0.75,
+      "offset": -0.785,
+      "elapsed": 35.0,
+      "forward_m": 2.3539,
+      "side_m": -0.0116,
+      "max_tilt_deg": 11.7,
+      "mean_tilt_deg": 6.89,
+      "max_motor_mechanical_w": 6.42,
+      "max_joint_rpm": 84.4,
+      "fell": false,
+      "score": 2.3481
+    },
+    {
+      "surface": "slope10",
+      "seed": 31,
+      "period": 2,
+      "stance": 0.75,
+      "offset": -0.785,
+      "elapsed": 35.0,
+      "forward_m": 1.777,
+      "side_m": 0.6242,
+      "max_tilt_deg": 27.82,
+      "mean_tilt_deg": 10.56,
+      "max_motor_mechanical_w": 12.97,
+      "max_joint_rpm": 84.4,
+      "fell": false,
+      "score": 1.1445
+    }
+  ]
+}

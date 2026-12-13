@@ -1,0 +1,75 @@
+{
+  "period": 1.3,
+  "rubble_cm": 4,
+  "markers": [
+    [
+      0.6400743749111334,
+      -0.306400549351293
+    ],
+    [
+      1.5991857298395116,
+      -0.2476911026976199
+    ],
+    [
+      2.4736895809334256,
+      -0.3103738252849937
+    ]
+  ],
+  "walking_forward_m_s": 0.0217,
+  "seed": 109,
+  "blind": false,
+  "motion": {
+    "surface": "",
+    "seed": 0,
+    "period": 1.3,
+    "stance": 0.75,
+    "offset": -0.785,
+    "elapsed": 70.0,
+    "forward_m": 1.4519,
+    "side_m": -0.1319,
+    "max_tilt_deg": 24.68,
+    "mean_tilt_deg": 1.87,
+    "max_motor_mechanical_w": 30.61,
+    "max_joint_rpm": 152.1,
+    "fell": false,
+    "score": 1.144
+  },
+  "events": [
+    {
+      "time": 0.2,
+      "event": "camera confirmation",
+      "track": 0,
+      "xy": [
+        0.663792125451122,
+        -0.32713757217958295
+      ]
+    },
+    {
+      "time": 6.1,
+      "event": "release",
+      "track": 0,
+      "pod": 0,
+      "speed_m_s": 0.0091
+    },
+    {
+      "time": 8.3,
+      "event": "camera confirmation",
+      "track": 1,
+      "xy": [
+        1.5089393318599948,
+        -0.22641041401269646
+      ]
+    }
+  ],
+  "final_pods": [
+    [
+      0.7779420071237505,
+      -0.12340353587968593,
+      0.061496925570946284
+    ]
+  ],
+  "intended_distances_m": [
+    0.229
+  ],
+  "unique_deliveries": 1
+}
