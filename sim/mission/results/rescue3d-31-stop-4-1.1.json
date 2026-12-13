@@ -1,0 +1,110 @@
+{
+  "period": 1.1,
+  "rubble_cm": 4,
+  "markers": [
+    [
+      0.6576827671928308,
+      0.22642294345818323
+    ],
+    [
+      1.4936645256967611,
+      -0.3377447010789173
+    ],
+    [
+      2.4733335000099492,
+      0.3284706396965289
+    ]
+  ],
+  "walking_forward_m_s": 0.2252,
+  "seed": 31,
+  "blind": false,
+  "motion": {
+    "surface": "",
+    "seed": 0,
+    "period": 1.1,
+    "stance": 0.75,
+    "offset": -0.785,
+    "elapsed": 22.202,
+    "forward_m": 3.1201,
+    "side_m": 0.0299,
+    "max_tilt_deg": 35.42,
+    "mean_tilt_deg": 7.06,
+    "max_motor_mechanical_w": 28.08,
+    "max_joint_rpm": 136.8,
+    "fell": false,
+    "score": 2.5948
+  },
+  "events": [
+    {
+      "time": 0.2,
+      "event": "camera confirmation",
+      "track": 0,
+      "xy": [
+        0.7381668498739875,
+        0.26934105446159357
+      ]
+    },
+    {
+      "time": 5.4,
+      "event": "release",
+      "track": 0,
+      "pod": 0,
+      "speed_m_s": 0.0042
+    },
+    {
+      "time": 7.8,
+      "event": "camera confirmation",
+      "track": 1,
+      "xy": [
+        1.4704438118659022,
+        -0.32432707158164126
+      ]
+    },
+    {
+      "time": 11.9,
+      "event": "release",
+      "track": 1,
+      "pod": 1,
+      "speed_m_s": 0.0078
+    },
+    {
+      "time": 14.2,
+      "event": "camera confirmation",
+      "track": 2,
+      "xy": [
+        2.4866197529310274,
+        0.35002478392698755
+      ]
+    },
+    {
+      "time": 18.6,
+      "event": "release",
+      "track": 2,
+      "pod": 2,
+      "speed_m_s": 0.0011
+    }
+  ],
+  "final_pods": [
+    [
+      0.7521513736841969,
+      0.04667593850709864,
+      0.04289339479698541
+    ],
+    [
+      1.602286305434719,
+      -0.03770405473114889,
+      0.029832483371341156
+    ],
+    [
+      2.4489596009043173,
+      -0.04096558984437283,
+      0.02987182154143526
+    ]
+  ],
+  "intended_distances_m": [
+    0.203,
+    0.319,
+    0.37
+  ],
+  "unique_deliveries": 3
+}

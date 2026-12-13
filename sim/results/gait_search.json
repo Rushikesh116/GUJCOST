@@ -1,0 +1,178 @@
+{
+  "model_warning": "Simplified rigid legs and assumed linear torque-speed envelope; mass, torque, friction and braking are uncalibrated. No claim about real robot performance. Positive x is forward.",
+  "selection": "Minimize falls, then maximize mean score on flat/8-degree slope and low-rubble seeds 11/17; 6/10-degree ramps, high rubble and seeds 31/73 held out. Flat and 8-degree slope are shared geometries.",
+  "winner": {
+    "period": 1.5,
+    "stance": 0.65,
+    "offset": -0.785,
+    "training_score": 0.8887,
+    "training_falls": 0
+  },
+  "top_candidates": [
+    {
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "training_score": 0.8887,
+      "training_falls": 0
+    },
+    {
+      "period": 2.0,
+      "stance": 0.65,
+      "offset": -0.785,
+      "training_score": 0.7736,
+      "training_falls": 0
+    },
+    {
+      "period": 2.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "training_score": 0.4739,
+      "training_falls": 0
+    },
+    {
+      "period": 2.5,
+      "stance": 0.5,
+      "offset": -2.35,
+      "training_score": 0.2019,
+      "training_falls": 0
+    },
+    {
+      "period": 2.5,
+      "stance": 0.5,
+      "offset": -0.785,
+      "training_score": -0.071,
+      "training_falls": 0
+    }
+  ],
+  "held_out": [
+    {
+      "surface": "flat",
+      "seed": 31,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 1.1894,
+      "side_m": 0.0063,
+      "max_tilt_deg": 3.34,
+      "mean_tilt_deg": 1.05,
+      "max_motor_mechanical_w": 4.01,
+      "max_joint_rpm": 84.7,
+      "fell": false,
+      "score": 1.1862
+    },
+    {
+      "surface": "slope",
+      "seed": 31,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 0.7161,
+      "side_m": -0.2073,
+      "max_tilt_deg": 36.8,
+      "mean_tilt_deg": 9.51,
+      "max_motor_mechanical_w": 13.46,
+      "max_joint_rpm": 87.6,
+      "fell": false,
+      "score": 0.0675
+    },
+    {
+      "surface": "slope6",
+      "seed": 31,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 0.862,
+      "side_m": -0.0075,
+      "max_tilt_deg": 11.04,
+      "mean_tilt_deg": 5.21,
+      "max_motor_mechanical_w": 11.22,
+      "max_joint_rpm": 84.6,
+      "fell": false,
+      "score": 0.8583
+    },
+    {
+      "surface": "slope10",
+      "seed": 31,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 4.766,
+      "forward_m": 0.3776,
+      "side_m": -0.0511,
+      "max_tilt_deg": 60.19,
+      "mean_tilt_deg": 8.76,
+      "max_motor_mechanical_w": 12.24,
+      "max_joint_rpm": 88.5,
+      "fell": true,
+      "score": -1.7777
+    },
+    {
+      "surface": "rubble_low",
+      "seed": 31,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 1.1784,
+      "side_m": 0.0074,
+      "max_tilt_deg": 7.92,
+      "mean_tilt_deg": 2.59,
+      "max_motor_mechanical_w": 4.05,
+      "max_joint_rpm": 84.7,
+      "fell": false,
+      "score": 1.1748
+    },
+    {
+      "surface": "rubble_low",
+      "seed": 73,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 1.175,
+      "side_m": 0.0106,
+      "max_tilt_deg": 7.35,
+      "mean_tilt_deg": 2.89,
+      "max_motor_mechanical_w": 6.02,
+      "max_joint_rpm": 85.5,
+      "fell": false,
+      "score": 1.1698
+    },
+    {
+      "surface": "rubble_high",
+      "seed": 31,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 1.0891,
+      "side_m": 0.0711,
+      "max_tilt_deg": 12.67,
+      "mean_tilt_deg": 5.02,
+      "max_motor_mechanical_w": 5.15,
+      "max_joint_rpm": 85.3,
+      "fell": false,
+      "score": 1.0535
+    },
+    {
+      "surface": "rubble_high",
+      "seed": 73,
+      "period": 1.5,
+      "stance": 0.65,
+      "offset": -0.785,
+      "elapsed": 8.0,
+      "forward_m": 1.1747,
+      "side_m": -0.0955,
+      "max_tilt_deg": 12.79,
+      "mean_tilt_deg": 5.49,
+      "max_motor_mechanical_w": 13.0,
+      "max_joint_rpm": 90.7,
+      "fell": false,
+      "score": 1.127
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "locked_geometry": {
+    "outer_radius_mm": 50.0,
+    "arc_angle_deg": 180.0,
+    "chord_mm": 100.0,
+    "outer_arc_length_mm": 157.08,
+    "width_mm": 15.0,
+    "hip_thickness_mm": 3.3,
+    "toe_thickness_mm": 1.65,
+    "taper_start_deg": 120.0
+  },
+  "leg_mesh": {
+    "closed_2_manifold": true,
+    "nonmanifold_edges": 0,
+    "degenerate_triangles": 0,
+    "triangles": 388
+  },
+  "mandrel_mesh": {
+    "closed_2_manifold": true,
+    "nonmanifold_edges": 0,
+    "degenerate_triangles": 0,
+    "triangles": 772
+  },
+  "leg_volume_mm3": 6901.6,
+  "estimated_bare_laminate_mass_g": 12.4,
+  "mandrel_width_mm": 25.0,
+  "note": "Mounting holes remain deliberately undefined until the real coupling and clamp are measured."
+}

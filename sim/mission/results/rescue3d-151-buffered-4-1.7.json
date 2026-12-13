@@ -1,0 +1,110 @@
+{
+  "period": 1.7,
+  "rubble_cm": 4,
+  "markers": [
+    [
+      0.7757372972698112,
+      0.32355030066099294
+    ],
+    [
+      1.4000566298086692,
+      -0.31808320078115765
+    ],
+    [
+      2.3364436233080026,
+      -0.24269820952355387
+    ]
+  ],
+  "walking_forward_m_s": 0.1347,
+  "seed": 151,
+  "blind": false,
+  "motion": {
+    "surface": "",
+    "seed": 0,
+    "period": 1.7,
+    "stance": 0.75,
+    "offset": -0.785,
+    "elapsed": 29.102,
+    "forward_m": 2.8605,
+    "side_m": -0.043,
+    "max_tilt_deg": 14.29,
+    "mean_tilt_deg": 3.66,
+    "max_motor_mechanical_w": 15.07,
+    "max_joint_rpm": 112.6,
+    "fell": false,
+    "score": 2.839
+  },
+  "events": [
+    {
+      "time": 0.2,
+      "event": "camera confirmation",
+      "track": 0,
+      "xy": [
+        0.8029817377768613,
+        0.34496094986097425
+      ]
+    },
+    {
+      "time": 8.6,
+      "event": "release",
+      "track": 0,
+      "pod": 0,
+      "speed_m_s": 0.0048
+    },
+    {
+      "time": 10.7,
+      "event": "camera confirmation",
+      "track": 1,
+      "xy": [
+        1.4646878097995222,
+        -0.39525072666169847
+      ]
+    },
+    {
+      "time": 16.4,
+      "event": "release",
+      "track": 1,
+      "pod": 1,
+      "speed_m_s": 0.0054
+    },
+    {
+      "time": 18.6,
+      "event": "camera confirmation",
+      "track": 2,
+      "xy": [
+        2.3466662115225247,
+        -0.25172983567518303
+      ]
+    },
+    {
+      "time": 25.5,
+      "event": "release",
+      "track": 2,
+      "pod": 2,
+      "speed_m_s": 0.0047
+    }
+  ],
+  "final_pods": [
+    [
+      0.7724574002433476,
+      0.03320076035458925,
+      0.05133807767417987
+    ],
+    [
+      1.5729656635165938,
+      0.004222623472430176,
+      0.02983248337138516
+    ],
+    [
+      2.380919763722449,
+      -0.02198912905410646,
+      0.029832557498003155
+    ]
+  ],
+  "intended_distances_m": [
+    0.29,
+    0.366,
+    0.225
+  ],
+  "unique_deliveries": 3
+}

@@ -1,0 +1,24 @@
+{
+  "seed": 31,
+  "blind": true,
+  "motion": {
+    "surface": "",
+    "seed": 0,
+    "period": 2,
+    "stance": 0.75,
+    "offset": -0.785,
+    "elapsed": 30.102,
+    "forward_m": 3.4031,
+    "side_m": -0.1324,
+    "max_tilt_deg": 5.54,
+    "mean_tilt_deg": 1.54,
+    "max_motor_mechanical_w": 9.6,
+    "max_joint_rpm": 105.1,
+    "fell": false,
+    "score": 3.3369
+  },
+  "events": [],
+  "final_pods": [],
+  "intended_distances_m": [],
+  "unique_deliveries": 0
+}
